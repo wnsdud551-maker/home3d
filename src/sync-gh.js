@@ -56,7 +56,7 @@ function applyMap(M,L){let ch=false,pc=false;const dragId=drag&&drag.it?drag.it.
  for(const it of st.items.filter(i=>!i.fix&&M.items[i.id]===undefined&&L.items[i.id]!==undefined&&i.id!==dragId)){dropItem(it);ch=true}
  for(const[id,j]of Object.entries(M.items)){if(L.items[id]===j||id===dragId)continue;const it=cleanItem(JSON.parse(j),id);if(!it)continue;const cur=find(id);
   if(cur)st.items[st.items.indexOf(cur)]=it;else st.items.push(it);buildItem(it);if(selId===id)select(id);ch=true}
- if(M.fin!==undefined&&M.fin!==L.fin){Object.assign(st,JSON.parse(M.fin));buildFloors();buildWalls();drawFinish();ch=true}
+ if(M.fin!==undefined&&M.fin!==L.fin){const f=JSON.parse(M.fin);delete st.art;delete st.artm;Object.assign(st,f);finApplied();ch=true}
  if(pc){savePH();drawCat()}if(ch)afterRemote()}
 async function loadImg(id){if(FETCH.has(id)||!PH[id]||PH[id].img)return;FETCH.add(id);
  try{const r=await gh('GET',GDIR+'/photos/'+id+'.jpg');if(r.st===200&&r.j&&typeof r.j.content==='string'){const img='data:image/jpeg;base64,'+r.j.content.replace(/\s/g,'');
@@ -121,4 +121,4 @@ function startShared(){if(CONN)goShared();else{setSt('');let later=null;try{late
 }
 
 // 시험용 손잡이 (토큰은 담지 않음)
-window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,get st(){return st},get PH(){return PH}};
+window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH}};

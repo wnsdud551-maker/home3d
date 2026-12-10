@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 .walk{bottom:12px;left:12px;align-items:center;max-width:calc(100% - 24px)}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 58%,rgb(45 35 25/.22) 100%)}
 .walk .chip{flex:none}
-.ibar{top:72px;left:12px;align-items:center;flex-wrap:nowrap;max-width:calc(100% - 24px);overflow-x:auto}
+.ibar{top:64px;left:12px;align-items:center;flex-wrap:nowrap;max-width:calc(100% - 24px);overflow-x:auto}
 .ibar b{flex:none;font-size:14px;padding:0 8px;white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .ibar .chip{flex:none}.ibar .del{color:#b42318}
 .stage.night .ibar b{color:#e8edf3}
@@ -98,31 +98,19 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
 <div class="app">
   <section class="stage" id="stage" aria-label="3D 집 모형">
     <canvas id="cv" tabindex="0"></canvas>
-    <div class="bar views" role="toolbar" aria-label="보는 위치">
-      <button class="chip" data-v="all" aria-pressed="true">전체</button>
-      <button class="chip" data-v="top" aria-pressed="false">위에서</button>
-      <button class="chip" data-v="living" aria-pressed="false">거실</button>
-      <button class="chip" data-v="kitchen" aria-pressed="false">주방</button>
-      <button class="chip" data-v="master" aria-pressed="false">안방</button>
-      <button class="chip" data-v="room2" aria-pressed="false">침실2</button>
-      <button class="chip" data-v="room3" aria-pressed="false">침실3</button>
-      <button class="chip" data-v="entry" aria-pressed="false">현관</button>
-    </div>
+    <div class="bar views" id="backBar" hidden role="toolbar" aria-label="보는 위치"><button class="chip" id="bOut">← 전체</button></div>
     <div class="vig" id="vig" hidden></div>
     <div class="bar ibar" id="ibar" hidden role="toolbar" aria-label="고른 물건">
       <b id="iName"></b>
       <button class="chip" id="iRL" aria-label="왼쪽으로 90도 돌리기">↺ 90°</button>
       <button class="chip" id="iRR" aria-label="오른쪽으로 90도 돌리기">↻ 90°</button>
       <button class="chip" id="iR15" aria-label="15도 돌리기">↻ 15°</button>
+      <button class="chip" id="iFlip">맞은편 벽으로</button>
       <button class="chip" id="iEdit">크기·색</button>
       <button class="chip del" id="iDel">삭제</button>
       <button class="chip" id="iX" aria-label="선택 닫기">✕</button>
     </div>
-    <div class="bar walk" id="walk" hidden role="toolbar" aria-label="걷기">
-      <button class="chip" id="bOut">밖에서 보기</button>
-      <span class="wtip">두 번 누르면 그곳으로 가요 · 두 손가락을 벌리면 앞으로, 오므리면 뒤로</span>
-    </div>
-    <p class="hint" id="hint">바닥을 두 번 누르면 그 자리에 들어가 둘러봐요. 가구는 벽 가까이 끌면 착 붙고, 더 끌면 떨어져요. 안에서 뒤로 물러나면 뒤쪽 벽을 잘라 내고 멀리서 보여 줘요.</p>
+    <p class="hint" id="hint">방을 누르면 그 방 안으로 들어가요.</p>
     <div class="load" id="load">3D 모형을 불러오는 중…</div>
   </section>
 
@@ -183,6 +171,8 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
       <div class="row"><span class="lab">공간</span><span id="fr" class="row" style="margin:0"></span></div>
       <div class="row"><span class="lab">벽지</span><div class="sw" id="wl"></div><input type="color" id="wc" aria-label="벽지 색 직접 고르기"></div>
       <div class="row" style="margin:0"><span class="lab">바닥</span><span id="fl" class="row" style="margin:0"></span></div>
+      <div class="row" style="margin:10px 0 0"><span class="lab">아트월</span><span id="artw" class="row" style="margin:0"></span></div>
+      <div class="row" style="margin:6px 0 0"><span class="lab">재질</span><span id="artm" class="row" style="margin:0"></span></div>
       <p class="note">집 전체를 고르면 모든 방이 같은 마감으로 바뀌어요. 욕실, 현관, 발코니 바닥은 따로 고르지 않으면 타일로 둬요.</p>
     </section>
 

@@ -6,7 +6,7 @@ function schedPush(){if(!DB||!ready||!canW)return;clearTimeout(pushT);pushT=setT
 function push(){if(!DB||!ready||!canW)return;const cur={};
  for(const it of st.items){if(it.fix)continue;cur[it.id]=1;const o=itemJSON(it),j=JSON.stringify(o);if(SY.items[it.id]!==j){SY.items[it.id]=j;DB.doc('items/'+it.id).set(o).catch(e=>{delete SY.items[it.id];syncFail(e)})}}
  for(const id of Object.keys(SY.items))if(!cur[id]){delete SY.items[id];DB.doc('items/'+id).delete().catch(syncFail)}
- const f=finOf(),fj=JSON.stringify(f);if(SY.fin!==fj){SY.fin=fj;DB.doc('home/finish').set(f).catch(e=>{SY.fin=null;syncFail(e)})}}
+ const f=finOf(),fj=JSON.stringify(f);if(SY.fin!==fj){SY.fin=fj;DB.doc('home/finish').set(JSON.parse(fj)).catch(e=>{SY.fin=null;syncFail(e)})}}
 function pushPhoto(id){if(!DB||!ready||!canW||!PH[id]||SY.ph[id])return;SY.ph[id]=1;DB.doc('photos/'+id).set(PH[id]).catch(e=>{delete SY.ph[id];syncFail(e);msg('사진이 커서 함께 쓰는 저장소에 올리지 못했을 수 있어요.')})}
 function photoRemoved(id){if(DB&&ready&&canW){delete SY.ph[id];DB.doc('photos/'+id).delete().catch(syncFail)}}
 function afterRemote(){last=snapS();undo=[];try{localStorage.setItem(KEY,last)}catch(e){}dirty=true}
@@ -21,7 +21,7 @@ function onItems(snap){if(snap.metadata&&snap.metadata.fromCache)return;const re
  for(const id of Object.keys(SY.items))if(!rem[id]&&!find(id))delete SY.items[id];
  if(ready)shareStatus();afterRemote()}
 function onFinish(snap){if(snap.metadata&&snap.metadata.fromCache)return;if(!snap.exists)return;const f=cleanFin(snap.data());if(!f)return;const fj=JSON.stringify(f);SY.fin=fj;
- if(JSON.stringify(finOf())!==fj){Object.assign(st,JSON.parse(fj));buildFloors();buildWalls();drawFinish();afterRemote()}}
+ if(JSON.stringify(cleanFin(finOf()))!==fj){delete st.art;delete st.artm;Object.assign(st,JSON.parse(fj));finApplied();afterRemote()}}
 function onPhotos(snap){if(snap.metadata&&snap.metadata.fromCache)return;const seen={};let ch=false;
  for(const d of snap.docs){if(!/^[a-z0-9]{4,30}$/.test(d.id))continue;const p=cleanPhoto(d.data());if(!p)continue;seen[d.id]=1;SY.ph[d.id]=1;
   if(!PH[d.id]||PH[d.id].img!==p.img||JSON.stringify({...PH[d.id],img:0})!==JSON.stringify({...p,img:0})){PH[d.id]=p;regPhoto(d.id);if(phTex[d.id]){phTex[d.id].dispose();delete phTex[d.id]}st.items.filter(i=>i.t==='ph_'+d.id).forEach(buildItem);ch=true}}

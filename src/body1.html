@@ -57,60 +57,63 @@ const SW=['#f2efe9','#d9cbb5','#b88a5a','#7a5236','#6e5a4e','#c9d3dc','#7f8790',
 
 const CAT=[
 ['거실',[
- {t:'sofa3',b:'sofa',n:'3인 소파',w:220,d:92,h:82,c:'#a7a39c'},
- {t:'sofa2',b:'sofa',n:'2인 소파',w:170,d:90,h:82,c:'#a7a39c'},
- {t:'tv',b:'tv',n:'TV 65인치',w:145,d:5,h:84,c:'#121416',e:70},
- {t:'tv75',b:'tv',n:'TV 75인치',w:168,d:5,h:97,c:'#121416',e:65},
- {t:'tvstand',b:'stand',n:'거실장',w:180,d:40,h:45,c:'#d9cbb5'},
- {t:'coffee',b:'table',n:'소파 테이블',w:100,d:55,h:40,c:'#b88a5a'},
- {t:'rug',b:'rug',n:'러그',w:200,d:140,h:1,c:'#d3cabd'},
- {t:'aircon',b:'aircon',n:'스탠드 에어컨',w:40,d:36,h:185,c:'#f4f4f2'},
- {t:'sysac',b:'sysac',n:'시스템 에어컨',w:100,d:40,h:5,c:'#f4f4f2'},
- {t:'plant',b:'plant',n:'화분',w:45,d:45,h:110,c:'#4f7d4a'}]],
+ {t:'sofaL',b:'sofaL',n:'4인용 소파(ㄱ자)',w:280,d:165,h:82,c:'#a7a39c'},
+ {t:'tv75',b:'tv',n:'벽걸이 TV 75인치',w:168,d:5,h:97,c:'#121416',e:65},
+ {hide:1,t:'sofa3',b:'sofa',n:'3인 소파',w:220,d:92,h:82,c:'#a7a39c'},
+ {hide:1,t:'sofa2',b:'sofa',n:'2인 소파',w:170,d:90,h:82,c:'#a7a39c'},
+ {hide:1,t:'tv',b:'tv',n:'TV 65인치',w:145,d:5,h:84,c:'#121416',e:70},
+ {hide:1,t:'tvstand',b:'stand',n:'거실장',w:180,d:40,h:45,c:'#d9cbb5'},
+ {hide:1,t:'coffee',b:'table',n:'소파 테이블',w:100,d:55,h:40,c:'#b88a5a'},
+ {hide:1,t:'rug',b:'rug',n:'러그',w:200,d:140,h:1,c:'#d3cabd'},
+ {hide:1,t:'aircon',b:'aircon',n:'스탠드 에어컨',w:40,d:36,h:185,c:'#f4f4f2'},
+ {hide:1,t:'sysac',b:'sysac',n:'시스템 에어컨',w:100,d:40,h:5,c:'#f4f4f2'},
+ {hide:1,t:'plant',b:'plant',n:'화분',w:45,d:45,h:110,c:'#4f7d4a'}]],
 ['침실',[
  {t:'bedK',b:'bed',n:'킹 침대',w:180,d:210,h:100,c:'#b99872'},
  {t:'bedQ',b:'bed',n:'퀸 침대',w:160,d:210,h:100,c:'#b99872'},
- {t:'bedSS',b:'bed',n:'슈퍼싱글 침대',w:110,d:200,h:90,c:'#d9cbb5'},
+ {hide:1,t:'bedSS',b:'bed',n:'슈퍼싱글 침대',w:110,d:200,h:90,c:'#d9cbb5'},
  {t:'crib',b:'crib',n:'아기 침대',w:70,d:130,h:95,c:'#efe9df'},
  {t:'wardrobe',b:'cab',n:'옷장',w:120,d:60,h:210,c:'#ece8e1'},
  {t:'drawer',b:'drawer',n:'서랍장',w:100,d:45,h:80,c:'#ece8e1'},
  {t:'dresser',b:'dresser',n:'화장대',w:90,d:40,h:75,c:'#d9cbb5'},
- {t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
- {t:'chair',b:'chair',n:'의자',w:45,d:50,h:85,c:'#3f4a55'},
- {t:'shelf',b:'shelf',n:'책장',w:80,d:30,h:180,c:'#ece8e1'}]],
+ {hide:1,t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
+ {hide:1,t:'chair',b:'chair',n:'의자',w:45,d:50,h:85,c:'#3f4a55'},
+ {hide:1,t:'shelf',b:'shelf',n:'책장',w:80,d:30,h:180,c:'#ece8e1'}]],
 ['주방·가전',[
- {t:'counter',b:'counter',n:'주방 하부장',w:240,d:60,h:85,c:'#eeece8'},
- {t:'upper',b:'upper',n:'상부장',w:240,d:35,h:70,c:'#eeece8',e:150},
- {t:'island',b:'island',n:'아일랜드',w:140,d:80,h:90,c:'#eeece8'},
- {t:'dining4',b:'table',n:'4인 식탁',w:140,d:80,h:74,c:'#b88a5a'},
- {t:'dining6',b:'table',n:'6인 식탁',w:180,d:90,h:74,c:'#b88a5a'},
- {t:'fridge',b:'fridge',n:'양문형 냉장고',w:91,d:92,h:180,c:'#d6d9dc'},
- {t:'fridge4',b:'fridge',n:'4도어 냉장고',w:91,d:92,h:182,c:'#d6d9dc'},
- {t:'kimchi',b:'kimchi',n:'김치냉장고',w:75,d:85,h:95,c:'#d6d9dc'},
- {t:'fcab',b:'fcab',n:'냉장고장',w:100,d:70,h:230,c:'#f2f0ec',e:190},
- {t:'kcab',b:'fcab',n:'김치냉장고장',w:85,d:70,h:230,c:'#f2f0ec',e:100},
+ {t:'dining4c',b:'dining',n:'4인 식탁(의자 포함)',w:140,d:150,h:74,c:'#b88a5a'},
+ {t:'fridge4',b:'fridge',n:'4도어 냉장고',w:91,d:92,h:183,c:'#cbcac6'},
+ {t:'kimchi',b:'kimchi',n:'김치냉장고',w:70,d:80,h:185,c:'#cbcac6'},
+ {hide:1,t:'counter',b:'counter',n:'주방 하부장',w:240,d:60,h:85,c:'#eeece8'},
+ {hide:1,t:'upper',b:'upper',n:'상부장',w:240,d:35,h:70,c:'#eeece8',e:150},
+ {hide:1,t:'island',b:'island',n:'아일랜드',w:140,d:80,h:90,c:'#eeece8'},
+ {hide:1,t:'dining4',b:'table',n:'4인 식탁',w:140,d:80,h:74,c:'#b88a5a'},
+ {hide:1,t:'dining6',b:'table',n:'6인 식탁',w:180,d:90,h:74,c:'#b88a5a'},
+ {hide:1,t:'fridge',b:'fridge',n:'양문형 냉장고',w:91,d:92,h:180,c:'#d6d9dc'},
+ {hide:1,t:'fcab',b:'fcab',n:'냉장고장',w:100,d:70,h:230,c:'#f2f0ec',e:190},
+ {hide:1,t:'kcab',b:'fcab',n:'김치냉장고장',w:85,d:70,h:230,c:'#f2f0ec',e:100},
  {t:'washer',b:'washer',n:'세탁기',w:68,d:75,h:100,c:'#e9eaeb'},
  {t:'dryer',b:'washer',n:'건조기',w:68,d:78,h:100,c:'#e9eaeb'},
- {t:'styler',b:'styler',n:'의류관리기',w:45,d:60,h:196,c:'#3b3f44'},
- {t:'box',b:'box',n:'수납장',w:80,d:40,h:90,c:'#ece8e1'}]],
+ {hide:1,t:'styler',b:'styler',n:'의류관리기',w:45,d:60,h:196,c:'#3b3f44'},
+ {hide:1,t:'box',b:'box',n:'수납장',w:80,d:40,h:90,c:'#ece8e1'}]],
 ['조명',[
+ {t:'ind',b:'ind',n:'간접조명',w:300,d:300,h:6,c:'#ffffff',L:1},
  {t:'cove',b:'cove',n:'우물천장 간접조명',w:330,d:380,h:12,c:'#ffffff',L:1},
- {t:'panel',b:'panel',n:'LED 평판등',w:60,d:60,h:5,c:'#ffffff',L:1},
- {t:'ceil',b:'ceil',n:'원형 천장등',w:60,d:60,h:8,c:'#ffffff',L:1},
- {t:'down',b:'down',n:'매입등',w:12,d:12,h:3,c:'#ffffff',L:1},
- {t:'pendant',b:'pendant',n:'펜던트',w:35,d:35,h:28,c:'#2f3438',e:145,L:1},
+ {hide:1,t:'panel',b:'panel',n:'LED 평판등',w:60,d:60,h:5,c:'#ffffff',L:1},
+ {hide:1,t:'ceil',b:'ceil',n:'원형 천장등',w:60,d:60,h:8,c:'#ffffff',L:1},
+ {hide:1,t:'down',b:'down',n:'매입등',w:12,d:12,h:3,c:'#ffffff',L:1},
+ {hide:1,t:'pendant',b:'pendant',n:'펜던트',w:35,d:35,h:28,c:'#2f3438',e:145,L:1},
  {t:'line',b:'line',n:'라인 조명',w:120,d:6,h:4,c:'#ffffff',L:1},
- {t:'floorlamp',b:'floorlamp',n:'플로어 스탠드',w:40,d:40,h:160,c:'#f2ede4',L:1},
- {t:'tablelamp',b:'tablelamp',n:'무드등',w:25,d:25,h:45,c:'#f2ede4',L:1},
- {t:'fan',b:'fan',n:'실링팬',w:130,d:130,h:30,c:'#f4f4f2'}]],
+ {hide:1,t:'floorlamp',b:'floorlamp',n:'플로어 스탠드',w:40,d:40,h:160,c:'#f2ede4',L:1},
+ {hide:1,t:'tablelamp',b:'tablelamp',n:'무드등',w:25,d:25,h:45,c:'#f2ede4',L:1},
+ {hide:1,t:'fan',b:'fan',n:'실링팬',w:130,d:130,h:30,c:'#f4f4f2'}]],
 ['벽·마감',[
  {t:'artMarble',b:'art',n:'대리석 아트월',w:300,d:2,h:230,c:'#f2f1ee'},
  {t:'artTile',b:'art',n:'포세린 아트월',w:300,d:2,h:230,c:'#d8cfc2'},
- {t:'mirror',b:'mirror',n:'전신 거울',w:60,d:3,h:170,c:'#2f3438'}]],
+ {hide:1,t:'mirror',b:'mirror',n:'전신 거울',w:60,d:3,h:170,c:'#2f3438'}]],
 ['내 사진',[]]
 ];
 const DEF={};CAT.forEach(([,l])=>l.forEach(d=>DEF[d.t]=d));
-DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};
+DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};DEF.tall={t:'tall',b:'tall',n:'키큰장',w:60,d:65,h:230,c:'#d2d1cd'};
 /* 내 사진으로 만든 가구: 사진은 이 기기에만 저장 */
 const PKEY='dalseong74-photos';let PH={},PH_IMG_LOCAL=true;
 function savePH(){try{localStorage.setItem(PKEY,JSON.stringify(PH_IMG_LOCAL?PH:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,{...v,img:undefined}]))));return true}catch(e){return false}}
@@ -123,7 +126,6 @@ function make(t,x,z,r,o){const d=DEF[t];const it={id:uid(),t,x,z,r:r||0,w:d.w,d:
 const KC='#86715f',KU='#f2f0ec';
 /* 처음 상태: 집에 원래 붙어 있는 것만 */
 function start(){const items=[
- make('artTile',725,303,-90,{w:350,n:'거실 아트월'}),
  make('counter',447,1114,180,{w:245,c:KC,hob:false,splash:1}),make('upper',447,1126,180,{w:245,c:KU}),
  make('counter',360,962,90,{w:258,c:KC,sink:false,splash:1}),make('upper',348,962,90,{w:258,c:KU,hood:1}),
  make('counter',390,810,180,{w:120,c:KC,sink:false,hob:false,n:'주방 하부장(ㄷ자 끝)'}),
@@ -136,8 +138,21 @@ function start(){const items=[
  const x0=cx(583)+6,x1=cx(372)-6,z0=cz(1320)+10,z1=cz(1118)-6;
  const mx=Math.round((x0+x1)/2),TB=45,CB=15;
  items.unshift(make('tray',mx,Math.round((z0+z1)/2),0,{w:x1-x0,d:z1-z0,fix:1}),make('sysac',mx,Math.round(z0+CB+TB/2),0,{top:H-10,w:110,d:36,fix:1}));
- const iz0=z0+CB+TB,iz1=z1-TB;for(let k=0;k<3;k++)items.push(make('panel',mx,Math.round(iz0+(iz1-iz0)*(k+.5)/3),0,{w:62,d:62,fix:1}));
+ const iz0=z0+CB+TB,iz1=z1-TB;
+ items.push(make('cove',mx,Math.round((iz0+iz1)/2),0,{w:x1-x0-TB*2,d:iz1-iz0,band:0,th:10,fix:1,n:'우물천장 간접조명'}));
+ for(const x of[x0+TB/2,x1-TB/2])for(let k=0;k<3;k++)items.push(make('down',Math.round(x),Math.round(iz0+40+(iz1-iz0-80)*k/2),0,{fix:1}));
+ /* 냉장고장 벽: 침실3 벽을 따라 키큰장(오븐) · 냉장고 자리 · 김치냉장고 자리 · 키큰장 두 칸 */
+ const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
+ for(const [t,w,o] of[['tall',60,{oven:1,n:'키큰장(오븐)'}],['fcab',100,{e:192,n:'냉장고 자리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['tall',60,{n:'키큰장'}],['tall',60,{n:'키큰장'}]]){
+  items.push(make(t,fx-fd/2,Math.round(fz+w/2),270,{w,d:fd,h:H,c:KC2,fix:1,...o}));fz+=w}
  return{floor:'tile',wall:'#eeede9',rf:{'안방':'white','침실2':'white','침실3':'white','드레스룸':'white','드레스룸2':'white'},rw:{},items}}
+
+/* 거실 아트월: a 안방 쪽 · b 침실2 쪽 · both 양쪽 · none 없음 */
+function artItems(){const a=st&&st.art||'a',t=st&&st.artm==='marble'?'artMarble':'artTile',z=Math.round(MZ(303)),out=[];
+ if(a==='a'||a==='both')out.push(make(t,cx(372)-7,z,270,{w:350,n:'거실 아트월',fix:1}));
+ if(a==='b'||a==='both')out.push(make(t,cx(583)+7,z,90,{w:350,n:'거실 아트월',fix:1}));return out}
+// 붙박이(고정) 항목은 저장된 것을 쓰지 않고 늘 새로 만들어요 → 붙박이를 고치면 모든 기기에 바로 반영
+function withFixed(){st.items=[...start().items,...artItems(),...st.items.filter(i=>!i.fix)]}
 
 /* ---------- 3D 기본 ---------- */
 const stage=$('#stage'),cv=$('#cv');
@@ -329,8 +344,8 @@ const B={
  upper(g,{w,d,h,c,e,hood}){e=e??150;if(hood){bx(g,62,7,48,'#c3c6c9',0,e-3.5,(48-d)/2-d/2+d/2,.25,true);bx(g,56,.6,40,'#3a3d40',0,e-7.3,(48-d)/2,.4,true)}bx(g,w,h,d,c,0,e+h/2,0,.5);const n=Math.max(2,Math.round(w/60));for(let i=1;i<n;i++)bx(g,.6,h-4,.6,tone(c,.8),-w/2+i*w/n,e+h/2,d/2+.3,.8,true)},
  island(g,{w,d,h,c}){bx(g,w,h-4,d-8,c,0,(h-4)/2,0,.45);bx(g,w,4,d,'#dcd8d1',0,h-2,0,.3)},
  box(g,{w,d,h,c}){bx(g,w,h,d,c,0,h/2,0,.6);const n=Math.max(1,Math.round(w/50));for(let i=1;i<n;i++)bx(g,.6,h-6,.6,tone(c,.78),-w/2+i*w/n,h/2,d/2+.3,.8,true)},
- fridge(g,it){const {w,d,h,c,t}=it;RAD=2;bx(g,w,h,d,c,0,h/2,0,.3);RAD=1.2;bx(g,.6,t==='fridge4'?h*.45:h-4,.6,tone(c,.55),0,t==='fridge4'?h*.25:h/2,d/2+.3,.5,true);if(t==='fridge4')bx(g,w-2,.6,.6,tone(c,.55),0,h*.5,d/2+.3,.5,true)},
- kimchi(g,{w,d,h,c}){RAD=2;bx(g,w,h,d,c,0,h/2,0,.3);RAD=1.2;for(const f of[1/3,2/3])bx(g,w-2,.6,.6,tone(c,.55),0,h*f,d/2+.3,.5,true)},
+ fridge(g,it){const {w,d,h,c,t}=it,gv='#1f2124';RAD=2;bx(g,w,h,d,c,0,h/2,0,.3);RAD=1.2;if(t==='fridge4'){bx(g,.8,h-2,.8,gv,0,h/2,d/2+.3,.5,true);bx(g,w-1,.8,.8,gv,0,h*.43,d/2+.3,.5,true)}else bx(g,.6,h-4,.6,tone(c,.55),0,h/2,d/2+.3,.5,true)},
+ kimchi(g,{w,d,h,c}){RAD=2;bx(g,w,h,d,c,0,h/2,0,.3);RAD=1.2;for(const f of(h>140?[.22,.44]:[1/3,2/3]))bx(g,w-1,.8,.8,'#1f2124',0,h*f,d/2+.3,.5,true)},
  fcab(g,{w,d,h,c,e}){const nh=Math.min(e??190,h-10),T=3,iw=w-2*T;bx(g,T,h,d,c,-w/2+T/2,h/2,0,.5);bx(g,T,h,d,c,w/2-T/2,h/2,0,.5);bx(g,iw,h-nh,d,c,0,nh+(h-nh)/2,0,.5);bx(g,iw,nh,1.5,tone(c,.9),0,nh/2,-d/2+.75,.7,true);
   const n=Math.max(1,Math.round(iw/50));for(let i=1;i<n;i++)bx(g,.6,h-nh-4,.6,tone(c,.75),-w/2+T+i*iw/n,nh+(h-nh)/2,d/2+.3,.8,true);bx(g,iw,.6,.6,tone(c,.8),0,nh+.5,d/2+.3,.8,true)},
  photo(g,it){const D=DEF[it.t],p=PH[D.pid];if(!p)return;let tx=phTex[D.pid];if(!tx&&!p.img){const sd=mat(it.c,.6),y=p.shape==='flat'?(it.e??100)+it.h/2:it.h/2;const m=new THREE.Mesh(new THREE.BoxGeometry(cm(it.w),cm(it.h),cm(it.d)),sd);m.position.y=cm(y);m.castShadow=m.receiveShadow=true;g.add(m);return}if(!tx){tx=new THREE.TextureLoader().load(p.img,()=>{dirty=true});tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;tx.userData.keep=1;phTex[D.pid]=tx}
@@ -342,7 +357,7 @@ const B={
   const m=new THREE.MeshStandardMaterial({map:tx,roughness:t==='artMarble'?.18:.45,envMapIntensity:1});m.userData.own=1;RAD=0;bx(g,w,h,d,m,0,h/2,0,0,true).castShadow=false;RAD=1.2},
  mirror(g,{w,d,h,c}){bx(g,w,h,d,c,0,h/2+10,0,.4);const m=new THREE.MeshStandardMaterial({color:'#dfe6ea',metalness:1,roughness:.02});m.userData.own=1;bx(g,w-4,h-4,.4,m,0,h/2+10,d/2+.2,0,true)},
  fan(g,{w,h,c}){cyl(g,1,1,12,'#cfcfcc',0,H-6,0);cyl(g,9,7,10,c,0,H-17,0);for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(cm(w/2-8),cm(1),cm(12)),mat(c,.6));const a=i*Math.PI*2/3;b.position.set(cm(Math.cos(a)*(w/4+4)),cm(H-18),cm(Math.sin(a)*(w/4+4)));b.rotation.y=-a;b.castShadow=true;g.add(b)}},
- cove(g,it,lm){const {w,d}=it,band=40,th=12;for(const [bw,bd,x,z] of[[w+band*2,band,0,-(d/2+band/2)],[w+band*2,band,0,d/2+band/2],[band,d,-(w/2+band/2),0],[band,d,w/2+band/2,0]])bx(g,bw,th,bd,'#f6f6f3',x,H-th/2,z,.95,true);
+ cove(g,it,lm){const {w,d}=it,band=it.band??40,th=it.th??12;if(band>0)for(const [bw,bd,x,z] of[[w+band*2,band,0,-(d/2+band/2)],[w+band*2,band,0,d/2+band/2],[band,d,-(w/2+band/2),0],[band,d,w/2+band/2,0]])bx(g,bw,th,bd,'#f6f6f3',x,H-th/2,z,.95,true);
   const gm=new THREE.MeshBasicMaterial({map:glowTex,color:lm.emissive,transparent:true,opacity:lm.emissiveIntensity*.9,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});gm.userData.own=1;
   const p=new THREE.Mesh(new THREE.PlaneGeometry(cm(w),cm(d)),gm);p.rotation.x=Math.PI/2;p.position.y=cm(H-.6);g.add(p);
   for(const [bw,bd,x,z] of[[w,2,0,-d/2+1],[w,2,0,d/2-1],[2,d,-w/2+1,0],[2,d,w/2-1,0]])bx(g,bw,2,bd,lm,x,H-th-1,z,.5,true)},
@@ -351,10 +366,16 @@ const B={
  down(g,it,lm){cyl(g,it.w/2,it.w/2,1,lm,0,H-1,0);cyl(g,it.w/2+1.5,it.w/2+1.5,.6,'#e8e8e8',0,H-.3,0)},
  pendant(g,it,lm){const e=it.e??145,h=it.h;cyl(g,.4,.4,H-(e+h),'#222222',0,(H+e+h)/2,0);const s=cyl(g,it.w*.12,it.w/2,h,it.c,0,e+h/2,0,true);s.material=new THREE.MeshStandardMaterial({color:it.c,side:THREE.DoubleSide,roughness:.5});s.material.userData.own=1;const b=new THREE.Mesh(new THREE.SphereGeometry(cm(6),16,10),lm);b.position.set(0,cm(e+5),0);g.add(b)},
  line(g,it,lm){bx(g,it.w,it.h,it.d,lm,0,H-it.h/2,0,.5,true)},
+ ind(g,it,lm){B.cove(g,{w:it.w-16,d:it.d-16,band:8,th:6},lm)},
+ sofaL(g,{w,d,h,c}){const md=Math.min(95,d),cw=Math.min(95,w/2.6),cz=(-d/2+md+d/2)/2,cd=d-md;RAD=3;bx(g,w,36,md,tone(c,.9),0,18,-d/2+md/2,1);bx(g,cw,36,cd,tone(c,.9),w/2-cw/2,18,cz,1);
+  RAD=7;bx(g,w-22,14,md-24,c,-11+2,44,-d/2+md/2+10,1);bx(g,cw-4,14,cd+10,c,w/2-cw/2,44,cz-3,1);bx(g,w,h-36,22,c,0,36+(h-36)/2,-d/2+11,1);bx(g,18,62,md,tone(c,.93),-w/2+9,31,-d/2+md/2,1);RAD=1.2},
+ dining(g,{w,d,h,c}){const td=Math.max(60,d-70);B.table(g,{w,d:td,h,c});for(const sz of[-1,1])for(const sx of[-1,1]){const cg=new THREE.Group();B.chair(cg,{w:44,d:46,h:82,c:'#e9e5de'});cg.position.set(cm(sx*w/4),0,cm(sz*(td/2+6)));cg.rotation.y=sz>0?Math.PI:0;g.add(cg)}},
+ tall(g,{w,d,h,c,oven,split}){const gv='#1f2124';bx(g,w,h,d,c,0,h/2,0,.55);const n=w>70?2:1;for(let i=1;i<n;i++)bx(g,.8,h-2,.8,gv,-w/2+i*w/n,h/2,d/2+.3,.6,true);
+  const sp=split??92;bx(g,w-1,.8,.8,gv,0,sp,d/2+.3,.6,true);if(oven){bx(g,w-6,40,2,'#141516',0,121,d/2+.5,.2,true);bx(g,w-14,22,.6,'#2d3135',0,126,d/2+1.6,.1,true);bx(g,w-14,7,.6,'#e8e8e6',0,107,d/2+1.6,.3,true);bx(g,w-1,.8,.8,gv,0,100,d/2+.3,.6,true);bx(g,w-1,.8,.8,gv,0,142,d/2+.3,.6,true)}},
  floorlamp(g,it,lm){const h=it.h;cyl(g,15,16,3,'#2b2b2b',0,1.5,0);cyl(g,1.2,1.2,h-30,'#2b2b2b',0,(h-30)/2+3,0);const s=cyl(g,it.w*.32,it.w/2,30,it.c,0,h-15,0,true);s.material=new THREE.MeshStandardMaterial({color:it.c,side:THREE.DoubleSide,roughness:.9,emissive:lm.emissive,emissiveIntensity:lm.emissiveIntensity*.35});s.material.userData.own=1;const b=new THREE.Mesh(new THREE.SphereGeometry(cm(5),12,8),lm);b.position.set(0,cm(h-16),0);g.add(b)},
  tablelamp(g,it,lm){const h=it.h;cyl(g,it.w*.3,it.w*.34,h*.45,'#d9cbb5',0,h*.225,0);const s=cyl(g,it.w*.36,it.w/2,h*.5,it.c,0,h*.75,0,true);s.material=new THREE.MeshStandardMaterial({color:it.c,side:THREE.DoubleSide,roughness:.9,emissive:lm.emissive,emissiveIntensity:lm.emissiveIntensity*.45});s.material.userData.own=1}
 };
-const LIGHT_Y={ceil:H-20,panel:H-15,down:H-3,line:H-12,cove:H-35};
+const LIGHT_Y={ceil:H-20,panel:H-15,down:H-3,line:H-12,cove:H-35,ind:H-20};
 
 function buildItem(it){const d=DEF[it.t];if(!d)return;const g=new THREE.Group();g.userData.id=it.id;let lm=null;
  if(d.L){const L=it.L||(it.L={on:true,k:4000,p:1});lm=new THREE.MeshStandardMaterial({color:L.on?'#ffffff':'#d9d9d9',emissive:KEL[L.k]||KEL[4000],emissiveIntensity:L.on?1:0,roughness:.4,toneMapped:false});lm.userData.own=1}
@@ -363,7 +384,7 @@ function buildItem(it){const d=DEF[it.t];if(!d)return;const g=new THREE.Group();
   if(d.b==='down'){base=1.6;li=new THREE.SpotLight(col,0,6,Math.PI/3.2,.7,1.4);li.position.set(0,cm(H-4),0);li.target.position.set(0,0,0);g.add(li.target)}
   else{base=d.b==='panel'?.6:d.b==='cove'?.9:d.b==='ceil'?.8:d.b==='line'?.6:.8;const y=d.b==='pendant'?(it.e??145)-6:d.b==='floorlamp'?it.h-18:d.b==='tablelamp'?it.h*.7:LIGHT_Y[d.b];li=new THREE.PointLight(col,0,d.b==='tablelamp'?3.5:7,1.6);li.position.set(0,cm(y),0)}
   g.add(li);g.userData.light=li;g.userData.base=base*L.p;g.userData.on=L.on}
- if(d.b==='tray'){g.userData.ceil=1;g.visible=eye}
+ if(d.b==='tray'||(it.fix&&d.b==='cove')){g.userData.ceil=1;g.visible=eye}
  g.position.set(cm(it.x),0,cm(it.z));g.rotation.y=it.r*Math.PI/180;
  const old=groups.get(it.id);if(old){itemG.remove(old);dispose(old)}
  itemG.add(g);groups.set(it.id,g);applyLight(g);dirty=true}
@@ -384,7 +405,7 @@ const VIEWS={
  entry:{p:[2.4,1.5,4.9],t:[2.1,1.1,7.8],eye:1}
 };
 for(const V of Object.values(VIEWS))if(V.eye)for(const k of['p','t'])V[k]=[MX(V[k][0]*100)/100,V[k][1],MZ(V[k][2]*100)/100];
-function setEye(on){if(eye===on)return;eye=on;$('#vig').hidden=!on;ceilG.visible=on;groups.forEach(g=>{if(g.userData.ceil)g.visible=on});sky.visible=on;$('#walk').hidden=!on;$('#hint').hidden=on;buildWalls();groups.forEach(applyLight);dirty=true}
+function setEye(on){if(eye===on)return;eye=on;$('#vig').hidden=!on;ceilG.visible=on;groups.forEach(g=>{if(g.userData.ceil)g.visible=on});sky.visible=on;$('#backBar').hidden=!on;$('#hint').hidden=on||hintSeen();buildWalls();groups.forEach(applyLight);dirty=true}
 function lookFrom(p,dir){setEye(true);cam.fov=64;cam.updateProjectionMatrix();cam.position.copy(p);ctl.target.copy(p).addScaledVector(dir.normalize(),0.05);anchor.copy(p);
  Object.assign(ctl,{minDistance:0.01,maxDistance:0.2,enableZoom:false,enablePan:false,enableRotate:true,rotateSpeed:-0.26,minPolarAngle:0.3,maxPolarAngle:Math.PI-0.45});
  ctl.mouseButtons.LEFT=THREE.MOUSE.ROTATE;ctl.touches.ONE=THREE.TOUCH.ROTATE;labelG.visible=false;ctl.update();dirty=true}
@@ -451,7 +472,7 @@ window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)retur
 /* 벽 가까이(15cm) 오면 착 붙고, 더 끌면 떨어져요. 벽걸이 TV·아트월·거울은 벽 쪽으로 돌아서 붙고, 냉장고·세탁기는 냉장고장 칸에 쏙 들어가요 */
 const FACES=[];for(const w of WALLS){const lo=w.s0-w.t/2,hi=w.s1+w.t/2,cuts=w.ops.filter(o=>o[2]!=='w').map(o=>[o[0],o[1]]).sort((a,b)=>a[0]-b[0]);let s=lo;const segs=[];
  for(const[a,b]of cuts){if(a>s)segs.push([s,a]);s=Math.max(s,b)}if(hi>s)segs.push([s,hi]);for(const[a,b]of segs)for(const sd of[1,-1])FACES.push({ax:w.hor?'z':'x',pos:w.c+sd*w.t/2,sd,lo:a,hi:b})}
-const NOSNAP=new Set(['cove','panel','ceil','down','pendant','line','fan','sysac','tray','rug']),WALLMOUNT=new Set(['tv','art','mirror']),FITS=new Set(['fridge','kimchi','washer','styler']);
+const NOSNAP=new Set(['ind','cove','panel','ceil','down','pendant','line','fan','sysac','tray','rug']),WALLMOUNT=new Set(['tv','art','mirror']),FITS=new Set(['fridge','kimchi','washer','styler']);
 function ext(it){const a=it.r*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));return[(c*it.w+s*it.d)/2,(s*it.w+c*it.d)/2]}
 function nearFace(ax,it,hw,hd,lim){let best=null,bd=lim;for(const f of FACES){if(f.ax!==ax)continue;const al=ax==='z'?it.x:it.z,half=ax==='z'?hw:hd,p=ax==='z'?it.z:it.x,h2=ax==='z'?hd:hw;
   if(Math.min(al+half,f.hi)-Math.max(al-half,f.lo)<Math.min(15,half))continue;if(f.sd>0?p<f.pos:p>f.pos)continue;
@@ -480,14 +501,14 @@ function onFace(it,f,al){it.r=f.ax==='z'?(f.sd>0?0:180):(f.sd>0?90:270);const ha
 // 벽면 f를 따라 가운데(또는 pref)부터 양옆으로 빈자리를 찾아요
 function alongFace(it,f,pref){const c=pref??(f.lo+f.hi)/2;for(let k=0;k<40;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*15;if(!onFace(it,f,c+off))return false;if(!blocked(it))return true;if(Math.ceil(k/2)*15>f.hi-f.lo)break}return false}
 function inRoom(it,names,opt={}){for(const n of names){const R=roomN(n);if(!R)continue;let fs=roomFaces(R);if(opt.faces)fs=opt.faces(fs,R);for(const f of fs)if(alongFace(it,f,opt.pref&&opt.pref(f)))return n}return null}
-function inMiddle(it,names,r){for(const n of names){const R=roomN(n);if(!R)continue;it.r=r||0;const cx0=R.x+R.w/2,cz0=R.z+R.d/2;
-  for(let k=0;k<25;k++){const a=k*2.4,rad=k?12+k*6:0;it.x=Math.round(cx0+Math.cos(a)*rad);it.z=Math.round(cz0+Math.sin(a)*rad);if(!blocked(it))return n}}return null}
+function inZone(it,R,r){it.r=r||0;const cx0=R.x+R.w/2,cz0=R.z+R.d/2;for(let k=0;k<25;k++){const a=k*2.4,rad=k?12+k*6:0;it.x=Math.round(cx0+Math.cos(a)*rad);it.z=Math.round(cz0+Math.sin(a)*rad);if(!blocked(it))return true}return false}
+function inMiddle(it,names,r){for(const n of names){const R=roomN(n);if(R&&inZone(it,R,r))return n}return null}
 const LIV='거실';
 function tvFace(){const R=roomN(LIV),fs=roomFaces(R),art=st.items.find(o=>DEF[o.t]&&DEF[o.t].b==='art'&&o.x>R.x&&o.x<R.x+R.w&&o.z>R.z&&o.z<R.z+R.d);
  if(art){let best=null,bd=60;for(const f of fs){const p=f.ax==='x'?art.x:art.z,al=f.ax==='x'?art.z:art.x;if(al<f.lo||al>f.hi)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}if(best)return{f:best,al:best.ax==='x'?art.z:art.x}}
  return fs[0]?{f:fs[0],al:(fs[0].lo+fs[0].hi)/2}:null}
 const KW=[[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
-function kindOf(it){const d=DEF[it.t];if(d.b!=='photo')return d.t==='kcab'?'kcab':d.b==='table'?({coffee:'coffee',desk:'desk'}[d.t]||'dining'):d.b==='bed'&&d.t==='bedSS'?'bedS':d.b;
+function kindOf(it){const d=DEF[it.t];if(d.b!=='photo')return d.b==='sofaL'?'sofa':d.t==='kcab'?'kcab':d.b==='table'?({coffee:'coffee',desk:'desk'}[d.t]||'dining'):d.b==='bed'&&d.t==='bedSS'?'bedS':d.b;
  for(const[re,k]of KW)if(re.test(it.n||d.n))return k;return null}
 const NICHE={fridge:'fcab',kimchi:'kcab'};
 function intoNiche(it,k){const want=NICHE[k],cabs=st.items.filter(o=>DEF[o.t]&&DEF[o.t].b==='fcab');
@@ -514,15 +535,30 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'desk':case'shelf':at=inRoom(it,['침실3','침실2','안방']);break;
   case'chair':{const dk=[...st.items].reverse().find(o=>DEF[o.t]&&DEF[o.t].t==='desk');if(dk){const a=dk.r*Math.PI/180,off=dk.d/2+it.d/2-12;it.r=(dk.r+180)%360;it.x=Math.round(dk.x+Math.sin(a)*off);it.z=Math.round(dk.z+Math.cos(a)*off);at='책상 앞'}else at=inRoom(it,['침실3','침실2']);break}
   case'counter':case'fcab':case'kcab':case'upper':at=inRoom(it,['주방·식당','다용도실']);break;
-  case'dining':case'island':at=inMiddle(it,['주방·식당']);break;
+  case'dining':{const K=roomN('주방·식당'),x1=cx(410)-6-70;at=inZone(it,{x:K.x+10,z:K.z+6,w:x1-K.x-10,d:225})?'주방·식당':inMiddle(it,['주방·식당']);break}
+  case'island':at=inMiddle(it,['주방·식당']);break;
   case'mirror':at=inRoom(it,['현관','드레스룸','드레스룸2','안방']);break;
-  case'cove':case'sysac':{const R=roomN(LIV);it.x=Math.round(R.x+R.w/2);it.z=Math.round(R.z+R.d/2);at=LIV;break}
+  case'sysac':{const R=roomN(LIV);it.x=Math.round(R.x+R.w/2);it.z=Math.round(R.z+R.d/2);at=LIV;break}
  }
  return at}
+/* 전체 보기에서 방을 누르면 그 방 안으로 */
+const hintSeen=()=>{try{return!!localStorage.getItem('home3d-hint')}catch(e){return true}};if(hintSeen())$('#hint').hidden=true;
+const ENTER={'거실':'living','주방·식당':'kitchen','안방':'master','침실2':'room2','침실3':'room3','현관':'entry'};
+function enterRoom(e){aim(e);if(!ray.ray.intersectPlane(floorP,hv))return;const R=roomAt(hv.x*100,hv.z*100);if(!R)return;try{localStorage.setItem('home3d-hint','1')}catch(er){}
+ const v=ENTER[R.k];if(v){setView(v);return}const lx=R.w>=R.d;
+ const p=lx?V3(cm(R.x+Math.min(40,R.w*.2)),1.5,cm(R.z+R.d/2)):V3(cm(R.x+R.w/2),1.5,cm(R.z+R.d-Math.min(40,R.d*.2))),t=lx?V3(cm(R.x+R.w),1.2,cm(R.z+R.d/2)):V3(cm(R.x+R.w/2),1.2,cm(R.z));
+ view='walk';lookFrom(p,t.sub(p))}
+/* 고른 물건을 같은 방 맞은편 벽으로 (예: TV를 아트월 반대쪽 벽에) */
+function flipWall(it){const R=ROOMS.find(r=>r.n&&it.x>=r.x&&it.x<=r.x+r.w&&it.z>=r.z&&it.z<=r.z+r.d)||roomAt(it.x,it.z);if(!R){msg('방 안에 있는 물건만 옮길 수 있어요.');return}
+ const a=it.r*Math.PI/180,bx_=-Math.sin(a),bz=-Math.cos(a),ax=Math.abs(bx_)>Math.abs(bz)?'x':'z',sd=(ax==='x'?bx_:bz)>0?1:-1,al=ax==='x'?it.z:it.x;
+ const fs=roomFaces(R).filter(f=>f.ax===ax&&f.sd===sd).sort((p,q)=>Math.abs((p.lo+p.hi)/2-al)-Math.abs((q.lo+q.hi)/2-al));
+ const old={x:it.x,z:it.z,r:it.r};for(const f of fs){if(alongFace(it,f,al)){buildItem(it);select(it.id);commit();msg('맞은편 벽으로 옮겼어요.');return}}
+ Object.assign(it,old);msg('맞은편에 붙일 벽이 없어요.')}
+$('#iFlip').onclick=()=>{const it=find(selId);if(it)flipWall(it)};
 // 그 자리를 볼 수 있는 화면 이름
 const VIEW_OF={'거실':'living','거실 TV 벽':'living','주방·식당':'kitchen','냉장고장':'kitchen','김치냉장고장':'kitchen','다용도실':'kitchen','안방':'master','드레스룸':'master','드레스룸2':'master','침실2':'room2','침실3':'room3','현관':'entry'};
 window.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid){ctl.enabled=true;if(drag.moved)commit();else if(down&&down.was)editSel();drag=null;down=null;return}
- if(down&&e.target===cv&&e.isPrimary&&tp.size<=1&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8){aim(e);if(!pick()){select(null);tapped(e)}}down=null});
+ if(down&&e.target===cv&&e.isPrimary&&tp.size<=1&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8){aim(e);if(!pick()){if(eye){select(null);tapped(e)}else if(selId)select(null);else enterRoom(e)}}down=null});
 window.addEventListener('pointercancel',()=>{if(drag){ctl.enabled=true;if(drag.moved)commit();drag=null}});
 let lastTap=null;
 function goThere(e){aim(e);if(pick()||!ray.ray.intersectPlane(floorP,hv))return;if(hv.x<0||hv.z<0||hv.x>cm(MAXX)||hv.z>cm(MAXZ))return;
@@ -565,7 +601,7 @@ let tab=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const PTAB=CAT.length-1;
 function drawCat(){$('#tabs').innerHTML=CAT.map(([g],i)=>`<button class="chip" role="tab" data-tab="${i}" aria-pressed="${i===tab}" aria-selected="${i===tab}">${g}</button>`).join('');
- const list=tab===PTAB?Object.keys(PH).map(id=>DEF['ph_'+id]):CAT[tab][1];
+ const list=tab===PTAB?Object.keys(PH).map(id=>DEF['ph_'+id]):CAT[tab][1].filter(d=>!d.hide);
  let html=list.map(d=>`<div class="addw"><button class="add" data-t="${d.t}">${d.mine&&PH[d.pid].img?`<img src="${PH[d.pid].img}" alt="">`:''}<b>${esc(d.n)}</b><span>${d.w}×${d.d}${d.L?'':' · 높이 '+d.h}</span></button>${d.mine?`<button class="x" data-delph="${d.pid}" aria-label="${esc(d.n)} 사진 지우기">×</button>`:''}</div>`).join('');
  if(tab===PTAB)html+=`<button class="add up" id="phUp"><b>＋ 사진 올리기</b><span>가전·가구 정면 사진</span></button>`;
  $('#cat').innerHTML=html;$('#phNote').hidden=tab!==PTAB;$('#catNote').hidden=tab===PTAB}
@@ -613,7 +649,11 @@ const FIN=['',...ROOMS.filter(r=>r.n&&r.f!=='bal').map(r=>r.n)];let fin='';
 function drawFinish(){$('#fr').innerHTML=FIN.map(k=>`<button class="chip k" data-r="${k}" aria-pressed="${k===fin}">${k||'집 전체'}</button>`).join('');
  const curW=fin?wallOf(ROOMS.find(r=>r.k===fin)):st.wall,curF=fin?floorOf(ROOMS.find(r=>r.k===fin)):st.floor;
  $('#wl').innerHTML=WALLC.map(([c,n])=>`<button style="background:${c}" data-w="${c}" aria-label="벽지 ${n}" title="${n}" aria-pressed="${c===curW}"></button>`).join('');$('#wc').value=curW;
- $('#fl').innerHTML=Object.entries(FLOORS).map(([k,[n]])=>`<button class="chip k" data-f="${k}" aria-pressed="${k===curF}">${n}</button>`).join('')}
+ $('#fl').innerHTML=Object.entries(FLOORS).map(([k,[n]])=>`<button class="chip k" data-f="${k}" aria-pressed="${k===curF}">${n}</button>`).join('');
+ $('#artw').innerHTML=[['a','안방 쪽 벽'],['b','침실2 쪽 벽'],['both','양쪽'],['none','없음']].map(([k,n])=>`<button class="chip k" data-art="${k}" aria-pressed="${k===(st.art||'a')}">${n}</button>`).join('');
+ $('#artm').innerHTML=[['tile','포세린'],['marble','대리석']].map(([k,n])=>`<button class="chip k" data-artm="${k}" aria-pressed="${k===(st.artm||'tile')}">${n}</button>`).join('')}
+$('#artw').onclick=e=>{const k=e.target.dataset.art;if(!k)return;st.art=k;withFixed();buildAll();drawFinish();commit()};
+$('#artm').onclick=e=>{const k=e.target.dataset.artm;if(!k)return;st.artm=k;withFixed();buildAll();drawFinish();commit()};
 $('#fr').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;fin=b.dataset.r;drawFinish()};
 function setWall(c){if(fin)st.rw[fin]=c;else{st.wall=c;st.rw={}}buildWalls();drawFinish();commit()}
 $('#wl').onclick=e=>{const w=e.target.dataset.w;if(w)setWall(w)};
@@ -634,20 +674,21 @@ const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
 function valid(o){if(!o||typeof o!=='object')return false;o.rf=o.rf&&typeof o.rf==='object'?o.rf:{};o.rw=o.rw&&typeof o.rw==='object'?o.rw:{};
  return Array.isArray(o.items)&&FLOORS[o.floor]&&hex(o.wall)&&Object.values(o.rf).every(v=>FLOORS[v])&&Object.values(o.rw).every(hex)
  &&o.items.every(i=>i&&(DEF[i.t]||/^ph_[a-z0-9]{4,30}$/.test(i.t))&&typeof i.id==='string'&&[i.x,i.z,i.r,i.w,i.d,i.h].every(Number.isFinite)&&hex(i.c))}
-function load(s){const o=JSON.parse(s);if(!valid(o))throw new Error('bad');st=o;buildAll();drawFinish()}
+function load(s){const o=JSON.parse(s);if(!valid(o))throw new Error('bad');st=o;withFixed();buildAll();drawFinish()}
+function finApplied(){withFixed();buildAll();drawFinish()}
 function itemJSON(it){const o={t:it.t,x:it.x,z:it.z,r:it.r,w:it.w,d:it.d,h:it.h,c:it.c,n:it.n||''};if(it.e!=null)o.e=it.e;if(it.L)o.L={on:!!it.L.on,k:it.L.k,p:it.L.p};return o}
 function cleanItem(o,id){if(!o||typeof o!=='object'||!/^[a-z0-9]{4,40}$/.test(id))return null;const t=String(o.t||'');if(!((DEF[t]&&t!=='tray')||/^ph_[a-z0-9]{4,30}$/.test(t)))return null;
  const it={id,t};for(const k of['x','z','r','w','d','h']){const v=+o[k];if(!Number.isFinite(v)||Math.abs(v)>5000)return null;it[k]=v}if(it.w<=0||it.d<=0||it.h<=0)return null;
  it.c=hex(o.c)?o.c:'#cccccc';it.n=typeof o.n==='string'?o.n.slice(0,40):'';if(o.e!=null&&Number.isFinite(+o.e))it.e=+o.e;
  if(o.L&&typeof o.L==='object')it.L={on:!!o.L.on,k:KEL[o.L.k]?+o.L.k:4000,p:Math.min(2.5,Math.max(.2,+o.L.p||1))};else if(DEF[t]&&DEF[t].L)it.L={on:true,k:4000,p:1};return it}
-function cleanFin(o){if(!o||!FLOORS[o.floor]||!hex(o.wall))return null;const f={floor:o.floor,wall:o.wall,rf:{},rw:{}};
+function cleanFin(o){if(!o||!FLOORS[o.floor]||!hex(o.wall))return null;const f={floor:o.floor,wall:o.wall,rf:{},rw:{}};if(['a','b','both','none'].includes(o.art))f.art=o.art;if(o.artm==='marble'||o.artm==='tile')f.artm=o.artm;
  for(const[k,v]of Object.entries(o.rf||{}))if(typeof k==='string'&&k.length<20&&FLOORS[v])f.rf[k]=v;for(const[k,v]of Object.entries(o.rw||{}))if(typeof k==='string'&&k.length<20&&hex(v))f.rw[k]=v;return f}
 function cleanPhoto(o){if(!o||typeof o.img!=='string'||!o.img.startsWith('data:image/jpeg;base64,')||o.img.length>600000)return null;const num=(v,a,b)=>Number.isFinite(+v)&&+v>=a&&+v<=b;
  if(!num(o.w,1,600)||!num(o.d,1,300)||!num(o.h,1,300))return null;return{n:typeof o.n==='string'?o.n.slice(0,30):'내 가구',w:+o.w,d:+o.d,h:+o.h,shape:o.shape==='flat'?'flat':'box',e:num(o.e,0,250)?+o.e:100,c:hex(o.c)?o.c:'#e6e3de',img:o.img}}
-const finOf=()=>({floor:st.floor,wall:st.wall,rf:st.rf,rw:st.rw});
+const finOf=()=>({floor:st.floor,wall:st.wall,rf:st.rf,rw:st.rw,art:st.art,artm:st.artm});
 $('#bUndo').onclick=()=>{const s=undo.pop();if(!s){msg('더 되돌릴 게 없어요.');return}try{load(s)}catch(e){msg('되돌릴 수 없어요.');return}last=s;try{localStorage.setItem(KEY,s)}catch(e){}msg('되돌렸어요.')};
 $('#bReset').onclick=()=>{const b=$('#bReset');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{b.dataset.sure='';b.textContent='처음 배치로'},3500);return}
- b.dataset.sure='';b.textContent='처음 배치로';st=start();buildAll();drawFinish();commit();msg('처음 배치로 돌렸어요. 되돌리기로 되살릴 수 있어요.')};
+ b.dataset.sure='';b.textContent='처음 배치로';st=start();withFixed();buildAll();drawFinish();commit();msg('처음 배치로 돌렸어요. 되돌리기로 되살릴 수 있어요.')};
 $('#bCopy').onclick=()=>{const ph={};for(const i of st.items){const d=DEF[i.t];if(d&&d.pid&&PH[d.pid]&&PH[d.pid].img)ph[d.pid]=PH[d.pid]}const s=Object.keys(ph).length?JSON.stringify({...st,ph}):snapS();navigator.clipboard.writeText(s).then(()=>msg('배치를 복사했어요.'),()=>{const t=$('#paste');t.value=s;t.closest('details').open=true;t.select();msg('자동 복사가 막혀서 아래 칸에 넣어 뒀어요. 직접 복사해 주세요.')})};
 $('#bPaste').onclick=()=>{const v=$('#paste').value.trim();if(!v)return;try{const o=JSON.parse(v),ph=o&&o.ph&&typeof o.ph==='object'?o.ph:{};if(o)delete o.ph;const add=[];
  for(const[id,raw]of Object.entries(ph)){const p=/^[a-z0-9]{4,30}$/.test(id)&&cleanPhoto(raw);if(p&&!PH[id]){PH[id]=p;regPhoto(id);add.push(id)}}
