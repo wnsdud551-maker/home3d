@@ -10,7 +10,7 @@ function push(){if(!DB||!ready||!canW)return;const cur={};
 function pushPhoto(id){if(!DB||!ready||!canW||!PH[id]||SY.ph[id])return;SY.ph[id]=1;DB.doc('photos/'+id).set(PH[id]).catch(e=>{delete SY.ph[id];syncFail(e);msg('사진이 커서 함께 쓰는 저장소에 올리지 못했을 수 있어요.')})}
 function photoRemoved(id){if(DB&&ready&&canW){delete SY.ph[id];DB.doc('photos/'+id).delete().catch(syncFail)}}
 function afterRemote(){last=snapS();undo=[];try{localStorage.setItem(KEY,last)}catch(e){}dirty=true}
-function dropItem(it){const g=groups.get(it.id);if(g){itemG.remove(g);dispose(g);groups.delete(it.id)}st.items.splice(st.items.indexOf(it),1);if(selId===it.id)select(null)}
+function dropItem(it){const g=groups.get(it.id);if(g){itemG.remove(g);dispose(g);groups.delete(it.id)}st.items.splice(st.items.indexOf(it),1);if(selId===it.id)select(null);locksSoon()}
 function onItems(snap){if(snap.metadata&&snap.metadata.fromCache)return;const rem={};for(const d of snap.docs){const it=cleanItem(d.data(),d.id);if(it)rem[d.id]=it}
  if(!firstSync){firstSync=true;const mine=st.items.filter(i=>!i.fix&&!rem[i.id]),was=localStorage.getItem(SYNCED)==='1';
   if(Object.keys(rem).length||was||!mine.length){if(mine.length&&!was){try{localStorage.setItem(KEY+'-backup',snapS())}catch(e){}$('#bRestore').hidden=!canW}ready=true;try{localStorage.setItem(SYNCED,'1')}catch(e){}}

@@ -160,11 +160,15 @@ function artItems(){const a=st&&st.art||'a',t=st&&st.artm==='marble'?'artMarble'
  if(a==='a'||a==='both')out.push(one(-1,cx(372)-7));
  if(a==='b'||a==='both')out.push(one(1,cx(583)+7));return out}
 /* 아트월은 거실 옆벽 한 면을 창가 모서리부터 벽이 끝나는 곳까지 꽉 채워요 */
-function artSpan(sd,z){try{const R=ROOMS.find(r=>r.n==='거실');if(!R)return null;const edge=sd<0?R.x+R.w:R.x,z0=R.z,z1=R.z+R.d;
- const fs=WFACES.filter(f=>f.ax==='x'&&f.sd===sd&&Math.abs(f.pos-edge)<15&&f.hi>z0&&f.lo<z1).map(f=>({lo:Math.max(f.lo,z0),hi:Math.min(f.hi,z1),pos:f.pos})).sort((p,q)=>p.lo-q.lo);
+function artSpan(sd,z){const R=ROOMS.find(r=>r.n==='거실');return R?wallSpan('x',sd,sd<0?R.x+R.w:R.x,z,R):null}
+function wallSpan(ax,sd,pos,al,R){try{const X=ax==='x',a0=X?R.z:R.x,a1=X?R.z+R.d:R.x+R.w;
+ const fs=WFACES.filter(f=>f.ax===ax&&f.sd===sd&&Math.abs(f.pos-pos)<15&&f.hi>a0&&f.lo<a1).map(f=>({lo:Math.max(f.lo,a0),hi:Math.min(f.hi,a1),pos:f.pos})).sort((p,q)=>p.lo-q.lo);
  const chains=[];for(const f of fs){const c=chains[chains.length-1];if(c&&f.lo<=c.hi+10){c.hi=Math.max(c.hi,f.hi);c.ps.push(f.pos)}else chains.push({lo:f.lo,hi:f.hi,ps:[f.pos]})}
- const c=chains.find(c=>c.lo<=z&&c.hi>=z);if(!c||c.hi-c.lo<100)return null;
+ const c=chains.find(c=>c.lo-1<=al&&c.hi+1>=al)||chains.sort((p,q)=>Math.min(Math.abs(p.lo-al),Math.abs(p.hi-al))-Math.min(Math.abs(q.lo-al),Math.abs(q.hi-al)))[0];if(!c||c.hi-c.lo<60)return null;
  const front=sd<0?Math.min(...c.ps)-2:Math.max(...c.ps)+2,back=sd<0?Math.max(...c.ps):Math.min(...c.ps);return{lo:c.lo,hi:c.hi,front,back}}catch(e){return null}}
+/* 아트월을 벽 한 면에 끝에서 끝까지 채워요 */
+function fillWall(it,ax,sd,pos,al){const R=roomAt(ax==='x'?pos+sd*20:al,ax==='x'?al:pos+sd*20);if(!R)return false;const s=wallSpan(ax,sd,pos,al,R);if(!s)return false;
+ it.r=ax==='z'?(sd>0?0:180):(sd>0?90:270);it.w=Math.round(s.hi-s.lo);it.d=Math.max(2,Math.abs(s.back-s.front));it.h=H;const c=(s.front+s.back)/2,m=Math.round((s.lo+s.hi)/2);if(ax==='x'){it.x=c;it.z=m}else{it.z=c;it.x=m}return true}
 // 붙박이(고정) 항목은 저장된 것을 쓰지 않고 늘 새로 만들어요 → 붙박이를 고치면 모든 기기에 바로 반영
 function withFixed(){const own=st.items.filter(i=>!i.fix),fx=[...start().items,...artItems()];
  // 냉장고장 자리에는 문을 장과 같은 색으로 맞춘 빌트인 냉장고·김치냉장고를 넣어 둬요 (직접 넣은 냉장고가 있으면 그걸 써요)
@@ -424,7 +428,7 @@ function buildItem(it){const d=DEF[it.t];if(!d)return;const g=new THREE.Group();
  if(d.b==='tray'||(it.fix&&d.b==='cove')){g.userData.ceil=1;g.visible=eye}
  g.position.set(cm(it.x),0,cm(it.z));g.rotation.y=it.r*Math.PI/180;
  const old=groups.get(it.id);if(old){itemG.remove(old);dispose(old)}
- itemG.add(g);groups.set(it.id,g);applyLight(g);dirty=true}
+ itemG.add(g);groups.set(it.id,g);applyLight(g);dirty=true;if(it.lock&&selId===it.id)select(null);locksSoon()}
 function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of[].concat(o.material||[]))if(m.userData&&m.userData.own){if(m.map&&m.map!==glowTex&&!m.map.userData.keep)m.map.dispose();m.dispose()}})}
 function applyLight(g){const li=g.userData.light;if(!li)return;li.intensity=g.userData.on?g.userData.base*(night?1:eye?.25:.06):0}
 function buildAll(){for(const g of groups.values()){itemG.remove(g);dispose(g)}groups.clear();st.items.forEach(buildItem);buildFloors();buildWalls();select(st.items.some(i=>i.id===selId)?selId:null)}
@@ -497,12 +501,12 @@ function loop(){requestAnimationFrame(loop);if(ctl.enabled)ctl.update();
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),floorP=new THREE.Plane(V3(0,1,0),0),hv=V3();
 function aim(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ndc,cam)}
 function pick(){for(const h of ray.intersectObjects(itemG.children,true)){let o=h.object,vis=true;while(o&&!o.userData.id){if(!o.visible)vis=false;o=o.parent}if(!o||!vis||!o.visible)continue;
-  const it=find(o.userData.id);if(!it)continue;if(!it.fix)return it.id;if(!['tray','sysac','panel','down','ceil','cove','line','fan','pendant'].includes(DEF[it.t].b))return null}return null}
+  const it=find(o.userData.id);if(!it||it.lock)continue;if(!it.fix)return it.id;if(!['tray','sysac','panel','down','ceil','cove','line','fan','pendant'].includes(DEF[it.t].b))return null}return null}
 const find=id=>st.items.find(i=>i.id===id);
 const snap=v=>Math.round(v/5)*5,clampX=v=>Math.max(0,Math.min(MAXX,v)),clampZ=v=>Math.max(0,Math.min(MAXZ,v));
 let drag=null,down=null;
-stage.addEventListener('pointerdown',e=>{if(e.target!==cv||!e.isPrimary)return;aim(e);const id=pick();down={x:e.clientX,y:e.clientY,was:id&&id===selId};
- if(id){select(id);if(ray.ray.intersectPlane(floorP,hv)){const it=find(id);drag={it,ox:it.x-hv.x*100,oz:it.z-hv.z*100,moved:false,pid:e.pointerId};ctl.enabled=false}}},true);
+stage.addEventListener('pointerdown',e=>{if(e.target!==cv||!e.isPrimary)return;aim(e);const id=pick();down={x:e.clientX,y:e.clientY,was:id&&id===selId,id};
+ if(id&&id===selId){if(ray.ray.intersectPlane(floorP,hv)){const it=find(id);drag={it,ox:it.x-hv.x*100,oz:it.z-hv.z*100,moved:false,pid:e.pointerId};ctl.enabled=false}}},true);
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;aim(e);if(!ray.ray.intersectPlane(floorP,hv))return;const it=drag.it;
  const nx=clampX(snap(hv.x*100+drag.ox)),nz=clampZ(snap(hv.z*100+drag.oz));if(nx===drag.lx&&nz===drag.lz)return;drag.lx=nx;drag.lz=nz;
  it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));if(it.r!==r0){if(DEF[it.t].b==='sofaL')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
@@ -521,6 +525,7 @@ function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;if(d.top){
  if(FITS.has(d.b)||(d.b==='photo'&&!flat)){let best=null,bd=70;for(const o of st.items){if(o===it||!DEF[o.t]||DEF[o.t].b!=='fcab')continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
   if(best){const a=best.r*Math.PI/180,off=-best.d/2+it.d/2+2;it.r=best.r;it.x=Math.round(best.x+Math.sin(a)*off);it.z=Math.round(best.z+Math.cos(a)*off);return}}
  if(WALLMOUNT.has(d.b)||flat){let best=null,bd=50;for(const f of FACES){const al=f.ax==='z'?it.x:it.z,p=f.ax==='z'?it.z:it.x;if(al<f.lo+5||al>f.hi-5)continue;if(f.sd>0?p<f.pos-10:p>f.pos+10)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}
+  if(best&&d.b==='art'&&fillWall(it,best.ax,best.sd,best.pos,best.ax==='z'?it.x:it.z))return;
   if(best){it.r=best.ax==='z'?(best.sd>0?0:180):(best.sd>0?90:270);const v=(d.b==='art'?best.pos:artFront(best,best.ax==='z'?it.x:it.z,it))+best.sd*(it.d/2+.3);if(best.ax==='z')it.z=Math.round(v*2)/2;else it.x=Math.round(v*2)/2;
    const[hw,hd]=ext(it),f2=nearFace(best.ax==='z'?'x':'z',it,hw,hd,12);if(f2){const v2=f2.pos+f2.sd*((f2.ax==='z'?hd:hw)+.3);if(f2.ax==='z')it.z=Math.round(v2);else it.x=Math.round(v2)}return}}
  const[hw,hd]=ext(it),fz=nearFace('z',it,hw,hd,15),fx=nearFace('x',it,hw,hd,15);
@@ -568,6 +573,11 @@ function onCounter(it,endFirst){const K=roomN('주방·식당');let cs=st.items.
   const xs=[];for(let v=-lim;v<=lim+.1;v+=5)xs.push(v);if(endFirst)xs.reverse();
   for(const lx of xs){if(zones.some(([zx,zw])=>Math.abs(lx-zx)<zw/2+it.w/2+3))continue;it.r=c.r;it.x=Math.round(c.x+lx*ca+lz*sa);it.z=Math.round(c.z-lx*sa+lz*ca);
    const[hw,hd]=ext(it);if(!blocked(it)&&!st.items.some(o=>o!==it&&DEF[o.t]&&DEF[o.t].top&&(()=>{const[ow,od]=ext(o);return Math.abs(o.x-it.x)<hw+ow+4&&Math.abs(o.z-it.z)<hd+od+4})())){it.e=c.h;return c.n&&c.n.includes('끝')?'주방 하부장 끝':'싱크대 위'}}}return null}
+function artPlace(it){const used=f=>st.items.some(o=>{if(o===it||!DEF[o.t]||DEF[o.t].b!=='art')return false;const ra=o.r*Math.PI/180,ox=Math.abs(Math.sin(ra))>.9;if(ox!==(f.ax==='x')||Math.sign(ox?Math.sin(ra):Math.cos(ra))!==f.sd||Math.abs((ox?o.x:o.z)-f.pos)>15)return false;const oa=ox?o.z:o.x;return oa-o.w/2<f.hi-5&&oa+o.w/2>f.lo+5});
+ let cands=[];if(eye){const R=roomAt(cam.position.x*100,cam.position.z*100);const v=cam.getWorldDirection(V3(0,0,0));
+  if(R)cands=roomFaces(R).filter(f=>f.hi-f.lo>=150).map(f=>({f,R,sc:(-(f.ax==='x'?v.x:v.z)*f.sd>.3?1e4:0)-(f.ax==='x'?v.x:v.z)*f.sd*1000+(f.hi-f.lo)})).sort((a,b)=>b.sc-a.sc)}
+ if(!cands.length){const R=roomN(LIV),T=tvFace(),fs=roomFaces(R).filter(f=>f.ax==='x').sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo));if(T)fs.sort((a,b)=>(b.sd===T.f.sd)-(a.sd===T.f.sd));cands=fs.map(f=>({f,R}))}
+ for(const {f,R} of cands){if(used(f))continue;if(fillWall(it,f.ax,f.sd,f.pos,(f.lo+f.hi)/2))return R.n||'벽'}return null}
 function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
  switch(k){
   case'fridge':case'kimchi':at=intoNiche(it,k)||inRoom(it,['주방·식당','다용도실']);break;
@@ -592,6 +602,7 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'island':at=inMiddle(it,['주방·식당']);break;
   case'mirror':at=inRoom(it,['현관','드레스룸','드레스룸2','안방']);break;
   case'clock':at=inRoom(it,['주방·식당',LIV]);break;
+  case'art':at=artPlace(it);break;
   case'accDrawer':at=inRoom(it,['드레스룸','드레스룸2','안방']);break;
   case'kettle':case'steril':case'rice':case'purifier':at=onCounter(it,k==='kettle'||k==='steril');break;
   case'sysac':{const R=roomN(LIV);it.x=Math.round(R.x+R.w/2);it.z=Math.round(R.z+R.d/2);at=LIV;break}
@@ -611,11 +622,15 @@ function flipWall(it){const R=ROOMS.find(r=>r.n&&it.x>=r.x&&it.x<=r.x+r.w&&it.z>
  const old={x:it.x,z:it.z,r:it.r};for(const f of fs){if(alongFace(it,f,al)){buildItem(it);select(it.id);commit();msg('맞은편 벽으로 옮겼어요.');return}}
  Object.assign(it,old);msg('맞은편에 붙일 벽이 없어요.')}
 $('#iFlip').onclick=()=>{const it=find(selId);if(it)flipWall(it)};
+$('#iLock').onclick=()=>{const it=find(selId);if(!it)return;it.lock=1;select(null);commit();drawLocks();msg(`${it.n||DEF[it.t].n}을(를) 고정했어요. 이제 눌러도 골라지지 않아요. 풀려면 아래 '고정한 물건'에서 풀어요.`)};
+let lockT=0;function locksSoon(){if(!lockT)lockT=requestAnimationFrame(()=>{lockT=0;drawLocks()})}
+function drawLocks(){const L=st.items.filter(i=>i.lock&&!i.fix);$('#lockSec').hidden=!L.length;$('#lockList').innerHTML=L.map(i=>`<button class="chip" data-unlock="${i.id}">${esc(i.n||DEF[i.t].n)} 풀기</button>`).join('')+(L.length>1?'<button class="chip" data-unlock="*">모두 풀기</button>':'');
+ $('#lockList').querySelectorAll('[data-unlock]').forEach(b=>b.onclick=()=>{const u=b.dataset.unlock;for(const i of st.items)if(u==='*'||i.id===u)delete i.lock;commit();drawLocks();if(u!=='*'){select(u);msg('고정을 풀었어요. 끌어서 옮길 수 있어요.')}else msg('모두 고정을 풀었어요.')})}
 $('#iMir').onclick=()=>change(it=>{if(it.mir)delete it.mir;else it.mir=1});
 // 그 자리를 볼 수 있는 화면 이름
 const VIEW_OF={'거실':'living','거실 TV 벽':'living','주방·식당':'kitchen','냉장고장':'kitchen','김치냉장고장':'kitchen','다용도실':'kitchen','안방':'master','드레스룸':'master','드레스룸2':'master','침실2':'room2','침실3':'room3','현관':'entry'};
 window.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid){ctl.enabled=true;if(drag.moved)commit();else if(down&&down.was)editSel();drag=null;down=null;return}
- if(down&&e.target===cv&&e.isPrimary&&tp.size<=1&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8){aim(e);if(!pick()){if(eye){select(null);tapped(e)}else if(selId)select(null);else enterRoom(e)}}down=null});
+ if(down&&e.target===cv&&e.isPrimary&&tp.size<=1&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8){aim(e);const id=pick();if(id){if(id!==selId)select(id)}else{if(eye){select(null);tapped(e)}else if(selId)select(null);else enterRoom(e)}}down=null});
 window.addEventListener('pointercancel',()=>{if(drag){ctl.enabled=true;if(drag.moved)commit();drag=null}});
 let lastTap=null;
 function goThere(e){aim(e);if(pick()||!ray.ray.intersectPlane(floorP,hv))return;if(hv.x<0||hv.z<0||hv.x>cm(MAXX)||hv.z>cm(MAXZ))return;
@@ -733,10 +748,10 @@ function valid(o){if(!o||typeof o!=='object')return false;o.rf=o.rf&&typeof o.rf
  &&o.items.every(i=>i&&(DEF[i.t]||/^ph_[a-z0-9]{4,30}$/.test(i.t))&&typeof i.id==='string'&&[i.x,i.z,i.r,i.w,i.d,i.h].every(Number.isFinite)&&hex(i.c))}
 function load(s){const o=JSON.parse(s);if(!valid(o))throw new Error('bad');st=o;withFixed();buildAll();drawFinish()}
 function finApplied(){withFixed();buildAll();drawFinish()}
-function itemJSON(it){const o={t:it.t,x:it.x,z:it.z,r:it.r,w:it.w,d:it.d,h:it.h,c:it.c,n:it.n||''};if(it.e!=null)o.e=it.e;if(it.mir)o.mir=1;if(it.L)o.L={on:!!it.L.on,k:it.L.k,p:it.L.p};return o}
+function itemJSON(it){const o={t:it.t,x:it.x,z:it.z,r:it.r,w:it.w,d:it.d,h:it.h,c:it.c,n:it.n||''};if(it.e!=null)o.e=it.e;if(it.mir)o.mir=1;if(it.lock)o.lock=1;if(it.L)o.L={on:!!it.L.on,k:it.L.k,p:it.L.p};return o}
 function cleanItem(o,id){if(!o||typeof o!=='object'||!/^[a-z0-9]{4,40}$/.test(id))return null;const t=String(o.t||'');if(!((DEF[t]&&t!=='tray')||/^ph_[a-z0-9]{4,30}$/.test(t)))return null;
  const it={id,t};for(const k of['x','z','r','w','d','h']){const v=+o[k];if(!Number.isFinite(v)||Math.abs(v)>5000)return null;it[k]=v}if(it.w<=0||it.d<=0||it.h<=0)return null;
- it.c=hex(o.c)?o.c:'#cccccc';it.n=typeof o.n==='string'?o.n.slice(0,40):'';if(o.e!=null&&Number.isFinite(+o.e))it.e=+o.e;if(o.mir)it.mir=1;
+ it.c=hex(o.c)?o.c:'#cccccc';it.n=typeof o.n==='string'?o.n.slice(0,40):'';if(o.e!=null&&Number.isFinite(+o.e))it.e=+o.e;if(o.mir)it.mir=1;if(o.lock)it.lock=1;
  if(o.L&&typeof o.L==='object')it.L={on:!!o.L.on,k:KEL[o.L.k]?+o.L.k:4000,p:Math.min(2.5,Math.max(.2,+o.L.p||1))};else if(DEF[t]&&DEF[t].L)it.L={on:true,k:4000,p:1};return it}
 function cleanFin(o){if(!o||!FLOORS[o.floor]||!hex(o.wall))return null;const f={floor:o.floor,wall:o.wall,rf:{},rw:{}};if(['a','b','both','none'].includes(o.art))f.art=o.art;if(o.artm==='marble'||o.artm==='tile')f.artm=o.artm;
  for(const[k,v]of Object.entries(o.rf||{}))if(typeof k==='string'&&k.length<20&&FLOORS[v])f.rf[k]=v;for(const[k,v]of Object.entries(o.rw||{}))if(typeof k==='string'&&k.length<20&&hex(v))f.rw[k]=v;return f}

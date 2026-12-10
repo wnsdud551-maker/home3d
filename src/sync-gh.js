@@ -48,7 +48,7 @@ const eqMap=(a,b)=>a.fin===b.fin&&sameKV(a.items,b.items)&&sameKV(a.ph,b.ph);
 const objOf=m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,JSON.parse(v)]));
 
 function afterRemote(){last=snapS();undo=[];try{localStorage.setItem(KEY,last)}catch(e){}dirty=true}
-function dropItem(it){const g=groups.get(it.id);if(g){itemG.remove(g);dispose(g);groups.delete(it.id)}st.items.splice(st.items.indexOf(it),1);if(selId===it.id)select(null)}
+function dropItem(it){const g=groups.get(it.id);if(g){itemG.remove(g);dispose(g);groups.delete(it.id)}st.items.splice(st.items.indexOf(it),1);if(selId===it.id)select(null);locksSoon()}
 function rebuildPhoto(id){if(phTex[id]){phTex[id].dispose();delete phTex[id]}st.items.filter(i=>i.t==='ph_'+id).forEach(buildItem);if(selId&&find(selId))select(selId);dirty=true}
 function applyMap(M,L){let ch=false,pc=false;const dragId=drag&&drag.it?drag.it.id:null;
  for(const id of Object.keys(L.ph))if(M.ph[id]===undefined&&PH[id]){delPhoto(id,true);ch=pc=true}

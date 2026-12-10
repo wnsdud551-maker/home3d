@@ -107,6 +107,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
       <button class="chip" id="iR15" aria-label="15도 돌리기">↻ 15°</button>
       <button class="chip" id="iFlip">맞은편 벽으로</button>
       <button class="chip" id="iMir" hidden>ㄱ 방향 바꾸기</button>
+      <button class="chip" id="iLock">고정</button>
       <button class="chip" id="iEdit">크기·색</button>
       <button class="chip del" id="iDel">삭제</button>
       <button class="chip" id="iX" aria-label="선택 닫기">✕</button>
@@ -164,7 +165,13 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
       </div>
       <p class="msg" id="phMsg" role="status"></p>
       <p class="note" id="phNote" hidden>제품 정면 사진을 올리면 흰 배경을 잘라 내고, 적은 크기의 모형 앞면에 사진을 입혀요. 제품 상세의 가로·깊이·높이를 넣으면 실제 크기로 놓여요. 이름에 냉장고, 김치, 세탁기, TV, 소파, 침대 같은 말이 들어가면 어울리는 자리에 먼저 놓여요. 올린 사진은 같이 쓰는 사람 화면에도 보여요.</p>
-      <p class="note" id="catNote">아트월과 우물천장 간접조명은 크기를 벽이나 천장에 맞게 바꿔 쓰세요. 누르면 어울리는 자리에 먼저 놓여요. 냉장고는 빈 냉장고장 안에, TV는 거실 아트월에, 침대는 안방 벽에 붙여요. 맞는 자리가 없으면 지금 보고 있는 곳에 놓여요. 크기는 흔한 제품 기준이라, 고른 뒤 실제 치수로 바꿀 수 있어요.</p>
+      <p class="note" id="catNote">누르면 어울리는 자리에 먼저 놓여요. 아트월은 보고 있는 벽(전체 보기에서는 거실 TV 벽)을 끝에서 끝까지 채우고, 다른 벽으로 끌어 옮기면 그 벽을 채워요. 냉장고는 빈 냉장고장 안에, TV는 거실 아트월에, 침대는 안방 벽에 붙여요. 맞는 자리가 없으면 지금 보고 있는 곳에 놓여요. 크기는 흔한 제품 기준이라, 고른 뒤 실제 치수로 바꿀 수 있어요. 물건은 한 번 눌러 고른 뒤에 끌어야 움직여요.</p>
+    </section>
+
+    <section class="sec" id="lockSec" hidden>
+      <h2>고정한 물건</h2>
+      <p class="note">고정한 물건은 눌러도 골라지지 않아요. 다시 옮기려면 여기서 풀어 주세요.</p>
+      <div class="chips" id="lockList"></div>
     </section>
 
     <section class="sec">
