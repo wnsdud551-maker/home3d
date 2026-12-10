@@ -360,9 +360,9 @@ function start(){const items=[
  const iz0=z0+CB+TB,iz1=z1-TB;
  items.push(make('cove',mx,Math.round((iz0+iz1)/2),0,{w:x1-x0-TB*2,d:iz1-iz0,band:0,th:10,fix:1,n:'우물천장 간접조명'}));
  for(const x of[x0+TB/2,x1-TB/2])for(let k=0;k<3;k++)items.push(make('down',Math.round(x),Math.round(iz0+40+(iz1-iz0-80)*k/2),0,{fix:1}));
- /* 냉장고장 벽: 침실3 벽을 따라 키큰장(오븐) · 냉장고 자리 · 김치냉장고 자리 · 키큰장 두 칸 */
+ /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리 두 칸 · 김치냉장고 자리 · 냉장고 자리 · 전자레인지(오븐) 키큰장 */
  const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
- for(const [t,w,o] of[['tall',60,{oven:1,n:'키큰장(오븐)'}],['fcab',100,{e:192,n:'냉장고 자리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['tall',60,{n:'키큰장'}],['tall',60,{n:'키큰장'}]]){
+ for(const [t,w,o] of[['tall',60,{n:'펜트리'}],['tall',60,{n:'펜트리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['fcab',100,{e:192,n:'냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
   items.push(make(t,fx-fd/2,Math.round(fz+w/2),270,{w,d:fd,h:H,c:KC2,fix:1,...o}));fz+=w}
  return{floor:'tile',wall:'#eeede9',rf:{'안방':'white','침실2':'white','침실3':'white','드레스룸':'white','드레스룸2':'white'},rw:{},items}}
 
@@ -371,7 +371,12 @@ function artItems(){const a=st&&st.art||'a',t=st&&st.artm==='marble'?'artMarble'
  if(a==='a'||a==='both')out.push(make(t,cx(372)-7,z,270,{w:350,n:'거실 아트월',fix:1}));
  if(a==='b'||a==='both')out.push(make(t,cx(583)+7,z,90,{w:350,n:'거실 아트월',fix:1}));return out}
 // 붙박이(고정) 항목은 저장된 것을 쓰지 않고 늘 새로 만들어요 → 붙박이를 고치면 모든 기기에 바로 반영
-function withFixed(){st.items=[...start().items,...artItems(),...st.items.filter(i=>!i.fix)]}
+function withFixed(){const own=st.items.filter(i=>!i.fix),fx=[...start().items,...artItems()];
+ // 냉장고장 자리에는 문을 장과 같은 색으로 맞춘 빌트인 냉장고·김치냉장고를 넣어 둬요 (직접 넣은 냉장고가 있으면 그걸 써요)
+ for(const c of fx.filter(i=>i.t==='fcab'||i.t==='kcab')){if(own.some(o=>DEF[o.t]&&(FITS.has(DEF[o.t].b)||DEF[o.t].b==='photo')&&Math.hypot(o.x-c.x,o.z-c.z)<45))continue;
+  const k=c.t==='kcab',w=c.w-7,d=c.d-2,a=c.r*Math.PI/180,off=-c.d/2+d/2+.5;
+  fx.push(make(k?'kimchi':'fridge4',Math.round(c.x+Math.sin(a)*off),Math.round(c.z+Math.cos(a)*off),c.r,{w,d,h:(c.e||190)-2,c:c.c,fix:1,n:k?'김치냉장고(빌트인)':'냉장고(빌트인)'}))}
+ st.items=[...fx,...own]}
 
 /* ---------- 3D 기본 ---------- */
 const stage=$('#stage'),cv=$('#cv');
@@ -1035,7 +1040,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();ch
 addEventListener('online',()=>sync());
 
 /* ---------- 새 버전이 나오면 다시 불러오기 ---------- */
-const APP_VERSION='20261210135405';
+const APP_VERSION='20261210141523';
 async function checkUpdate(){if(drag||APP_VERSION==='0')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_VERSION&&!drag){let tried=null;try{tried=sessionStorage.getItem('home3d-reload')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('home3d-reload',j.v)}catch(e){}location.reload()}}catch(e){}}
 
