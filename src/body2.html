@@ -1,0 +1,10 @@
+/* ---------- 시작 ---------- */
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+try{if(saved)load(saved);else throw 0}catch(e){st=start();buildAll()}
+last=snapS();
+buildLabels();drawCat();drawFinish();resize();setView('all');loop();loadEl.remove();startShared();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildLabels();labelG.visible=labelOn&&!eye});
+}
+</script>
+</body>
+</html>
