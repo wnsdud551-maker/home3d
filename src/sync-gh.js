@@ -121,4 +121,4 @@ function startShared(){if(CONN)goShared();else{setSt('');let later=null;try{late
 }
 
 // 시험용 손잡이 (토큰은 담지 않음)
-window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH}};
+window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH},snapItem,get WF(){return WFACES},get ROOMS(){return ROOMS}};

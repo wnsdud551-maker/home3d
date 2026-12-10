@@ -279,6 +279,7 @@ const CAT=[
 ['거실',[
  {t:'sofaL',b:'sofaL',n:'4인용 소파(ㄱ자)',w:280,d:165,h:82,c:'#a7a39c'},
  {t:'tv75',b:'tv',n:'벽걸이 TV 75인치',w:168,d:5,h:97,c:'#121416',e:65},
+ {t:'clock',b:'clock',n:'벽시계',w:30,d:4,h:30,c:'#f5f5f3',e:170},
  {hide:1,t:'sofa3',b:'sofa',n:'3인 소파',w:220,d:92,h:82,c:'#a7a39c'},
  {hide:1,t:'sofa2',b:'sofa',n:'2인 소파',w:170,d:90,h:82,c:'#a7a39c'},
  {hide:1,t:'tv',b:'tv',n:'TV 65인치',w:145,d:5,h:84,c:'#121416',e:70},
@@ -296,6 +297,7 @@ const CAT=[
  {t:'wardrobe',b:'cab',n:'옷장',w:120,d:60,h:210,c:'#ece8e1'},
  {t:'drawer',b:'drawer',n:'서랍장',w:100,d:45,h:80,c:'#ece8e1'},
  {t:'dresser',b:'dresser',n:'화장대',w:90,d:40,h:75,c:'#d9cbb5'},
+ {t:'accDrawer',b:'accDrawer',n:'악세서리 서랍장',w:75,d:42,h:81,c:'#f3f3f1'},
  {hide:1,t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
  {hide:1,t:'chair',b:'chair',n:'의자',w:45,d:50,h:85,c:'#3f4a55'},
  {hide:1,t:'shelf',b:'shelf',n:'책장',w:80,d:30,h:180,c:'#ece8e1'}]],
@@ -311,6 +313,10 @@ const CAT=[
  {hide:1,t:'fridge',b:'fridge',n:'양문형 냉장고',w:91,d:92,h:180,c:'#d6d9dc'},
  {hide:1,t:'fcab',b:'fcab',n:'냉장고장',w:100,d:70,h:230,c:'#f2f0ec',e:190},
  {hide:1,t:'kcab',b:'fcab',n:'김치냉장고장',w:85,d:70,h:230,c:'#f2f0ec',e:100},
+ {t:'rice',b:'rice',n:'밥솥',w:27,d:37,h:28,c:'#e9e8e6',e:0,top:1},
+ {t:'purifier',b:'purifier',n:'정수기',w:18,d:45,h:38,c:'#f4f4f2',e:0,top:1},
+ {t:'kettle',b:'kettle',n:'분유포트',w:22,d:20,h:24,c:'#f4f4f2',e:0,top:1},
+ {t:'steril',b:'steril',n:'유팡 젖병소독기',w:42,d:34,h:40,c:'#f4f4f2',e:0,top:1},
  {t:'washer',b:'washer',n:'세탁기',w:68,d:75,h:100,c:'#e9eaeb'},
  {t:'dryer',b:'washer',n:'건조기',w:68,d:78,h:100,c:'#e9eaeb'},
  {hide:1,t:'styler',b:'styler',n:'의류관리기',w:45,d:60,h:196,c:'#3b3f44'},
@@ -369,8 +375,16 @@ function start(){const items=[
 
 /* 거실 아트월: a 안방 쪽 · b 침실2 쪽 · both 양쪽 · none 없음 */
 function artItems(){const a=st&&st.art||'a',t=st&&st.artm==='marble'?'artMarble':'artTile',z=Math.round(MZ(303)),out=[];
- if(a==='a'||a==='both')out.push(make(t,cx(372)-7,z,270,{w:350,n:'거실 아트월',fix:1}));
- if(a==='b'||a==='both')out.push(make(t,cx(583)+7,z,90,{w:350,n:'거실 아트월',fix:1}));return out}
+ const one=(sd,x0)=>{const s=artSpan(sd,z);if(!s)return make(t,x0,z,sd<0?270:90,{w:350,n:'거실 아트월',fix:1});
+  return make(t,(s.front+s.back)/2,Math.round((s.lo+s.hi)/2),sd<0?270:90,{w:Math.round(s.hi-s.lo),d:Math.max(2,Math.abs(s.back-s.front)),n:'거실 아트월',fix:1,tvz:z})};
+ if(a==='a'||a==='both')out.push(one(-1,cx(372)-7));
+ if(a==='b'||a==='both')out.push(one(1,cx(583)+7));return out}
+/* 아트월은 거실 옆벽 한 면을 창가 모서리부터 벽이 끝나는 곳까지 꽉 채워요 */
+function artSpan(sd,z){try{const R=ROOMS.find(r=>r.n==='거실');if(!R)return null;const edge=sd<0?R.x+R.w:R.x,z0=R.z,z1=R.z+R.d;
+ const fs=WFACES.filter(f=>f.ax==='x'&&f.sd===sd&&Math.abs(f.pos-edge)<15&&f.hi>z0&&f.lo<z1).map(f=>({lo:Math.max(f.lo,z0),hi:Math.min(f.hi,z1),pos:f.pos})).sort((p,q)=>p.lo-q.lo);
+ const chains=[];for(const f of fs){const c=chains[chains.length-1];if(c&&f.lo<=c.hi+10){c.hi=Math.max(c.hi,f.hi);c.ps.push(f.pos)}else chains.push({lo:f.lo,hi:f.hi,ps:[f.pos]})}
+ const c=chains.find(c=>c.lo<=z&&c.hi>=z);if(!c||c.hi-c.lo<100)return null;
+ const front=sd<0?Math.min(...c.ps)-2:Math.max(...c.ps)+2,back=sd<0?Math.max(...c.ps):Math.min(...c.ps);return{lo:c.lo,hi:c.hi,front,back}}catch(e){return null}}
 // 붙박이(고정) 항목은 저장된 것을 쓰지 않고 늘 새로 만들어요 → 붙박이를 고치면 모든 기기에 바로 반영
 function withFixed(){const own=st.items.filter(i=>!i.fix),fx=[...start().items,...artItems()];
  // 냉장고장 자리에는 문을 장과 같은 색으로 맞춘 빌트인 냉장고·김치냉장고를 넣어 둬요 (직접 넣은 냉장고가 있으면 그걸 써요)
@@ -554,6 +568,20 @@ const B={
  dresser(g,it){B.table(g,it);const {w,d,h}=it;bx(g,w*.6,60,2,'#cfd8de',0,h+32,-d/2+3,.05)},
  shelf(g,{w,d,h,c}){for(const sx of[-1,1])bx(g,2,h,d,c,sx*(w/2-1),h/2,0);bx(g,w,h,1,tone(c,.9),0,h/2,-d/2+.5);const n=Math.max(2,Math.round(h/36)),gap=(h-2)/n;
   for(let i=0;i<=n;i++)bx(g,w-4,2,d,c,0,1+i*gap,0);for(let i=0;i<n-1;i++){let x=-w/2+5,k=i;while(x<w/2-14){const bw=3+((k*7)%4);bx(g,bw,gap*.7,d*.75,BOOK[k%5],x+bw/2,2+i*gap+gap*.35,0,.9);x+=bw+.6;k++;if((k%9)===0)x+=10}}},
+ clock(g,{w,d,c,e}){e=e??170;const y=e+w/2,r=w/2;const rim=cyl(g,r,r,d,'#2a2a2a',0,y,0);rim.rotation.x=Math.PI/2;const f=cyl(g,r-1.5,r-1.5,.6,c,0,y,d/2);f.rotation.x=Math.PI/2;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,L=i%3?1.6:3;const m=bx(g,.7,L,.3,'#2a2a2a',Math.sin(a)*(r-4),y+Math.cos(a)*(r-4),d/2+.5,.6,true);m.rotation.z=-a}
+  const hh=bx(g,1,r*.5,.3,'#1f1f1f',0,0,d/2+.8,.6,true);hh.geometry.translate(0,cm(r*.25),0);hh.position.y=cm(y);hh.rotation.z=-Math.PI*0.33;
+  const mh=bx(g,.6,r*.78,.3,'#1f1f1f',0,0,d/2+1,.6,true);mh.geometry.translate(0,cm(r*.39),0);mh.position.y=cm(y);mh.rotation.z=Math.PI*0.25;cyl(g,.8,.8,.8,'#b0362b',0,y,d/2+1.2).rotation.x=Math.PI/2},
+ kettle(g,{w,d,h,c,e}){e=e||0;cyl(g,w*.46,w*.5,3,'#dcdcdc',0,e+1.5,0);cyl(g,w*.33,w*.4,h-7,c,0,e+3+(h-7)/2,0);cyl(g,w*.28,w*.33,3,'#d2d2d2',0,e+h-2.5,0);cyl(g,1.2,1.2,2,'#9a9a9a',0,e+h-.5,0);
+  bx(g,2.5,h*.55,4,'#cfcfcf',-w*.43,e+h*.5,0,.5);bx(g,4,2,2.5,c,w*.4,e+h-5,0,.5)},
+ steril(g,{w,d,h,c,e}){e=e||0;RAD=5;bx(g,w,h-3,d,c,0,e+(h-3)/2,0,.4);RAD=1.2;bx(g,w-7,h-15,.6,'#56636b',0,e+h/2+1.5,d/2+.2,.15,true);bx(g,w-7,1,.4,'#6fb7e6',0,e+h-7,d/2+.5,.3,true);
+  bx(g,w-10,3,.5,'#dfe3e6',0,e+5,d/2+.3,.4,true);bx(g,w*.45,2,5,'#dedede',0,e+h-1,0,.4)},
+ rice(g,{w,d,h,c,e}){e=e||0;const k=d/w,sc=m=>{m.scale.z=k;return m};sc(cyl(g,w/2-1,w/2,h*.62,c,0,e+h*.31,0));sc(cyl(g,w/2-3,w/2-1,h*.3,'#4a4c50',0,e+h*.77,0));sc(cyl(g,w/2-6,w/2-3,h*.08,'#5c5e62',0,e+h*.96,0));
+  RAD=1;bx(g,w*.36,h*.14,1,'#2b3136',0,e+h*.42,d/2-1.2,.2,true);bx(g,6,2.5,10,'#2d2f33',0,e+h*.9,d/2-4,.4);RAD=1.2},
+ purifier(g,{w,d,h,c,e}){e=e||0;RAD=3;bx(g,w,h,d-12,c,0,e+h/2,-6,.35);bx(g,w,9,12,c,0,e+h-4.5,d/2-6,.35);RAD=1.2;bx(g,w-8,1.6,.4,'#2b3136',0,e+h-3,d/2+.2,.3,true);
+  cyl(g,1.2,1.2,3,'#9a9a9a',0,e+h-10.5,d/2-5);bx(g,w-3,2,11,'#c7c9cb',0,e+1,d/2-6,.4)},
+ accDrawer(g,{w,d,h,c}){RAD=1;bx(g,w,h-1,d,c,0,(h-1)/2,0,.55);bx(g,w,1,d,'#dbe7ea',0,h-.5,0,.1,true);const top=h-14;
+  for(const y of[top,top-(top/3),top-2*(top/3)])bx(g,w-3,.6,.6,tone(c,.72),0,y,d/2+.3,.8,true);for(const x of[-w/2,w/2])bx(g,.6,h-2,.6,tone(c,.85),x*.97,h/2,d/2+.3,.8,true);RAD=1.2},
  tv(g,{w,d,h,e}){e=e??70;bx(g,w,h,d,'#121416',0,e+h/2,0,.3);bx(g,w-3,h-3,.4,'#1d2731',0,e+h/2,d/2+.2,.12,true)},
  stand(g,{w,d,h,c}){bx(g,w,h-3,d,c,0,(h-3)/2+3,0,.6);bx(g,w-10,3,d-6,tone(c,.6),0,1.5,0);const n=Math.max(2,Math.round(w/60));for(let i=1;i<n;i++)bx(g,.6,h-8,.6,tone(c,.75),-w/2+i*w/n,h/2+1,d/2+.3,.8,true)},
  rug(g,{w,d,c}){RAD=.4;bx(g,w,1,d,c,0,.5,0,1,true);RAD=1.2},
@@ -565,7 +593,8 @@ const B={
   const zd=d-CB-TB*2,zc=(-d/2+CB+TB+d/2-TB)/2;bx(g,TB,h,zd,c,-w/2+TB/2,H-h/2,zc,.95,true);bx(g,TB,h,zd,c,w/2-TB/2,H-h/2,zc,.95,true);
   const iw=w-TB*2;for(const [bw,bd,x,z] of[[iw,2,0,-d/2+CB+TB+1],[iw,2,0,d/2-TB-1],[2,zd,-w/2+TB+1,zc],[2,zd,w/2-TB-1,zc]])bx(g,bw,2.5,bd,'#ecebe7',x,H-1.25,z,.8,true);
   bx(g,w,1.5,1.5,'#e7e6e2',0,H-h-.75,-d/2+CB+.75,.8,true);RAD=1.2},
- counter(g,{w,d,h,c,sink,hob,splash}){if(splash){const t=texCache.splash||(texCache.splash=floorTex('wet','#cfc6bd')).clone();t.needsUpdate=true;t.repeat.set(w/240,65/120);const m=new THREE.MeshStandardMaterial({map:t,roughness:.3,envMapIntensity:.6});m.userData.own=1;RAD=0;bx(g,w,65,1,m,0,h+32.5,-d/2+.5,0,true);RAD=1.2}bx(g,w,h-4,d,c,0,(h-4)/2,0,.45);bx(g,w+2,4,d+2,'#dcd8d1',0,h-2,0,.3);const one=(sink===false)!==(hob===false);if(sink!==false)bx(g,58,.8,42,'#9ca3a8',one?0:w/4,h+.2,2,.25,true);if(hob!==false)bx(g,60,.8,50,'#141414',one?0:-w/4,h+.3,2,.15,true);const n=Math.max(2,Math.round(w/60));for(let i=1;i<n;i++)bx(g,.6,h-12,.6,tone(c,.7),-w/2+i*w/n,(h-4)/2,d/2+.3,.8,true)},
+ counter(g,{w,d,h,c,sink,hob,splash}){if(splash){const t=texCache.splash||(texCache.splash=floorTex('wet','#cfc6bd')).clone();t.needsUpdate=true;t.repeat.set(w/240,65/120);const m=new THREE.MeshStandardMaterial({map:t,roughness:.3,envMapIntensity:.6});m.userData.own=1;RAD=0;bx(g,w,65,1,m,0,h+32.5,-d/2+.5,0,true);RAD=1.2}bx(g,w,h-4,d,c,0,(h-4)/2,0,.45);bx(g,w+2,4,d+2,'#dcd8d1',0,h-2,0,.3);const one=(sink===false)!==(hob===false);if(sink!==false){const sx=one?0:w/4;bx(g,60,.6,44,'#a9afb4',sx,h+.3,3,.45,true);bx(g,55,.6,39,'#3e4448',sx,h+.45,3,.6,true);bx(g,49,.6,33,'#596066',sx,h+.6,3,.55,true);cyl(g,2.2,2.2,.4,'#2a2d30',sx+12,h+.9,3);
+  cyl(g,1.8,2.4,28,'#cfd3d6',sx,h+14,-d/2+8);bx(g,3,3,20,'#cfd3d6',sx,h+27,-d/2+17,.2);cyl(g,1.4,1.4,6,'#cfd3d6',sx,h+24,-d/2+26);bx(g,2,1.6,9,'#cfd3d6',sx+4,h+20,-d/2+8,.2)}if(hob!==false)bx(g,60,.8,50,'#141414',one?0:-w/4,h+.3,2,.15,true);const n=Math.max(2,Math.round(w/60));for(let i=1;i<n;i++)bx(g,.6,h-12,.6,tone(c,.7),-w/2+i*w/n,(h-4)/2,d/2+.3,.8,true)},
  upper(g,{w,d,h,c,e,hood}){e=e??150;if(hood){bx(g,62,7,48,'#c3c6c9',0,e-3.5,(48-d)/2-d/2+d/2,.25,true);bx(g,56,.6,40,'#3a3d40',0,e-7.3,(48-d)/2,.4,true)}bx(g,w,h,d,c,0,e+h/2,0,.5);const n=Math.max(2,Math.round(w/60));for(let i=1;i<n;i++)bx(g,.6,h-4,.6,tone(c,.8),-w/2+i*w/n,e+h/2,d/2+.3,.8,true)},
  island(g,{w,d,h,c}){bx(g,w,h-4,d-8,c,0,(h-4)/2,0,.45);bx(g,w,4,d,'#dcd8d1',0,h-2,0,.3)},
  box(g,{w,d,h,c}){bx(g,w,h,d,c,0,h/2,0,.6);const n=Math.max(1,Math.round(w/50));for(let i=1;i<n;i++)bx(g,.6,h-6,.6,tone(c,.78),-w/2+i*w/n,h/2,d/2+.3,.8,true)},
@@ -696,20 +725,23 @@ stage.addEventListener('pointerdown',e=>{if(e.target!==cv||!e.isPrimary)return;a
  if(id){select(id);if(ray.ray.intersectPlane(floorP,hv)){const it=find(id);drag={it,ox:it.x-hv.x*100,oz:it.z-hv.z*100,moved:false,pid:e.pointerId};ctl.enabled=false}}},true);
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;aim(e);if(!ray.ray.intersectPlane(floorP,hv))return;const it=drag.it;
  const nx=clampX(snap(hv.x*100+drag.ox)),nz=clampZ(snap(hv.z*100+drag.oz));if(nx===drag.lx&&nz===drag.lz)return;drag.lx=nx;drag.lz=nz;
- it.x=nx;it.z=nz;const r0=it.r;snapItem(it);const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));if(it.r!==r0){if(DEF[it.t].b==='sofaL')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
+ it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));if(it.r!==r0){if(DEF[it.t].b==='sofaL')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
 /* 벽 가까이(15cm) 오면 착 붙고, 더 끌면 떨어져요. 벽걸이 TV·아트월·거울은 벽 쪽으로 돌아서 붙고, 냉장고·세탁기는 냉장고장 칸에 쏙 들어가요 */
 const FACES=[];for(const w of WALLS){const lo=w.s0-w.t/2,hi=w.s1+w.t/2,cuts=w.ops.filter(o=>o[2]!=='w').map(o=>[o[0],o[1]]).sort((a,b)=>a[0]-b[0]);let s=lo;const segs=[];
  for(const[a,b]of cuts){if(a>s)segs.push([s,a]);s=Math.max(s,b)}if(hi>s)segs.push([s,hi]);for(const[a,b]of segs)for(const sd of[1,-1])FACES.push({ax:w.hor?'z':'x',pos:w.c+sd*w.t/2,sd,lo:a,hi:b})}
-const NOSNAP=new Set(['ind','cove','panel','ceil','down','pendant','line','fan','sysac','tray','rug']),WALLMOUNT=new Set(['tv','art','mirror']),FITS=new Set(['fridge','kimchi','washer','styler']);
+const NOSNAP=new Set(['ind','cove','panel','ceil','down','pendant','line','fan','sysac','tray','rug']),WALLMOUNT=new Set(['tv','art','mirror','clock']),FITS=new Set(['fridge','kimchi','washer','styler']);
 function ext(it){const a=it.r*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));return[(c*it.w+s*it.d)/2,(s*it.w+c*it.d)/2]}
 function nearFace(ax,it,hw,hd,lim){let best=null,bd=lim;for(const f of FACES){if(f.ax!==ax)continue;const al=ax==='z'?it.x:it.z,half=ax==='z'?hw:hd,p=ax==='z'?it.z:it.x,h2=ax==='z'?hd:hw;
   if(Math.min(al+half,f.hi)-Math.max(al-half,f.lo)<Math.min(15,half))continue;if(f.sd>0?p<f.pos:p>f.pos)continue;
   const gap=f.sd>0?(p-h2)-f.pos:f.pos-(p+h2);if(gap>-14&&Math.abs(gap)<bd){bd=Math.abs(gap);best=f}}return best}
-function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;const flat=d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat';
+/* 밥솥·정수기 같은 작은 가전은 아래에 있는 가구(싱크대·서랍장·식탁…) 윗면에 올라가요 */
+const SUPPORT=new Set(['counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
+function topSupport(it){let e=0;for(const o of st.items){const d=DEF[o.t];if(!d||!SUPPORT.has(d.b))continue;const[ow,od]=ext(o);if(Math.abs(it.x-o.x)<=ow-2&&Math.abs(it.z-o.z)<=od-2){const t=d.b==='dining'?o.h:d.b==='tall'?(o.oven?100:o.h):o.h;if(t>e&&t<200)e=t}}it.e=e;return e}
+function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;if(d.top){topSupport(it);return}const flat=d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat';
  if(FITS.has(d.b)||(d.b==='photo'&&!flat)){let best=null,bd=70;for(const o of st.items){if(o===it||!DEF[o.t]||DEF[o.t].b!=='fcab')continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
   if(best){const a=best.r*Math.PI/180,off=-best.d/2+it.d/2+2;it.r=best.r;it.x=Math.round(best.x+Math.sin(a)*off);it.z=Math.round(best.z+Math.cos(a)*off);return}}
  if(WALLMOUNT.has(d.b)||flat){let best=null,bd=50;for(const f of FACES){const al=f.ax==='z'?it.x:it.z,p=f.ax==='z'?it.z:it.x;if(al<f.lo+5||al>f.hi-5)continue;if(f.sd>0?p<f.pos-10:p>f.pos+10)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}
-  if(best){it.r=best.ax==='z'?(best.sd>0?0:180):(best.sd>0?90:270);const v=best.pos+best.sd*(it.d/2+.3);if(best.ax==='z')it.z=Math.round(v*2)/2;else it.x=Math.round(v*2)/2;
+  if(best){it.r=best.ax==='z'?(best.sd>0?0:180):(best.sd>0?90:270);const v=(d.b==='art'?best.pos:artFront(best,best.ax==='z'?it.x:it.z,it))+best.sd*(it.d/2+.3);if(best.ax==='z')it.z=Math.round(v*2)/2;else it.x=Math.round(v*2)/2;
    const[hw,hd]=ext(it),f2=nearFace(best.ax==='z'?'x':'z',it,hw,hd,12);if(f2){const v2=f2.pos+f2.sd*((f2.ax==='z'?hd:hw)+.3);if(f2.ax==='z')it.z=Math.round(v2);else it.x=Math.round(v2)}return}}
  const[hw,hd]=ext(it),fz=nearFace('z',it,hw,hd,15),fx=nearFace('x',it,hw,hd,15);
  if(fz)it.z=Math.round((fz.pos+fz.sd*(hd+.3))*2)/2;if(fx)it.x=Math.round((fx.pos+fx.sd*(hw+.3))*2)/2}
@@ -721,11 +753,17 @@ function roomFaces(R){const out=[];if(!R)return out;
  for(const f of WFACES){const X=f.ax==='x',c=f.pos,a0=X?R.x:R.z,a1=X?R.x+R.w:R.z+R.d;if(!((Math.abs(c-a0)<15&&f.sd>0)||(Math.abs(c-a1)<15&&f.sd<0)))continue;
   const lo=Math.max(f.lo,X?R.z:R.x),hi=Math.min(f.hi,X?R.z+R.d:R.x+R.w);if(hi-lo>25)out.push({...f,lo,hi})}
  return out.sort((p,q)=>(q.hi-q.lo)-(p.hi-p.lo))}
-const lay=it=>{const d=DEF[it.t];if(!d||NOSNAP.has(d.b)||d.b==='art')return null;if(WALLMOUNT.has(d.b)||d.b==='upper'||(d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat'))return'wall';return'floor'};
+const lay=it=>{const d=DEF[it.t];if(!d||NOSNAP.has(d.b)||d.b==='art')return null;if(d.top)return'top';if(WALLMOUNT.has(d.b)||d.b==='upper'||(d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat'))return'wall';return'floor'};
 function blocked(it){const L=lay(it);if(!L)return false;const[hw,hd]=ext(it);if(it.x-hw<-2||it.z-hd<-2||it.x+hw>MAXX+2||it.z+hd>MAXZ+2)return true;
- for(const o of st.items){if(o===it||lay(o)!==L)continue;const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow-3&&Math.abs(o.z-it.z)<hd+od-3)return true}return false}
+ for(const o of st.items){if(o===it)continue;const Lo=lay(o);if(Lo===L){const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow-3&&Math.abs(o.z-it.z)<hd+od-3)return true}
+  else if(L==='wall'&&Lo==='floor'&&(o.e||0)+o.h>(it.e||0)&&o.h>120){const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow+1&&Math.abs(o.z-it.z)<hd+od+1)return true}}
+ if(L==='wall')for(const o of st.items){if(o===it||DEF[o.t]?.b!=='upper')continue;const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow+1&&Math.abs(o.z-it.z)<hd+od+1)return true}return false}
+/* 벽에 거는 물건은 아트월이 있으면 그 앞면에 붙어요 */
+function artFront(f,al,self){let p=f.pos;for(const o of st.items){if(o===self||!DEF[o.t]||DEF[o.t].b!=='art')continue;const ra=o.r*Math.PI/180,fx=Math.sin(ra),fz=Math.cos(ra);
+  if(f.ax==='x'?Math.sign(fx)!==f.sd||Math.abs(fx)<.9:Math.sign(fz)!==f.sd||Math.abs(fz)<.9)continue;const oc=f.ax==='x'?o.x:o.z,oa=f.ax==='x'?o.z:o.x;
+  if(Math.abs(oa-al)>o.w/2||Math.abs(oc-f.pos)>15)continue;const fr=oc+f.sd*o.d/2;if((fr-p)*f.sd>0)p=fr}return p}
 function onFace(it,f,al){it.r=f.ax==='z'?(f.sd>0?0:180):(f.sd>0?90:270);const half=it.w/2;if(f.hi-f.lo<it.w+2)return false;al=Math.max(f.lo+half+1,Math.min(f.hi-half-1,al));
- const v=f.pos+f.sd*(it.d/2+.3);if(f.ax==='z'){it.z=Math.round(v);it.x=Math.round(al)}else{it.x=Math.round(v);it.z=Math.round(al)}return true}
+ const v=(WALLMOUNT.has(DEF[it.t].b)&&DEF[it.t].b!=='art'?artFront(f,al,it):f.pos)+f.sd*(it.d/2+.3);if(f.ax==='z'){it.z=Math.round(v);it.x=Math.round(al)}else{it.x=Math.round(v);it.z=Math.round(al)}return true}
 // 벽면 f를 따라 가운데(또는 pref)부터 양옆으로 빈자리를 찾아요
 function alongFace(it,f,pref){const c=pref??(f.lo+f.hi)/2;for(let k=0;k<40;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*15;if(!onFace(it,f,c+off))return false;if(!blocked(it))return true;if(Math.ceil(k/2)*15>f.hi-f.lo)break}return false}
 function inRoom(it,names,opt={}){for(const n of names){const R=roomN(n);if(!R)continue;let fs=roomFaces(R);if(opt.faces)fs=opt.faces(fs,R);for(const f of fs)if(alongFace(it,f,opt.pref&&opt.pref(f)))return n}return null}
@@ -733,9 +771,9 @@ function inZone(it,R,r){it.r=r||0;const cx0=R.x+R.w/2,cz0=R.z+R.d/2;for(let k=0;
 function inMiddle(it,names,r){for(const n of names){const R=roomN(n);if(R&&inZone(it,R,r))return n}return null}
 const LIV='거실';
 function tvFace(){const R=roomN(LIV),fs=roomFaces(R),art=st.items.find(o=>DEF[o.t]&&DEF[o.t].b==='art'&&o.x>R.x&&o.x<R.x+R.w&&o.z>R.z&&o.z<R.z+R.d);
- if(art){let best=null,bd=60;for(const f of fs){const p=f.ax==='x'?art.x:art.z,al=f.ax==='x'?art.z:art.x;if(al<f.lo||al>f.hi)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}if(best)return{f:best,al:best.ax==='x'?art.z:art.x}}
+ if(art){let best=null,bd=60;for(const f of fs){const p=f.ax==='x'?art.x:art.z,al=f.ax==='x'?art.z:art.x;if(al<f.lo||al>f.hi)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}if(best)return{f:best,al:best.ax==='x'?(art.tvz??art.z):art.x}}
  return fs[0]?{f:fs[0],al:(fs[0].lo+fs[0].hi)/2}:null}
-const KW=[[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
+const KW=[[/밥솥/,'rice'],[/정수기/,'purifier'],[/분유|포트|커피포트/,'kettle'],[/소독기|유팡/,'steril'],[/시계/,'clock'],[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
 function kindOf(it){const d=DEF[it.t];if(d.b!=='photo')return d.b==='sofaL'?'sofa':d.t==='kcab'?'kcab':d.b==='table'?({coffee:'coffee',desk:'desk'}[d.t]||'dining'):d.b==='bed'&&d.t==='bedSS'?'bedS':d.b;
  for(const[re,k]of KW)if(re.test(it.n||d.n))return k;return null}
 const NICHE={fridge:'fcab',kimchi:'kcab'};
@@ -743,6 +781,13 @@ function intoNiche(it,k){const want=NICHE[k],cabs=st.items.filter(o=>DEF[o.t]&&D
  const free=c=>!st.items.some(o=>o!==it&&o!==c&&DEF[o.t]&&(FITS.has(DEF[o.t].b)||DEF[o.t].b==='photo')&&Math.hypot(o.x-c.x,o.z-c.z)<45);
  const order=[...cabs.filter(c=>c.t===want),...cabs.filter(c=>c.t!==want)].filter(free);
  for(const c of order){if(it.w>c.w+1)continue;it.x=c.x;it.z=c.z;it.r=c.r;snapItem(it);return c.t==='kcab'?'김치냉장고장':'냉장고장'}return null}
+function onCounter(it,endFirst){const K=roomN('주방·식당');let cs=st.items.filter(o=>DEF[o.t]&&DEF[o.t].b==='counter'&&(!K||(o.x>K.x-40&&o.x<K.x+K.w+40&&o.z>K.z-40&&o.z<K.z+K.d+40)));
+ cs.sort((a,b)=>endFirst?a.w-b.w:b.w-a.w);
+ for(const c of cs){if(it.d>c.d-4||it.w>c.w-6)continue;const one=(c.sink===false)!==(c.hob===false),zones=[];if(c.sink!==false)zones.push([one?0:c.w/4,62]);if(c.hob!==false)zones.push([one?0:-c.w/4,62]);
+  const a=c.r*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),lz=-c.d/2+it.d/2+4,lim=c.w/2-it.w/2-3;
+  const xs=[];for(let v=-lim;v<=lim+.1;v+=5)xs.push(v);if(endFirst)xs.reverse();
+  for(const lx of xs){if(zones.some(([zx,zw])=>Math.abs(lx-zx)<zw/2+it.w/2+3))continue;it.r=c.r;it.x=Math.round(c.x+lx*ca+lz*sa);it.z=Math.round(c.z-lx*sa+lz*ca);
+   const[hw,hd]=ext(it);if(!blocked(it)&&!st.items.some(o=>o!==it&&DEF[o.t]&&DEF[o.t].top&&(()=>{const[ow,od]=ext(o);return Math.abs(o.x-it.x)<hw+ow+4&&Math.abs(o.z-it.z)<hd+od+4})())){it.e=c.h;return c.n&&c.n.includes('끝')?'주방 하부장 끝':'싱크대 위'}}}return null}
 function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
  switch(k){
   case'fridge':case'kimchi':at=intoNiche(it,k)||inRoom(it,['주방·식당','다용도실']);break;
@@ -766,6 +811,9 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'dining':{const K=roomN('주방·식당'),x1=cx(410)-6-70;at=inZone(it,{x:K.x+10,z:K.z+6,w:x1-K.x-10,d:225})?'주방·식당':inMiddle(it,['주방·식당']);break}
   case'island':at=inMiddle(it,['주방·식당']);break;
   case'mirror':at=inRoom(it,['현관','드레스룸','드레스룸2','안방']);break;
+  case'clock':at=inRoom(it,['주방·식당',LIV]);break;
+  case'accDrawer':at=inRoom(it,['드레스룸','드레스룸2','안방']);break;
+  case'kettle':case'steril':case'rice':case'purifier':at=onCounter(it,k==='kettle'||k==='steril');break;
   case'sysac':{const R=roomN(LIV);it.x=Math.round(R.x+R.w/2);it.z=Math.round(R.z+R.d/2);at=LIV;break}
  }
  return at}
@@ -1045,7 +1093,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();ch
 addEventListener('online',()=>sync());
 
 /* ---------- 새 버전이 나오면 다시 불러오기 ---------- */
-const APP_VERSION='20261210142806';
+const APP_VERSION='20261210143747';
 async function checkUpdate(){if(drag||APP_VERSION==='0')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_VERSION&&!drag){let tried=null;try{tried=sessionStorage.getItem('home3d-reload')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('home3d-reload',j.v)}catch(e){}location.reload()}}catch(e){}}
 
@@ -1053,7 +1101,7 @@ function startShared(){if(CONN)goShared();else{setSt('');let later=null;try{late
 }
 
 // 시험용 손잡이 (토큰은 담지 않음)
-window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH}};
+window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH},snapItem,get WF(){return WFACES},get ROOMS(){return ROOMS}};
 /* ---------- 시작 ---------- */
 let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 try{if(saved)load(saved);else throw 0}catch(e){st=start();withFixed();buildAll()}
