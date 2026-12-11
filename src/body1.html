@@ -159,13 +159,13 @@ function start(){const items=[
  const iz0=z0+CB+TB,iz1=z1-TB;
  items.push(make('cove',mx,Math.round((iz0+iz1)/2),0,{w:x1-x0-TB*2,d:iz1-iz0,band:0,th:10,fix:1,n:'우물천장 간접조명',L:{on:true,k:3000,p:1.3}}));
  /* 침실2: 방문 옆 붙박이장 */
- const r2z=cz(1118)-6;items.push(make('wardrobe',cx(626)-8-60,r2z-30,180,{w:120,d:60,h:H,c:'#eceae5',fix:1,n:'침실2 붙박이장'}));
+ const r2z=cz(1118)-6,r2a=cx(738)+10,r2b=cx(626)-6,r2w=Math.round((r2b-r2a)/2);for(let i=0;i<2;i++)items.push(make('wardrobe',r2a+r2w*i+r2w/2,r2z-30,180,{w:r2w,d:60,h:H,c:'#eceae5',fix:1,n:'침실2 붙박이장'}));
  /* 안방 쪽 드레스룸: 긴 방(드레스룸2) 시스템 선반 + 슬라이딩 도어, 창 있는 작은 칸 시스템 선반 */
  const dX=cx(117)-10,dz0=cz(1287)+10,dz1=cz(1120)-6;items.push(make('syscl',dX-25,Math.round((dz0+dz1)/2),270,{w:dz1-dz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반'}));
  const sz0=cz(1120)+6,sz1=cz(1058)-10;items.push(make('syscl',dX-25,Math.round((sz0+sz1)/2),270,{w:sz1-sz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반(작은 칸)'}));
  const oz0=cz(1240),oz1=cz(1165);items.push(make('slide',cx(187),Math.round((oz0+oz1)/2),90,{w:oz1-oz0,d:8,h:H,fix:1,n:'드레스룸 슬라이딩 도어'}));
- /* 안방 욕실 앞: 방문과 파우더 통로 사이 붙박이 화장대 */
- const vx0=cx(330)+6,vx1=cx(268)-6;items.push(make('vanityB',Math.round((vx0+vx1)/2),cz(1120)-6-22,180,{w:vx1-vx0,d:45,h:H,fix:1,n:'안방 붙박이 화장대'}));
+ /* 안방 욕실 앞 통로: 두꺼운 벽 옆면에 붙박이 화장대(왼쪽이 욕실 문) */
+ const vz0=cz(1120)+6;items.push(make('vanityB',cx(291)+32+22,vz0+48,90,{w:96,d:45,h:H,fix:1,n:'안방 붙박이 화장대'}));
  /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리 두 칸 · 김치냉장고 자리 · 냉장고 자리 · 전자레인지(오븐) 키큰장 */
  const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
  for(const [t,w,o] of[['tall',60,{n:'펜트리'}],['tall',60,{n:'펜트리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['fcab',100,{e:192,n:'냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
