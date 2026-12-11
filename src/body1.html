@@ -76,6 +76,7 @@ const CAT=[
  {t:'crib',b:'crib',n:'아기 침대',w:70,d:130,h:95,c:'#efe9df'},
  {t:'bedside',b:'bedside',n:'베드사이드 아기침대',w:95,d:60,h:82,c:'#ddd6cb'},
  {t:'changer',b:'changer',n:'기저귀 교환대(소베맘)',w:80,d:55,h:95,c:'#f1ece2'},
+ {t:'bumper',b:'bumper',n:'범퍼침대 하이가드(위틀)',w:160,d:215,h:55,c:'#ece7dc'},
  {t:'wardrobe',b:'cab',n:'옷장',w:120,d:60,h:210,c:'#ece8e1'},
  {t:'drawer',b:'drawer',n:'서랍장',w:100,d:45,h:80,c:'#ece8e1'},
  {t:'dresser',b:'dresser',n:'화장대',w:90,d:40,h:75,c:'#d9cbb5'},
@@ -413,6 +414,8 @@ const B={
   RAD=4;bx(g,w,4,d,c,0,bt+2,0,.9);bx(g,w,28,3,c,0,bt+16,d/2-1.5,.9);bx(g,3,28,d,c,-w/2+1.5,bt+16,0,.9);bx(g,3,28,d,c,w/2-1.5,bt+16,0,.9);
   RAD=0;bx(g,w-6,24,.8,mesh,0,bt+15,-d/2+1,.9,true);RAD=3;bx(g,w+2,6,6,tone(c,.96),0,h-3,d/2-1,.9);bx(g,w+2,6,6,tone(c,.96),0,h-3,-d/2+1,.9);bx(g,6,6,d,tone(c,.96),-w/2+1,h-3,0,.9);bx(g,6,6,d,tone(c,.96),w/2-1,h-3,0,.9);
   bx(g,w-8,4,d-8,'#f7f3ea',0,bt+6,0,.95);RAD=1.2},
+ bumper(g,{w,d,h,c}){const t=10,gd=120,sd=tone(c,.93);RAD=4;bx(g,w,h,t,c,0,h/2,-d/2+t/2,.85);for(const s of[-1,1])bx(g,t,h,gd-t,c,s*(w/2-t/2),h/2,-d/2+t+(gd-t)/2,.85);
+  const mw=w-2*t,md=d-t;bx(g,mw,5,md,c,0,2.5,-d/2+t+md/2,.9);RAD=0;for(const f of[.2,.4,.6,.8])bx(g,mw-2,.3,.3,sd,0,5.1,-d/2+t+md*f,.9,true);RAD=1.2},
  changer(g,{w,d,h,c}){const mw=w-18,ox=-9,pad='#f3eee5',wood='#d7b48a';
   RAD=1;for(const x of[ox-mw/2+3,ox+mw/2-3])for(const z of[-d/2+3,d/2-3]){cyl(g,1.8,1.8,h-20,c,x,8+(h-20)/2,z);const wh=cyl(g,3,3,2.4,'#8e9093',x,3,z);wh.rotation.z=Math.PI/2}
   for(const y of[28,55])bx(g,mw-4,1.2,d-6,'#ece6da',ox,y,0,.9);for(const y of[28,55])for(const z of[-d/2+3,d/2-3])bx(g,mw-4,2.6,2.6,c,ox,y,z,.6);
@@ -462,7 +465,7 @@ const B={
  photo(g,it){const D=DEF[it.t],p=PH[D.pid];if(!p)return;let tx=phTex[D.pid];if(!tx&&!p.img){const sd=mat(it.c,.6),y=p.shape==='flat'?(it.e??100)+it.h/2:it.h/2;const m=new THREE.Mesh(new THREE.BoxGeometry(cm(it.w),cm(it.h),cm(it.d)),sd);m.position.y=cm(y);m.castShadow=m.receiveShadow=true;g.add(m);return}if(!tx){tx=new THREE.TextureLoader().load(p.img,()=>{dirty=true});tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;tx.userData.keep=1;phTex[D.pid]=tx}
   const fr=new THREE.MeshStandardMaterial({map:tx,roughness:.45,envMapIntensity:.5});fr.userData.own=1;const sd=mat(it.c,.6),y=p.shape==='flat'?(it.e??100)+it.h/2:it.h/2;
   const m=new THREE.Mesh(new THREE.BoxGeometry(cm(it.w),cm(it.h),cm(it.d)),[sd,sd,sd,sd,fr,sd]);m.position.y=cm(y);m.castShadow=m.receiveShadow=true;g.add(m)},
- washer(g,{w,d,h,c}){RAD=2.5;bx(g,w,h,d,c,0,h/2,0,.35);RAD=1.2;bx(g,w-2,9,.6,tone(c,.85),0,h-6,d/2+.3,.5,true);const m=cyl(g,w*.3,w*.3,2,'#2b3a44',0,h*.45,d/2+1);m.rotation.x=Math.PI/2},
+ washer(g0,it){const{w,d,h,c}=it,g=new THREE.Group();g.position.y=cm(it.e||0);g0.add(g);RAD=2.5;bx(g,w,h,d,c,0,h/2,0,.35);RAD=1.2;bx(g,w-2,9,.6,tone(c,.85),0,h-6,d/2+.3,.5,true);const m=cyl(g,w*.3,w*.3,2,'#2b3a44',0,h*.45,d/2+1);m.rotation.x=Math.PI/2},
  styler(g,{w,d,h,c}){RAD=2;bx(g,w,h,d,c,0,h/2,0,.2);RAD=1.2},
  art(g,it){const {w,d,h,c,t}=it;const key=t+c;const base=texCache[key]||(texCache[key]=artTex(t==='artMarble'?'marble':'stone',c));const tx=base.clone();tx.needsUpdate=true;tx.repeat.set(w/120,h/240);
   const m=new THREE.MeshStandardMaterial({map:tx,roughness:t==='artMarble'?.18:.45,envMapIntensity:1});m.userData.own=1;RAD=0;bx(g,w,h,d,m,0,h/2,0,0,true).castShadow=false;RAD=1.2},
@@ -600,7 +603,9 @@ function nearFace(ax,it,hw,hd,lim){let best=null,bd=lim;for(const f of FACES){if
 /* 밥솥·정수기 같은 작은 가전은 아래에 있는 가구(싱크대·서랍장·식탁…) 윗면에 올라가요 */
 const SUPPORT=new Set(['vanityH','counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
 function topSupport(it){let e=0;for(const o of st.items){const d=DEF[o.t];if(!d||!SUPPORT.has(d.b))continue;const[ow,od]=ext(o);if(Math.abs(it.x-o.x)<=ow-2&&Math.abs(it.z-o.z)<=od-2){const t=d.b==='dining'?o.h:d.b==='tall'?(o.oven?100:o.h):o.h;if(t>e&&t<200)e=t}}it.e=e;return e}
-function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;if(d.top){topSupport(it);return}const flat=d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat';
+function onWasher(it,far){let best=null,bd=far;for(const o of st.items){if(o===it||o.t!=='washer')continue;if(st.items.some(q=>q!==it&&q.t==='dryer'&&(q.e||0)>0&&Math.abs(q.x-o.x)<5&&Math.abs(q.z-o.z)<5))continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
+ if(!best)return false;it.x=best.x;it.z=best.z;it.r=best.r;it.e=best.h;return true}
+function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;if(d.top){topSupport(it);return}if(it.t==='dryer'){if(onWasher(it,45))return;delete it.e}const flat=d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat';
  if(FITS.has(d.b)||(d.b==='photo'&&!flat)){let best=null,bd=70;for(const o of st.items){if(o===it||!DEF[o.t]||DEF[o.t].b!=='fcab')continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
   if(best){const a=best.r*Math.PI/180,off=-best.d/2+it.d/2+2;it.r=best.r;it.x=Math.round(best.x+Math.sin(a)*off);it.z=Math.round(best.z+Math.cos(a)*off);return}}
  if(WALLMOUNT.has(d.b)||flat){let best=null,bd=50;for(const f of FACES){const al=f.ax==='z'?it.x:it.z,p=f.ax==='z'?it.z:it.x;if(al<f.lo+5||al>f.hi-5)continue;if(f.sd>0?p<f.pos-10:p>f.pos+10)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}
@@ -637,7 +642,7 @@ const LIV='거실';
 function tvFace(){const R=roomN(LIV),fs=roomFaces(R),art=st.items.find(o=>DEF[o.t]&&DEF[o.t].b==='art'&&o.x>R.x&&o.x<R.x+R.w&&o.z>R.z&&o.z<R.z+R.d);
  if(art){let best=null,bd=60;for(const f of fs){const p=f.ax==='x'?art.x:art.z,al=f.ax==='x'?art.z:art.x;if(al<f.lo||al>f.hi)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}if(best)return{f:best,al:best.ax==='x'?(art.tvz??art.z):art.x}}
  return fs[0]?{f:fs[0],al:(fs[0].lo+fs[0].hi)/2}:null}
-const KW=[[/로봇\s*청소기|로보락/,'robovac'],[/음식물/,'foodwaste'],[/청소기/,'vacst'],[/브레짜|brezza/i,'brezza'],[/회전\s*책장/,'rotshelf'],[/밥솥/,'rice'],[/정수기/,'purifier'],[/분유|포트|커피포트/,'kettle'],[/소독기|유팡/,'steril'],[/시계/,'clock'],[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
+const KW=[[/로봇\s*청소기|로보락/,'robovac'],[/음식물/,'foodwaste'],[/청소기/,'vacst'],[/브레짜|brezza/i,'brezza'],[/회전\s*책장/,'rotshelf'],[/밥솥/,'rice'],[/정수기/,'purifier'],[/분유|포트|커피포트/,'kettle'],[/소독기|유팡/,'steril'],[/시계/,'clock'],[/김치/,'kimchi'],[/냉장고/,'fridge'],[/범퍼/,'bumper'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
 function kindOf(it){const d=DEF[it.t];if(d.b!=='photo')return d.b==='sofaL'?'sofa':d.t==='kcab'?'kcab':d.b==='table'?({coffee:'coffee',desk:'desk'}[d.t]||'dining'):d.b==='bed'&&d.t==='bedSS'?'bedS':d.b;
  for(const[re,k]of KW)if(re.test(it.n||d.n))return k;return null}
 const NICHE={fridge:'fcab',kimchi:'kcab'};
@@ -668,7 +673,8 @@ function besideBed(it){const R=roomN('안방');const bed=[...st.items].reverse()
 function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
  switch(k){
   case'fridge':case'kimchi':at=intoNiche(it,k)||inRoom(it,['주방·식당','다용도실']);break;
-  case'washer':case'styler':at=inRoom(it,k==='washer'?['다용도실','북측 발코니']:['드레스룸2','드레스룸','안방']);break;
+  case'bumper':at=inRoom(it,[LIV,'안방','침실2']);break;
+  case'washer':case'styler':at=it.t==='dryer'&&onWasher(it,1e9)?'세탁기 위':inRoom(it,k==='washer'?['다용도실','북측 발코니']:['드레스룸2','드레스룸','안방']);break;
   case'tv':case'stand':{const T=tvFace();if(T&&alongFace(it,T.f,T.al))at='거실 TV 벽';else at=inRoom(it,[LIV]);break}
   case'sofa':{const T=tvFace();at=T&&inRoom(it,[LIV],{faces:fs=>fs.filter(f=>f.ax===T.f.ax&&f.sd===-T.f.sd),pref:()=>T.al})||inRoom(it,[LIV]);break}
   case'coffee':{const T=tvFace();if(T){const o=roomFaces(roomN(LIV)).find(f=>f.ax===T.f.ax&&f.sd===-T.f.sd);if(o){onFace(it,T.f,T.al);const sf=st.items.find(q=>DEF[q.t]&&DEF[q.t].b==='sofa'&&Math.abs((T.f.ax==='x'?q.x:q.z)-o.pos)<80);const mid=sf?(T.f.ax==='x'?sf.x:sf.z)+o.sd*(sf.d/2+40+it.d/2):(T.f.pos+o.pos)/2-T.f.sd*25;if(T.f.ax==='x')it.x=Math.round(mid);else it.z=Math.round(mid);if(!blocked(it))at=LIV}}
