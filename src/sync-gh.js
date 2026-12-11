@@ -56,7 +56,7 @@ function applyMap(M,L){let ch=false,pc=false;const dragId=drag&&drag.it?drag.it.
  for(const it of st.items.filter(i=>!i.fix&&M.items[i.id]===undefined&&L.items[i.id]!==undefined&&i.id!==dragId)){dropItem(it);ch=true}
  for(const[id,j]of Object.entries(M.items)){if(L.items[id]===j||id===dragId)continue;const it=cleanItem(JSON.parse(j),id);if(!it)continue;const cur=find(id);
   if(cur)st.items[st.items.indexOf(cur)]=it;else st.items.push(it);buildItem(it);if(selId===id)select(id);ch=true}
- if(M.fin!==undefined&&M.fin!==L.fin){const f=JSON.parse(M.fin);delete st.art;delete st.artm;Object.assign(st,f);finApplied();ch=true}
+ if(M.fin!==undefined&&M.fin!==L.fin){const f=JSON.parse(M.fin);delete st.art;delete st.artm;delete st.lc;delete st.ld;delete st.lk;Object.assign(st,f);finApplied();ch=true}
  if(pc){savePH();drawCat()}if(ch)afterRemote()}
 async function loadImg(id){if(FETCH.has(id)||!PH[id]||PH[id].img)return;FETCH.add(id);
  try{const r=await gh('GET',GDIR+'/photos/'+id+'.jpg');if(r.st===200&&r.j&&typeof r.j.content==='string'){const img='data:image/jpeg;base64,'+r.j.content.replace(/\s/g,'');

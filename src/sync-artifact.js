@@ -21,7 +21,7 @@ function onItems(snap){if(snap.metadata&&snap.metadata.fromCache)return;const re
  for(const id of Object.keys(SY.items))if(!rem[id]&&!find(id))delete SY.items[id];
  if(ready)shareStatus();afterRemote()}
 function onFinish(snap){if(snap.metadata&&snap.metadata.fromCache)return;if(!snap.exists)return;const f=cleanFin(snap.data());if(!f)return;const fj=JSON.stringify(f);SY.fin=fj;
- if(JSON.stringify(cleanFin(finOf()))!==fj){delete st.art;delete st.artm;Object.assign(st,JSON.parse(fj));finApplied();afterRemote()}}
+ if(JSON.stringify(cleanFin(finOf()))!==fj){delete st.art;delete st.artm;delete st.lc;delete st.ld;delete st.lk;Object.assign(st,JSON.parse(fj));finApplied();afterRemote()}}
 function onPhotos(snap){if(snap.metadata&&snap.metadata.fromCache)return;const seen={};let ch=false;
  for(const d of snap.docs){if(!/^[a-z0-9]{4,30}$/.test(d.id))continue;const p=cleanPhoto(d.data());if(!p)continue;seen[d.id]=1;SY.ph[d.id]=1;
   if(!PH[d.id]||PH[d.id].img!==p.img||JSON.stringify({...PH[d.id],img:0})!==JSON.stringify({...p,img:0})){PH[d.id]=p;regPhoto(d.id);if(phTex[d.id]){phTex[d.id].dispose();delete phTex[d.id]}st.items.filter(i=>i.t==='ph_'+d.id).forEach(buildItem);ch=true}}
