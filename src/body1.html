@@ -131,7 +131,7 @@ const CAT=[
 ['내 사진',[]]
 ];
 const DEF={};CAT.forEach(([,l])=>l.forEach(d=>DEF[d.t]=d));
-DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};DEF.tall={t:'tall',b:'tall',n:'키큰장',w:60,d:65,h:230,c:'#d2d1cd'};
+DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};DEF.tall={t:'tall',b:'tall',n:'키큰장',w:60,d:65,h:230,c:'#d2d1cd'};DEF.syscl={t:'syscl',b:'syscl',n:'시스템 선반',w:120,d:50,h:225,c:'#efeeea'};DEF.slide={t:'slide',b:'slide',n:'슬라이딩 도어',w:160,d:8,h:230,c:'#3a3d41'};DEF.vanityB={t:'vanityB',b:'vanityB',n:'붙박이 화장대',w:110,d:45,h:230,c:'#f1f0ec'};
 /* 내 사진으로 만든 가구: 사진은 이 기기에만 저장 */
 const PKEY='dalseong74-photos';let PH={},PH_IMG_LOCAL=true;
 function savePH(){try{localStorage.setItem(PKEY,JSON.stringify(PH_IMG_LOCAL?PH:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,{...v,img:undefined}]))));return true}catch(e){return false}}
@@ -158,6 +158,14 @@ function start(){const items=[
  items.unshift(make('tray',mx,Math.round((z0+z1)/2),0,{w:x1-x0,d:z1-z0,fix:1}),make('sysac',mx,Math.round(z0+CB+TB/2),0,{top:H-10,w:110,d:36,fix:1}));
  const iz0=z0+CB+TB,iz1=z1-TB;
  items.push(make('cove',mx,Math.round((iz0+iz1)/2),0,{w:x1-x0-TB*2,d:iz1-iz0,band:0,th:10,fix:1,n:'우물천장 간접조명',L:{on:true,k:3000,p:1.3}}));
+ /* 침실2: 방문 옆 붙박이장 */
+ const r2z=cz(1118)-6;items.push(make('wardrobe',cx(626)-8-60,r2z-30,180,{w:120,d:60,h:H,c:'#eceae5',fix:1,n:'침실2 붙박이장'}));
+ /* 안방 쪽 드레스룸: 긴 방(드레스룸2) 시스템 선반 + 슬라이딩 도어, 창 있는 작은 칸 시스템 선반 */
+ const dX=cx(117)-10,dz0=cz(1287)+10,dz1=cz(1120)-6;items.push(make('syscl',dX-25,Math.round((dz0+dz1)/2),270,{w:dz1-dz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반'}));
+ const sz0=cz(1120)+6,sz1=cz(1058)-10;items.push(make('syscl',dX-25,Math.round((sz0+sz1)/2),270,{w:sz1-sz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반(작은 칸)'}));
+ const oz0=cz(1240),oz1=cz(1165);items.push(make('slide',cx(187),Math.round((oz0+oz1)/2),90,{w:oz1-oz0,d:8,h:H,fix:1,n:'드레스룸 슬라이딩 도어'}));
+ /* 안방 욕실 앞: 방문과 파우더 통로 사이 붙박이 화장대 */
+ const vx0=cx(330)+6,vx1=cx(268)-6;items.push(make('vanityB',Math.round((vx0+vx1)/2),cz(1120)-6-22,180,{w:vx1-vx0,d:45,h:H,fix:1,n:'안방 붙박이 화장대'}));
  /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리 두 칸 · 김치냉장고 자리 · 냉장고 자리 · 전자레인지(오븐) 키큰장 */
  const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
  for(const [t,w,o] of[['tall',60,{n:'펜트리'}],['tall',60,{n:'펜트리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['fcab',100,{e:192,n:'냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
@@ -419,6 +427,16 @@ const B={
   bx(g,w-6,13,.8,dk,0,h-24,z0+dd+.2,.2,true);bx(g,7,.8,.5,'#59aefc',0,h-17,z0+dd+.5,.3,true);
   RAD=1;bx(g,w+2,1.6,d-dd+4,dk,0,.8,z0+dd+(d-dd)/2-2,.8,true);RAD=1.2;
   const rz=d/2-17.8;cyl(g,17.5,17.5,9,c,0,1.6+4.5,rz);cyl(g,4.2,4.4,2.6,'#c7c9cc',0,1.6+9+1.3,rz-2);cyl(g,17.6,17.6,1.6,'#3b3d40',0,2.6,rz)},
+ syscl(g,{w,d,h,c}){const pc='#8f9499',rc='#c9ccd0',n=Math.max(1,Math.ceil(w/90));RAD=.4;for(let i=0;i<=n;i++)bx(g,3,h,3,pc,-w/2+1.5+(w-3)*i/n,h/2,-d/2+3,.4);
+  for(const y of[h-3,185,100])bx(g,w-2,2,d-4,c,0,y,0,.6);bx(g,(w-2)/n,2,d-4,c,-w/2+1+(w-2)/n/2,18,0,.6);RAD=1.2;
+  for(const y of[173,88]){const r=cyl(g,1.2,1.2,w-6,rc,0,y,0);r.rotation.z=Math.PI/2}},
+ slide(g,{w,d,h,c}){const gl=new THREE.MeshStandardMaterial({color:'#e3e6e6',roughness:.35,transparent:true,opacity:.55,depthWrite:false});gl.userData.own=1;RAD=0;
+  bx(g,w,4,d,c,0,h-2,0,.5,true);const pw=w/2+3,ph=h-6;
+  for(const [x,z] of[[-w/4-1.5,-1.8],[-w/4+1.5,1.8]]){bx(g,pw-6,ph-6,1,gl,x,ph/2+1,z,.3,true);for(const [bw,bh,px,py] of[[3,ph,-pw/2+1.5,ph/2+1],[3,ph,pw/2-1.5,ph/2+1],[pw,3,0,ph-.5],[pw,3,0,2.5]])bx(g,bw,bh,2.4,c,x+px,py,z,.5,true)}RAD=1.2},
+ vanityB(g,{w,d,h,c}){const top='#d9d3ca',iw=w-8;RAD=.5;bx(g,4,h,d,c,-w/2+2,h/2,0,.6);bx(g,4,h,d,c,w/2-2,h/2,0,.6);bx(g,iw,h-212,d,c,0,(h+212)/2,0,.6);
+  bx(g,iw,82,d-3,c,0,41,-1.5,.5);for(const y of[22,42,62])bx(g,iw-2,.6,.6,'#5d5f62',0,y,d/2-2.6,.8,true);bx(g,iw-2,.6,.6,'#5d5f62',0,8,d/2-2.6,.8,true);
+  bx(g,iw,3,d,top,0,83.5,0,.35);bx(g,iw,70,16,c,0,177,-d/2+8,.5);bx(g,.6,66,.6,'#5d5f62',0,177,-d/2+16.3,.8,true);
+  const mm=new THREE.MeshStandardMaterial({color:'#c7d0d4',roughness:.05,metalness:.6});mm.userData.own=1;bx(g,iw/2-3,64,.5,mm,-iw/4,177,-d/2+16.4,.05,true);RAD=1.2},
  accDrawer(g,{w,d,h,c}){RAD=1;bx(g,w,h-1,d,c,0,(h-1)/2,0,.55);bx(g,w,1,d,'#dbe7ea',0,h-.5,0,.1,true);const top=h-14;
   for(const y of[top,top-(top/3),top-2*(top/3)])bx(g,w-3,.6,.6,tone(c,.72),0,y,d/2+.3,.8,true);for(const x of[-w/2,w/2])bx(g,.6,h-2,.6,tone(c,.85),x*.97,h/2,d/2+.3,.8,true);RAD=1.2},
  tv(g,{w,d,h,e}){e=e??70;bx(g,w,h,d,'#121416',0,e+h/2,0,.3);bx(g,w-3,h-3,.4,'#1d2731',0,e+h/2,d/2+.2,.12,true)},
