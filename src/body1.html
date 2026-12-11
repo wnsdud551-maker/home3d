@@ -103,6 +103,7 @@ const CAT=[
  {t:'steril',b:'steril',n:'유팡 젖병소독기',w:42,d:34,h:40,c:'#f4f4f2',e:0,top:1},
  {t:'brezza',b:'brezza',n:'베이비브레짜 젖병소독기',w:30,d:42,h:36,c:'#f6f6f5',e:0,top:1},
  {t:'foodwaste',b:'foodwaste',n:'음식물처리기(린클)',w:32,d:35,h:52,c:'#5f6266'},
+ {t:'robovac',b:'robovac',n:'로봇청소기(로보락)',w:41,d:62,h:47,c:'#f4f4f2'},
  {t:'vacst',b:'vacst',n:'무선청소기 스테이션(디베아)',w:30,d:38,h:112,c:'#f6f6f5'},
  {t:'washer',b:'washer',n:'세탁기',w:68,d:75,h:100,c:'#e9eaeb'},
  {t:'dryer',b:'washer',n:'건조기',w:68,d:78,h:100,c:'#e9eaeb'},
@@ -413,6 +414,11 @@ const B={
   const R=mw/2-6,ar=new THREE.Mesh(new THREE.TorusGeometry(cm(R),cm(1.8),8,28,Math.PI),mat(pad,.9));ar.position.set(cm(ox),cm(h-2),cm(-d/6));g.add(ar);
   for(const k of[-1,0,1]){const x=ox+k*R*.55,yy=h-2+R*Math.sqrt(1-(k*.55)**2)-10;bx(g,2,8,.4,pad,x,yy+4,-d/6,.9,true);const t=new THREE.Mesh(new THREE.TorusGeometry(cm(3),cm(.9),6,16),mat(wood,.7));t.position.set(cm(x),cm(yy-2),cm(-d/6));g.add(t)}
   RAD=3;bx(g,18,10,d-8,pad,w/2-9,h-14,0,.9);bx(g,16,14,d-12,'#9fb4cc',w/2-9,h-26,0,.9);RAD=1.2},
+ robovac(g,{w,d,h,c}){const dd=42,z0=-d/2,dk='#2a2c2e';RAD=2;bx(g,w,h-12,dd,c,0,(h-12)/2,z0+dd/2,.35);bx(g,w-2,12,dd-8,'#e9e9e7',0,h-6,z0+(dd-8)/2,.4);
+  for(const x of[-w/4,w/4]){bx(g,w/2-3,10,dd-12,'#f7f7f5',x,h-5,z0+(dd-12)/2+1,.4);bx(g,w/2-4,.6,14,'#f2f2f0',x,h+.3,z0+dd-14,.4,true)}
+  bx(g,w-6,13,.8,dk,0,h-24,z0+dd+.2,.2,true);bx(g,7,.8,.5,'#59aefc',0,h-17,z0+dd+.5,.3,true);
+  RAD=1;bx(g,w+2,1.6,d-dd+4,dk,0,.8,z0+dd+(d-dd)/2-2,.8,true);RAD=1.2;
+  const rz=d/2-17.8;cyl(g,17.5,17.5,9,c,0,1.6+4.5,rz);cyl(g,4.2,4.4,2.6,'#c7c9cc',0,1.6+9+1.3,rz-2);cyl(g,17.6,17.6,1.6,'#3b3d40',0,2.6,rz)},
  accDrawer(g,{w,d,h,c}){RAD=1;bx(g,w,h-1,d,c,0,(h-1)/2,0,.55);bx(g,w,1,d,'#dbe7ea',0,h-.5,0,.1,true);const top=h-14;
   for(const y of[top,top-(top/3),top-2*(top/3)])bx(g,w-3,.6,.6,tone(c,.72),0,y,d/2+.3,.8,true);for(const x of[-w/2,w/2])bx(g,.6,h-2,.6,tone(c,.85),x*.97,h/2,d/2+.3,.8,true);RAD=1.2},
  tv(g,{w,d,h,e}){e=e??70;bx(g,w,h,d,'#121416',0,e+h/2,0,.3);bx(g,w-3,h-3,.4,'#1d2731',0,e+h/2,d/2+.2,.12,true)},
@@ -613,7 +619,7 @@ const LIV='거실';
 function tvFace(){const R=roomN(LIV),fs=roomFaces(R),art=st.items.find(o=>DEF[o.t]&&DEF[o.t].b==='art'&&o.x>R.x&&o.x<R.x+R.w&&o.z>R.z&&o.z<R.z+R.d);
  if(art){let best=null,bd=60;for(const f of fs){const p=f.ax==='x'?art.x:art.z,al=f.ax==='x'?art.z:art.x;if(al<f.lo||al>f.hi)continue;const g=Math.abs(p-f.pos);if(g<bd){bd=g;best=f}}if(best)return{f:best,al:best.ax==='x'?(art.tvz??art.z):art.x}}
  return fs[0]?{f:fs[0],al:(fs[0].lo+fs[0].hi)/2}:null}
-const KW=[[/음식물/,'foodwaste'],[/청소기/,'vacst'],[/브레짜|brezza/i,'brezza'],[/회전\s*책장/,'rotshelf'],[/밥솥/,'rice'],[/정수기/,'purifier'],[/분유|포트|커피포트/,'kettle'],[/소독기|유팡/,'steril'],[/시계/,'clock'],[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
+const KW=[[/로봇\s*청소기|로보락/,'robovac'],[/음식물/,'foodwaste'],[/청소기/,'vacst'],[/브레짜|brezza/i,'brezza'],[/회전\s*책장/,'rotshelf'],[/밥솥/,'rice'],[/정수기/,'purifier'],[/분유|포트|커피포트/,'kettle'],[/소독기|유팡/,'steril'],[/시계/,'clock'],[/김치/,'kimchi'],[/냉장고/,'fridge'],[/세탁|건조/,'washer'],[/스타일러|의류/,'styler'],[/tv|티비|텔레비/i,'tv'],[/소파|쇼파/,'sofa'],[/침대|매트리스/,'bed'],[/책상/,'desk'],[/식탁/,'dining'],[/옷장|장롱/,'wardrobe'],[/거실장|티비장|tv장/i,'stand'],[/에어컨/,'aircon'],[/화장대/,'dresser'],[/서랍/,'drawer'],[/책장/,'shelf']];
 function kindOf(it){const d=DEF[it.t];if(d.b!=='photo')return d.b==='sofaL'?'sofa':d.t==='kcab'?'kcab':d.b==='table'?({coffee:'coffee',desk:'desk'}[d.t]||'dining'):d.b==='bed'&&d.t==='bedSS'?'bedS':d.b;
  for(const[re,k]of KW)if(re.test(it.n||d.n))return k;return null}
 const NICHE={fridge:'fcab',kimchi:'kcab'};
@@ -659,6 +665,7 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'cab':case'wardrobe':case'drawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
   case'dresser':case'vanityH':at=inRoom(it,['안방','드레스룸','침실2']);break;
   case'rotshelf':at=inRoom(it,['침실2','침실3',LIV]);break;
+  case'robovac':at=inRoom(it,[LIV,'주방·식당','침실2']);break;
   case'changer':at=inRoom(it,['안방','침실2',LIV]);break;
   case'bedside':at=besideBed(it)||inRoom(it,['안방','침실2']);break;
   case'foodwaste':at=inRoom(it,['주방·식당','다용도실']);break;
