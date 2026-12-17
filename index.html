@@ -397,9 +397,9 @@ function start(){const items=[
  const oz0=cz(1240),oz1=cz(1165);items.push(make('slide',cx(187),Math.round((oz0+oz1)/2),90,{w:oz1-oz0,d:8,h:H,fix:1,n:'드레스룸 슬라이딩 도어'}));
  /* 안방 욕실 앞 통로: 두꺼운 벽 옆면에 붙박이 화장대(왼쪽이 욕실 문) */
  const vz0=cz(1114.3),vz1=cz(1070.2),vxf=cx(291)+32;items.push(make('vanityB',vxf-22,Math.round((vz0+vz1)/2),90,{w:vz1-vz0,d:44,h:H,fix:1,n:'안방 붙박이 화장대'}));
- /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리 두 칸 · 김치냉장고 자리 · 냉장고 자리 · 전자레인지(오븐) 키큰장 */
+ /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리(문 2짝) · 냉장고 자리 · 김치냉장고 자리 · 전자레인지(오븐) 키큰장 */
  const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
- for(const [t,w,o] of[['tall',60,{n:'펜트리'}],['tall',60,{n:'펜트리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['fcab',100,{e:192,n:'냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
+ for(const [t,w,o] of[['tall',120,{n:'펜트리',split:0}],['fcab',100,{e:192,n:'냉장고 자리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
   items.push(make(t,fx-fd/2,Math.round(fz+w/2),270,{w,d:fd,h:H,c:KC2,fix:1,...o}));fz+=w}
  return{floor:'tile',wall:'#eeede9',rf:{'안방':'white','침실2':'white','침실3':'white','드레스룸':'white','드레스룸2':'white'},rw:{},items}}
 
@@ -723,7 +723,7 @@ const B={
   RAD=7;bx(g,w-22,14,md-24,c,s*-9,44,-d/2+md/2+10,1);bx(g,cw-4,14,cd+10,c,s*(w/2-cw/2),44,cz-3,1);bx(g,w,h-36,22,c,0,36+(h-36)/2,-d/2+11,1);bx(g,18,62,md,tone(c,.93),s*(-w/2+9),31,-d/2+md/2,1);RAD=1.2},
  dining(g,{w,d,h,c}){const td=Math.max(60,d-70);B.table(g,{w,d:td,h,c});for(const sz of[-1,1])for(const sx of[-1,1]){const cg=new THREE.Group();B.chair(cg,{w:44,d:46,h:82,c:'#e9e5de'});cg.position.set(cm(sx*w/4),0,cm(sz*(td/2+6)));cg.rotation.y=sz>0?Math.PI:0;g.add(cg)}},
  tall(g,{w,d,h,c,oven,split}){const gv='#1f2124';bx(g,w,h,d,c,0,h/2,0,.55);const n=w>70?2:1;for(let i=1;i<n;i++)bx(g,.8,h-2,.8,gv,-w/2+i*w/n,h/2,d/2+.3,.6,true);
-  const sp=split??92;bx(g,w-1,.8,.8,gv,0,sp,d/2+.3,.6,true);if(oven){bx(g,w-6,40,2,'#141516',0,121,d/2+.5,.2,true);bx(g,w-14,22,.6,'#2d3135',0,126,d/2+1.6,.1,true);bx(g,w-14,7,.6,'#e8e8e6',0,107,d/2+1.6,.3,true);bx(g,w-1,.8,.8,gv,0,100,d/2+.3,.6,true);bx(g,w-1,.8,.8,gv,0,142,d/2+.3,.6,true)}},
+  const sp=split??92;if(sp)bx(g,w-1,.8,.8,gv,0,sp,d/2+.3,.6,true);if(oven){bx(g,w-6,40,2,'#141516',0,121,d/2+.5,.2,true);bx(g,w-14,22,.6,'#2d3135',0,126,d/2+1.6,.1,true);bx(g,w-14,7,.6,'#e8e8e6',0,107,d/2+1.6,.3,true);bx(g,w-1,.8,.8,gv,0,100,d/2+.3,.6,true);bx(g,w-1,.8,.8,gv,0,142,d/2+.3,.6,true)}},
  floorlamp(g,it,lm){const h=it.h;cyl(g,15,16,3,'#2b2b2b',0,1.5,0);cyl(g,1.2,1.2,h-30,'#2b2b2b',0,(h-30)/2+3,0);const s=cyl(g,it.w*.32,it.w/2,30,it.c,0,h-15,0,true);s.material=new THREE.MeshStandardMaterial({color:it.c,side:THREE.DoubleSide,roughness:.9,emissive:lm.emissive,emissiveIntensity:lm.emissiveIntensity*.35});s.material.userData.own=1;const b=new THREE.Mesh(new THREE.SphereGeometry(cm(5),12,8),lm);b.position.set(0,cm(h-16),0);g.add(b)},
  tablelamp(g,it,lm){const h=it.h;cyl(g,it.w*.3,it.w*.34,h*.45,'#d9cbb5',0,h*.225,0);const s=cyl(g,it.w*.36,it.w/2,h*.5,it.c,0,h*.75,0,true);s.material=new THREE.MeshStandardMaterial({color:it.c,side:THREE.DoubleSide,roughness:.9,emissive:lm.emissive,emissiveIntensity:lm.emissiveIntensity*.45});s.material.userData.own=1}
 };
