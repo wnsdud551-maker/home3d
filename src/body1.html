@@ -76,7 +76,8 @@ const CAT=[
  {t:'crib',b:'crib',n:'아기 침대',w:70,d:130,h:95,c:'#efe9df'},
  {t:'bedside',b:'bedside',n:'베드사이드 아기침대',w:95,d:60,h:82,c:'#ddd6cb'},
  {t:'changer',b:'changer',n:'기저귀 교환대(소베맘)',w:80,d:55,h:95,c:'#f1ece2'},
- {t:'bumper',b:'bumper',n:'범퍼침대 하이가드(위틀)',w:160,d:215,h:55,c:'#ece7dc'},
+ {t:'bumperC',b:'bumper',n:'범퍼침대 하이가드(닫음)',w:160,d:120,h:55,c:'#ece7dc'},
+ {t:'bumper',b:'bumper',n:'범퍼침대 하이가드(펼침)',w:160,d:215,h:55,c:'#ece7dc'},
  {t:'wardrobe',b:'cab',n:'옷장',w:120,d:60,h:210,c:'#ece8e1'},
  {t:'drawer',b:'drawer',n:'서랍장',w:100,d:45,h:80,c:'#ece8e1'},
  {t:'dresser',b:'dresser',n:'화장대',w:90,d:40,h:75,c:'#d9cbb5'},
@@ -416,8 +417,14 @@ const B={
   RAD=4;bx(g,w,4,d,c,0,bt+2,0,.9);bx(g,w,28,3,c,0,bt+16,d/2-1.5,.9);bx(g,3,28,d,c,-w/2+1.5,bt+16,0,.9);bx(g,3,28,d,c,w/2-1.5,bt+16,0,.9);
   RAD=0;bx(g,w-6,24,.8,mesh,0,bt+15,-d/2+1,.9,true);RAD=3;bx(g,w+2,6,6,tone(c,.96),0,h-3,d/2-1,.9);bx(g,w+2,6,6,tone(c,.96),0,h-3,-d/2+1,.9);bx(g,6,6,d,tone(c,.96),-w/2+1,h-3,0,.9);bx(g,6,6,d,tone(c,.96),w/2-1,h-3,0,.9);
   bx(g,w-8,4,d-8,'#f7f3ea',0,bt+6,0,.95);RAD=1.2},
- bumper(g,{w,d,h,c}){const t=10,gd=120,sd=tone(c,.93);RAD=4;bx(g,w,h,t,c,0,h/2,-d/2+t/2,.85);for(const s of[-1,1])bx(g,t,h,gd-t,c,s*(w/2-t/2),h/2,-d/2+t+(gd-t)/2,.85);
-  const mw=w-2*t,md=d-t;bx(g,mw,5,md,c,0,2.5,-d/2+t+md/2,.9);RAD=0;for(const f of[.2,.4,.6,.8])bx(g,mw-2,.3,.3,sd,0,5.1,-d/2+t+md*f,.9,true);RAD=1.2},
+ /* 범퍼침대: 닫으면 4면 가드(앞면은 접어 올린 매트), 펼치면 앞 매트가 바닥으로 내려와요. 가드는 5cm 두 겹 */
+ bumper(g,it){const{w,d,h,c}=it,t=10,sd=tone(c,.8),vel=tone(c,.96),shut=it.t==='bumperC',gd=shut?d-t:Math.min(110,d-5),zb=-d/2,mw=w-2*t,ins=shut?d-2*t:Math.min(100,d-t-20);RAD=1.4;
+  bx(g,mw,h,t,c,0,h/2,zb+t/2,.8);bx(g,mw-2,.3,.3,sd,0,h+.05,zb+t/2,.9,true);
+  for(const s of[-1,1]){const x=s*(w/2-t/2);for(const k of[-1,1])bx(g,t/2-.15,h,gd,c,x+k*t/4,h/2,zb+gd/2,.8)}
+  const ml=shut?ins:d-t;if(shut){bx(g,mw,5,ins,c,0,2.5,zb+t+ins/2,.9);for(const k of[-1,1])bx(g,w,h,t/2-.15,c,0,h/2,d/2-t/2+k*t/4,.8);
+   for(const s of[-1,1]){bx(g,13,h-8,.5,vel,s*(w/2-7),h/2,d/2+.1,.95,true);bx(g,.5,h-8,13,vel,s*(w/2+.1),h/2,d/2-7,.95,true);bx(g,.5,h-8,13,vel,s*(w/2+.1),h/2,zb+7,.95,true)}}
+  else{const fl=(ml-ins)/2;bx(g,mw,5,ins,c,0,2.5,zb+t+ins/2,.9);for(const k of[0,1])bx(g,mw,5,fl-.4,c,0,2.5,zb+t+ins+fl*(k+.5),.9);for(const s of[-1,1])bx(g,7,.4,fl-12,'#fbfaf7',s*(mw/2-7),5.05,d/2-fl/2,.95,true)}
+  bx(g,5,.3,2.6,'#2a2a2a',-mw/2+12,5.1,zb+t+ins-6,.8,true);RAD=1.2},
  changer(g,{w,d,h,c}){const mw=w-18,ox=-9,pad='#f3eee5',wood='#d7b48a';
   RAD=1;for(const x of[ox-mw/2+3,ox+mw/2-3])for(const z of[-d/2+3,d/2-3]){cyl(g,1.8,1.8,h-20,c,x,8+(h-20)/2,z);const wh=cyl(g,3,3,2.4,'#8e9093',x,3,z);wh.rotation.z=Math.PI/2}
   for(const y of[28,55])bx(g,mw-4,1.2,d-6,'#ece6da',ox,y,0,.9);for(const y of[28,55])for(const z of[-d/2+3,d/2-3])bx(g,mw-4,2.6,2.6,c,ox,y,z,.6);
@@ -690,7 +697,7 @@ function besideBed(it){const R=roomN('안방');const bed=[...st.items].reverse()
 function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
  switch(k){
   case'fridge':case'kimchi':at=intoNiche(it,k)||inRoom(it,['주방·식당','다용도실']);break;
-  case'bumper':at=inRoom(it,[LIV,'안방','침실2']);break;
+  case'bumper':at=inRoom(it,it.t==='bumperC'?['안방','침실2',LIV]:[LIV,'안방','침실2']);break;
   case'washer':case'styler':at=it.t==='dryer'&&onWasher(it,1e9)?'세탁기 위':inRoom(it,k==='washer'?['다용도실','북측 발코니']:['드레스룸2','드레스룸','안방']);break;
   case'tv':case'stand':{const T=tvFace();if(T&&alongFace(it,T.f,T.al))at='거실 TV 벽';else at=inRoom(it,[LIV]);break}
   case'sofa':{const T=tvFace();at=T&&inRoom(it,[LIV],{faces:fs=>fs.filter(f=>f.ax===T.f.ax&&f.sd===-T.f.sd),pref:()=>T.al})||inRoom(it,[LIV]);break}
