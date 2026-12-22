@@ -312,6 +312,8 @@ const CAT=[
  {t:'dresser',b:'dresser',n:'화장대',w:90,d:40,h:75,c:'#d9cbb5'},
  {t:'accDrawer',b:'accDrawer',n:'악세서리 서랍장',w:75,d:42,h:81,c:'#f3f3f1'},
  {t:'vanityH',b:'vanityH',n:'수납형 화장대(선반)',w:110,d:50,h:150,c:'#f4f4f2'},
+ {t:'vanityM',b:'vanityM',n:'거울 화장대(오른쪽 선반)',w:120,d:45,h:135,c:'#f6f6f4'},
+ {t:'modDrawer',b:'modDrawer',n:'크롬 프레임 서랍장(9칸)',w:180,d:40,h:74,c:'#f5f5f3'},
  {t:'rotshelf',b:'rotshelf',n:'회전 책장(4단)',w:41,d:41,h:128,c:'#efebe3'},
  {hide:1,t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
  {hide:1,t:'chair',b:'chair',n:'의자',w:45,d:50,h:85,c:'#3f4a55'},
@@ -670,6 +672,21 @@ const B={
   bx(g,iw,82,d-3,c,0,41,-1.5,.5);for(const y of[22,42,62])bx(g,iw-2,.6,.6,'#5d5f62',0,y,d/2-2.6,.8,true);bx(g,iw-2,.6,.6,'#5d5f62',0,8,d/2-2.6,.8,true);
   bx(g,iw,3,d,top,0,83.5,0,.35);bx(g,iw,70,16,c,0,177,-d/2+8,.5);bx(g,.6,66,.6,'#5d5f62',0,177,-d/2+16.3,.8,true);
   const mm=new THREE.MeshStandardMaterial({color:'#c7d0d4',roughness:.05,metalness:.6});mm.userData.own=1;bx(g,iw/2-3,64,.5,mm,-iw/4,177,-d/2+16.4,.05,true);RAD=1.2},
+ /* 크롬 파이프 프레임 서랍장: 가로 3칸 × 세로 3단(아래 단이 두 배 높이), 둥근 손잡이 */
+ modDrawer(g,{w,d,h,c}){const cr=new THREE.MeshStandardMaterial({color:'#c3c7ca',roughness:.18,metalness:.75});cr.userData.own=1;const n=Math.max(1,Math.round(w/60)),b=2.5,ph=h-b,cw=w/n,ys=[b,b+ph*.5,b+ph*.75,h],r=.95,f=d/2-r;
+  RAD=.3;bx(g,w-2,ph-2,d-3,c,0,b+ph/2,-.5,.4);bx(g,w-1.6,.8,d-1.6,c,0,h-.4,0,.35);
+  const tube=(len,x,y,z,ax)=>{const m=cyl(g,r,r,len,cr,x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;return m};
+  for(const z of[f,-f])for(const y of[b+r,h-r])tube(w-2*r,0,y,z,'x');for(const y of ys.slice(1,3))tube(w-2*r,0,y,f,'x');
+  for(let i=0;i<=n;i++){const x=Math.max(-w/2+r,Math.min(w/2-r,-w/2+i*cw));tube(ph-2*r,x,b+ph/2,f);if(i===0||i===n){tube(ph-2*r,x,b+ph/2,-f);for(const y of[b+r,h-r])tube(d-2*r,x,y,0,'z')}for(const z of[f-1,-f+1])cyl(g,1.6,1.6,b,'#8b9094',x,b/2,z)}
+  for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=-w/2+(i+.5)*cw,y0=ys[k]+r+.4,y1=ys[k+1]-r-.4-(k===2?.6:0);bx(g,cw-2*r-1,y1-y0,1,c,x,(y0+y1)/2,d/2-.9,.3,true);const kn=cyl(g,1.5,1.5,2,cr,x,k===0?y1-6:(y0+y1)/2+1,d/2+.6);kn.rotation.x=Math.PI/2}RAD=1.2},
+ /* 거울 화장대: 양쪽 문 수납 + 가운데 서랍, 위는 큰 거울과 오른쪽 3칸 선반 */
+ vanityM(g,{w,d,h,c}){const dh=73,T=1.8,ch=36,sw=w*.27,hd=15,zb=-d/2,ln=tone(c,.72),hh=h-dh,yb=dh-2-ch;RAD=.4;bx(g,w,2,d,c,0,dh-1,0,.45);
+  for(const s of[-1,1]){const x=s*(w/2-sw/2);bx(g,sw,ch,d-2,c,x,yb+ch/2,-1,.5);bx(g,sw-3,ch-3,1.6,c,x,yb+ch/2,d/2-1.2,.4);bx(g,.4,ch-3,.4,ln,x+s*(sw/2-1.3),yb+ch/2,d/2-.4,.8,true);bx(g,sw-3,.4,.4,ln,x,dh-3,d/2-.4,.8,true);
+   for(const z of[-d/2+5,d/2-6])cyl(g,1.7,1.1,yb,c,s*(w/2-5),yb/2,z)}
+  const mw=w-2*sw;bx(g,mw,14,d-6,c,0,dh-9,-2,.5);bx(g,mw-1,13,1.6,c,0,dh-9.5,d/2-1.4,.4);bx(g,mw-1,.4,.4,ln,0,dh-2.7,d/2-.6,.8,true);
+  const sx=w/2-sw;bx(g,w,hh,1.2,c,0,dh+hh/2,zb+.6,.6);bx(g,w,T,hd,c,0,h-T/2,zb+hd/2,.45);for(const x of[-w/2+T/2,sx,w/2-T/2])bx(g,T,hh-T,hd,c,x,dh+(hh-T)/2,zb+hd/2,.45);
+  for(const k of[1,2])bx(g,sw-T*1.5,T,hd-1,c,w/2-sw/2,dh+(hh-T)*k/3,zb+hd/2,.45);
+  const mr=new THREE.MeshStandardMaterial({color:'#d5dde1',roughness:.05,metalness:.55});mr.userData.own=1;const mx0=-w/2+T,mx1=sx-T/2;bx(g,mx1-mx0-.4,hh-T-.6,.6,mr,(mx0+mx1)/2,dh+(hh-T)/2,zb+2,0,true);RAD=1.2},
  accDrawer(g,{w,d,h,c}){RAD=1;bx(g,w,h-1,d,c,0,(h-1)/2,0,.55);bx(g,w,1,d,'#dbe7ea',0,h-.5,0,.1,true);const top=h-14;
   for(const y of[top,top-(top/3),top-2*(top/3)])bx(g,w-3,.6,.6,tone(c,.72),0,y,d/2+.3,.8,true);for(const x of[-w/2,w/2])bx(g,.6,h-2,.6,tone(c,.85),x*.97,h/2,d/2+.3,.8,true);RAD=1.2},
  tv(g,{w,d,h,e}){e=e??70;bx(g,w,h,d,'#121416',0,e+h/2,0,.3);bx(g,w-3,h-3,.4,'#1d2731',0,e+h/2,d/2+.2,.12,true)},
@@ -831,8 +848,8 @@ function nearFace(ax,it,hw,hd,lim){let best=null,bd=lim;for(const f of FACES){if
   if(Math.min(al+half,f.hi)-Math.max(al-half,f.lo)<Math.min(15,half))continue;if(f.sd>0?p<f.pos:p>f.pos)continue;
   const gap=f.sd>0?(p-h2)-f.pos:f.pos-(p+h2);if(gap>-14&&Math.abs(gap)<bd){bd=Math.abs(gap);best=f}}return best}
 /* 밥솥·정수기 같은 작은 가전은 아래에 있는 가구(싱크대·서랍장·식탁…) 윗면에 올라가요 */
-const SUPPORT=new Set(['vanityH','counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
-function topSupport(it){let e=0;for(const o of st.items){const d=DEF[o.t];if(!d||!SUPPORT.has(d.b))continue;const[ow,od]=ext(o);if(Math.abs(it.x-o.x)<=ow-2&&Math.abs(it.z-o.z)<=od-2){const t=d.b==='dining'?o.h:d.b==='tall'?(o.oven?100:o.h):o.h;if(t>e&&t<200)e=t}}it.e=e;return e}
+const SUPPORT=new Set(['vanityH','vanityM','modDrawer','counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
+function topSupport(it){let e=0;for(const o of st.items){const d=DEF[o.t];if(!d||!SUPPORT.has(d.b))continue;const[ow,od]=ext(o);if(Math.abs(it.x-o.x)<=ow-2&&Math.abs(it.z-o.z)<=od-2){const t=d.b==='vanityM'?73:d.b==='tall'?(o.oven?100:o.h):o.h;if(t>e&&t<200)e=t}}it.e=e;return e}
 function onWasher(it,far){let best=null,bd=far;for(const o of st.items){if(o===it||o.t!=='washer')continue;if(st.items.some(q=>q!==it&&q.t==='dryer'&&(q.e||0)>0&&Math.abs(q.x-o.x)<5&&Math.abs(q.z-o.z)<5))continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
  if(!best)return false;it.x=best.x;it.z=best.z;it.r=best.r;it.e=best.h;return true}
 function snapItem(it){const d=DEF[it.t];if(!d||NOSNAP.has(d.b))return;if(d.top){topSupport(it);return}if(it.t==='dryer'){if(onWasher(it,45))return;delete it.e}const flat=d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat';
@@ -916,8 +933,8 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'bed':at=inRoom(it,['안방','침실2','침실3']);break;
   case'bedS':at=inRoom(it,['침실2','침실3','안방']);break;
   case'crib':at=inRoom(it,['안방','침실2']);break;
-  case'cab':case'wardrobe':case'drawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
-  case'dresser':case'vanityH':at=inRoom(it,['안방','드레스룸','침실2']);break;
+  case'cab':case'wardrobe':case'drawer':case'modDrawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
+  case'dresser':case'vanityH':case'vanityM':at=inRoom(it,['안방','드레스룸','침실2']);break;
   case'rotshelf':at=inRoom(it,['침실2','침실3',LIV]);break;
   case'robovac':at=inRoom(it,[LIV,'주방·식당','침실2']);break;
   case'changer':at=inRoom(it,['안방','침실2',LIV]);break;
@@ -1223,7 +1240,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();ch
 addEventListener('online',()=>sync());
 
 /* ---------- 새 버전이 나오면 다시 불러오기 ---------- */
-const APP_VERSION='0';
+const APP_VERSION='20261222121652';
 async function checkUpdate(){if(drag||APP_VERSION==='0')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_VERSION&&!drag){let tried=null;try{tried=sessionStorage.getItem('home3d-reload')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('home3d-reload',j.v)}catch(e){}location.reload()}}catch(e){}}
 
