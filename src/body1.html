@@ -40,8 +40,8 @@ const WP=[
  [655,1000,738,1000,20,[]],[655,975,655,1000,20,[]],[578,975,655,975,20,[[612,652,'e']]],[578,778,578,975,20,[]],
  [453,778,453,878,12,[[830,870,'d']]],[410,878,410,1058,12,[]],
  [187,1058,453,1058,12,[[232,268,'d'],[368,405,'d']]],
- [275,878,275,1058,12,[[893,928,'d']]],[187,935,275,935,12,[]],[291,1058,291,1070.2,64,[]],[302.3,1070.2,302.3,1114.3,19,[]],[291,1114.3,291,1120,64,[]],
- [187,1120,372,1120,12,[[195,268,'o'],[330,366,'d']]],[372,1120,372,1287,12,[]],
+ [275,878,275,1058,12,[[893,928,'d']]],[187,935,275,935,12,[]],[305,1058,305,1120,8,[]],
+ [187,1120,372,1120,12,[[195,275,'o'],[330,366,'d']]],[372,1120,372,1287,12,[]],
  [187,1287,372,1287,12,[[272,306,'d'],[315,362,'w']]],[268,1287,268,1355,12,[[1300,1340,'d']]],
  [583,1118,583,1290,12,[]],[583,1118,738,1118,12,[[588,626,'d']]],[655,1000,655,1118,12,[[1075,1113,'d']]],[578,975,578,1058,12,[]]
 ];
@@ -168,8 +168,8 @@ function start(){const items=[
  const dX=cx(117)-10,dz0=cz(1287)+10,dz1=cz(1120)-6;items.push(make('syscl',dX-25,Math.round((dz0+dz1)/2),270,{w:dz1-dz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반'}));
  const sz0=cz(1120)+6,sz1=cz(1058)-10;items.push(make('syscl',dX-25,Math.round((sz0+sz1)/2),270,{w:sz1-sz0-4,d:50,h:225,fix:1,n:'드레스룸 시스템 선반(작은 칸)'}));
  const oz0=cz(1240),oz1=cz(1165);items.push(make('slide',cx(187),Math.round((oz0+oz1)/2),90,{w:oz1-oz0,d:8,h:H,fix:1,n:'드레스룸 슬라이딩 도어'}));
- /* 안방 욕실 앞 통로: 두꺼운 벽 옆면에 붙박이 화장대(왼쪽이 욕실 문) */
- const vz0=cz(1114.3),vz1=cz(1070.2),vxf=cx(291)+32;items.push(make('vanityB',vxf-22,Math.round((vz0+vz1)/2),90,{w:vz1-vz0,d:44,h:H,fix:1,n:'안방 붙박이 화장대'}));
+ /* 안방 욕실 앞 붙박이 화장대: 안방 쪽 벽과 욕실 벽 사이를 꽉 채우고, 앞면은 벽 끝과 나란해요(도면·사진 기준) */
+ const vz0=cz(1120)+6,vz1=cz(1058)-6,vb=cx(305)+4,vf=cx(275)+.5;items.push(make('vanityB',(vb+vf)/2,(vz0+vz1)/2,90,{w:vz1-vz0,d:vf-vb,h:H,fix:1,n:'안방 붙박이 화장대'}));
  /* 냉장고장 벽: 식탁 쪽에서 보면 왼쪽부터 펜트리(문 2짝) · 냉장고 자리 · 김치냉장고 자리 · 전자레인지(오븐) 키큰장 */
  const fx=cx(410)-6,fd=65,KC2='#d2d1cd';let fz=cz(1058)+6;
  for(const [t,w,o] of[['tall',120,{n:'펜트리',split:0}],['fcab',100,{e:192,n:'냉장고 자리'}],['kcab',85,{e:192,n:'김치냉장고 자리'}],['tall',60,{oven:1,n:'전자레인지 키큰장'}]]){
@@ -445,10 +445,12 @@ const B={
  slide(g,{w,d,h,c}){const gl=new THREE.MeshStandardMaterial({color:'#e3e6e6',roughness:.35,transparent:true,opacity:.55,depthWrite:false});gl.userData.own=1;RAD=0;
   bx(g,w,4,d,c,0,h-2,0,.5,true);const pw=w/2+3,ph=h-6;
   for(const [x,z] of[[-w/4-1.5,-1.8],[-w/4+1.5,1.8]]){bx(g,pw-6,ph-6,1,gl,x,ph/2+1,z,.3,true);for(const [bw,bh,px,py] of[[3,ph,-pw/2+1.5,ph/2+1],[3,ph,pw/2-1.5,ph/2+1],[pw,3,0,ph-.5],[pw,3,0,2.5]])bx(g,bw,bh,2.4,c,x+px,py,z,.5,true)}RAD=1.2},
- vanityB(g,{w,d,h,c}){const top='#d9d3ca',iw=w-8;RAD=.5;bx(g,4,h,d,c,-w/2+2,h/2,0,.6);bx(g,4,h,d,c,w/2-2,h/2,0,.6);bx(g,iw,h-212,d,c,0,(h+212)/2,0,.6);
-  bx(g,iw,82,d-3,c,0,41,-1.5,.5);for(const y of[22,42,62])bx(g,iw-2,.6,.6,'#5d5f62',0,y,d/2-2.6,.8,true);bx(g,iw-2,.6,.6,'#5d5f62',0,8,d/2-2.6,.8,true);
-  bx(g,iw,3,d,top,0,83.5,0,.35);bx(g,iw,70,16,c,0,177,-d/2+8,.5);bx(g,.6,66,.6,'#5d5f62',0,177,-d/2+16.3,.8,true);
-  const mm=new THREE.MeshStandardMaterial({color:'#c7d0d4',roughness:.05,metalness:.6});mm.userData.own=1;bx(g,iw/2-3,64,.5,mm,-iw/4,177,-d/2+16.4,.05,true);RAD=1.2},
+ vanityB(g,{w,d,h,c}){const dk='#3a3633',top='#d9d3ca',S=3,iw=w-2*S,zb=-d/2,ct=86,so=212;RAD=.3;
+  for(const s of[-1,1])bx(g,S,h,d,c,s*(w/2-S/2),h/2,0,.6);bx(g,iw,h-so,d-.4,c,0,(h+so)/2,-.2,.6);bx(g,iw,so,2.5,c,0,so/2,zb+1.25,.6);
+  bx(g,iw,ct-2,d-5,dk,0,(ct-2)/2,-2.5,.8);bx(g,iw,2,d-.6,top,0,ct-1,-.3,.35);const n=3,gp=2.2,fh=(ct-2-3-n*gp)/n;for(let i=0;i<n;i++)bx(g,iw-.6,fh,2.4,c,0,3+i*(fh+gp)+fh/2,d/2-1.8,.45);
+  const m0=113,m1=205,md=15,mz=zb+2.5+md;bx(g,iw-.4,m1-m0,md,c,0,(m0+m1)/2,mz-md/2,.5);bx(g,iw-.4,m1-m0,.8,dk,0,(m0+m1)/2,mz+.4,.6);
+  const mr=new THREE.MeshStandardMaterial({color:'#d5dde1',roughness:.05,metalness:.55});mr.userData.own=1;RAD=0;const a=iw*.21,b=iw-2*a;for(const [x,mw] of[[-(b+a)/2,a],[0,b],[(b+a)/2,a]])bx(g,mw-1.6,m1-m0-1.8,.5,mr,x,(m0+m1)/2,mz+1,0,true);
+  const lt=new THREE.MeshStandardMaterial({color:'#ffffff',emissive:'#fff1dc',emissiveIntensity:.8,toneMapped:false});lt.userData.own=1;bx(g,iw*.55,.6,9,lt,0,so-.2,zb+30,0,true);RAD=1.2},
  /* 크롬 파이프 프레임 서랍장: 가로 3칸 × 세로 3단(아래 단이 두 배 높이), 둥근 손잡이 */
  modDrawer(g,{w,d,h,c}){const cr=new THREE.MeshStandardMaterial({color:'#c3c7ca',roughness:.18,metalness:.75});cr.userData.own=1;const n=Math.max(1,Math.round(w/60)),b=2.5,ph=h-b,cw=w/n,ys=[b,b+ph*.5,b+ph*.75,h],r=.95,f=d/2-r;
   RAD=.3;bx(g,w-2,ph-2,d-3,c,0,b+ph/2,-.5,.4);bx(g,w-1.6,.8,d-1.6,c,0,h-.4,0,.35);
