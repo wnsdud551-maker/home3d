@@ -85,6 +85,8 @@ const CAT=[
  {t:'vanityH',b:'vanityH',n:'수납형 화장대(선반)',w:110,d:50,h:150,c:'#f4f4f2'},
  {t:'vanityM',b:'vanityM',n:'거울 화장대(오른쪽 선반)',w:120,d:45,h:135,c:'#f6f6f4'},
  {t:'modDrawer',b:'modDrawer',n:'크롬 프레임 서랍장(9칸)',w:180,d:40,h:74,c:'#f5f5f3'},
+ {t:'modCab',b:'modCab',n:'크롬 프레임 수납장(3단+높은 선반)',w:180,d:40,h:129,c:'#f5f5f3'},
+ {t:'robeSet',b:'robeSet',n:'옷장+파우더장 세트 2400',w:240,d:60,h:200,c:'#efecea'},
  {t:'rotshelf',b:'rotshelf',n:'회전 책장(4단)',w:41,d:41,h:128,c:'#efebe3'},
  {hide:1,t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
  {hide:1,t:'chair',b:'chair',n:'의자',w:45,d:50,h:85,c:'#3f4a55'},
@@ -458,6 +460,25 @@ const B={
   for(const z of[f,-f])for(const y of[b+r,h-r])tube(w-2*r,0,y,z,'x');for(const y of ys.slice(1,3))tube(w-2*r,0,y,f,'x');
   for(let i=0;i<=n;i++){const x=Math.max(-w/2+r,Math.min(w/2-r,-w/2+i*cw));tube(ph-2*r,x,b+ph/2,f);if(i===0||i===n){tube(ph-2*r,x,b+ph/2,-f);for(const y of[b+r,h-r])tube(d-2*r,x,y,0,'z')}for(const z of[f-1,-f+1])cyl(g,1.6,1.6,b,'#8b9094',x,b/2,z)}
   for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=-w/2+(i+.5)*cw,y0=ys[k]+r+.4,y1=ys[k+1]-r-.4-(k===2?.6:0);bx(g,cw-2*r-1,y1-y0,1,c,x,(y0+y1)/2,d/2-.9,.3,true);const kn=cyl(g,1.5,1.5,2,cr,x,k===0?y1-6:(y0+y1)/2+1,d/2+.6);kn.rotation.x=Math.PI/2}RAD=1.2},
+ /* 크롬 프레임 수납장: 문짝 3단 위에 뚫린 높은 선반 한 단 (폭 60cm마다 한 칸) */
+ modCab(g,{w,d,h,c}){const cr=new THREE.MeshStandardMaterial({color:'#c3c7ca',roughness:.18,metalness:.75});cr.userData.own=1;const n=Math.max(1,Math.round(w/60)),cw=w/n,b=2,sh=h*.225,bh=h-sh-b,rh=bh/3,r=.95,f=d/2-r,yt=b+bh;
+  RAD=.3;bx(g,w-2,bh-1.2,d-3,c,0,b+bh/2,-.5,.4);bx(g,w-1.2,.8,d-1.2,c,0,yt-.4,0,.35);bx(g,w,1.4,d,c,0,h-.7,0,.3);
+  const tube=(len,x,y,z,ax)=>{const m=cyl(g,r,r,len,cr,x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2};
+  for(let k=0;k<=3;k++)tube(w-2*r,0,k===0?b+r:k===3?yt-r:b+k*rh,f,'x');tube(w-2*r,0,h-2.2,f,'x');tube(w-2*r,0,h-2.2,-f,'x');
+  for(let i=0;i<=n;i++){const x=Math.max(-w/2+r,Math.min(w/2-r,-w/2+i*cw));tube(bh-2*r,x,b+bh/2,f);for(const z of[f,-f]){tube(sh-2,x,yt+(sh-2)/2,z);cyl(g,1.6,1.6,b,'#8b9094',x,b/2,z)}if(i===0||i===n)for(const y of[b+r,yt-r])tube(d-2*r,x,y,0,'z')}
+  for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=-w/2+(i+.5)*cw,y0=b+k*rh+r+.4,y1=b+(k+1)*rh-r-.4;bx(g,cw-2*r-1,y1-y0,1,c,x,(y0+y1)/2,d/2-.9,.3,true);const kn=cyl(g,1.2,1.2,1.8,cr,x,y1-3.5,d/2+.5);kn.rotation.x=Math.PI/2}RAD=1.2},
+ /* 옷장+파우더장 세트: 파우더장(선반 기둥+타원 거울+선반 책상) · 2문 긴 옷장 · 2문+3단 서랍. mir면 좌우 반대 */
+ robeSet(g,it){const{w,d,h,c}=it,s=it.mir?-1:1,ln=tone(c,.6),T=1.8,u=w/3,x0=-w/2,B=(W,Y,D,m,x,y,z,r,ns)=>bx(g,W,Y,D,m,s*x,y,z,r,ns);RAD=.3;
+  const xa=x0+u,pw=u*.27,xo=x0+pw,dt=77,zb=-d/2,zf=d/2;
+  B(T,h,d,c,x0+T/2,h/2,0,.5);B(pw,h,T,c,x0+pw/2,h/2,zf-T/2,.5);B(u,h,1.2,c,x0+u/2,h/2,zb+.6,.6);B(u,T,d,c,x0+u/2,h-T/2,0,.5);B(u-T,3,d-T-.2,c,xa-(u-T)/2,dt-1.5,-T/2,.45);B(u-T,5,1.5,c,xa-(u-T)/2,2.5,zb+3,.6);
+  const gap=(h-T-dt)/4;for(let k=1;k<4;k++)B(pw-T,1.6,d-T-1.4,c,x0+T+(pw-T)/2,dt+gap*k,-.1,.45);
+  const lt=new THREE.MeshStandardMaterial({color:'#fff3df',emissive:'#ffcf8f',emissiveIntensity:.9,toneMapped:false});lt.userData.own=1;B(.8,h-T-dt-6,.8,lt,xo-.4,dt+(h-T-dt)/2,zb+2,0,true);
+  const mw=Math.min(46,u-pw-T-5),mh=h-T-dt-14,R=mw/2,sp=new THREE.Shape();sp.moveTo(-R,-(mh/2-R));sp.absarc(0,mh/2-R,R,Math.PI,0,true);sp.absarc(0,-(mh/2-R),R,0,-Math.PI,true);
+  const mr=new THREE.MeshStandardMaterial({color:'#d5dde1',roughness:.05,metalness:.55});mr.userData.own=1;const sg=new THREE.ShapeGeometry(sp,20);sg.scale(cm(1),cm(1),1);const mm=new THREE.Mesh(sg,mr);mm.position.set(cm(s*((xo+xa-T)/2+1)),cm(dt+8+mh/2),cm(zb+2.4));g.add(mm);
+  const eg=new THREE.Mesh(sg.clone().scale(1.025,1.012,1),new THREE.MeshStandardMaterial({color:tone(c,.7),roughness:.5}));eg.material.userData.own=1;eg.position.copy(mm.position);eg.position.z-=cm(.5);g.add(eg);
+  const X=xa,ft=2;B(2*u,h-ft,d-2,c,X+u,ft+(h-ft)/2,-1,.5);B(2*u-4,ft,d-8,ln,X+u,ft/2,-1,.8,true);const dy=h*.4,G=.5,F=(W,y0,y1,x)=>B(W-G,y1-y0-G,T,c,x,(y0+y1)/2,zf-T/2,.5);B(2*u-.6,h-ft-.6,.4,ln,X+u,ft+(h-ft)/2,zf-T-.1,.8,true);
+  for(const k of[0,1]){F(u/2,ft,h,X+u*(k+.5)/2);F(u/2,dy,h,X+u+u*(k+.5)/2)}
+  const rh=(dy-ft)/3;for(let k=0;k<3;k++)F(u,ft+k*rh,ft+(k+1)*rh-(k<2?2:.2),X+1.5*u);RAD=1.2},
  /* 거울 화장대: 양쪽 문 수납 + 가운데 서랍, 위는 큰 거울과 오른쪽 3칸 선반 */
  vanityM(g,{w,d,h,c}){const dh=73,T=1.8,ch=36,sw=w*.27,hd=15,zb=-d/2,ln=tone(c,.72),hh=h-dh,yb=dh-2-ch;RAD=.4;bx(g,w,2,d,c,0,dh-1,0,.45);
   for(const s of[-1,1]){const x=s*(w/2-sw/2);bx(g,sw,ch,d-2,c,x,yb+ch/2,-1,.5);bx(g,sw-3,ch-3,1.6,c,x,yb+ch/2,d/2-1.2,.4);bx(g,.4,ch-3,.4,ln,x+s*(sw/2-1.3),yb+ch/2,d/2-.4,.8,true);bx(g,sw-3,.4,.4,ln,x,dh-3,d/2-.4,.8,true);
@@ -627,7 +648,7 @@ function nearFace(ax,it,hw,hd,lim){let best=null,bd=lim;for(const f of FACES){if
   if(Math.min(al+half,f.hi)-Math.max(al-half,f.lo)<Math.min(15,half))continue;if(f.sd>0?p<f.pos:p>f.pos)continue;
   const gap=f.sd>0?(p-h2)-f.pos:f.pos-(p+h2);if(gap>-14&&Math.abs(gap)<bd){bd=Math.abs(gap);best=f}}return best}
 /* 밥솥·정수기 같은 작은 가전은 아래에 있는 가구(싱크대·서랍장·식탁…) 윗면에 올라가요 */
-const SUPPORT=new Set(['vanityH','vanityM','modDrawer','counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
+const SUPPORT=new Set(['vanityH','vanityM','modDrawer','modCab','counter','island','drawer','accDrawer','dresser','table','dining','stand','box','tall']);
 function topSupport(it){let e=0;for(const o of st.items){const d=DEF[o.t];if(!d||!SUPPORT.has(d.b))continue;const[ow,od]=ext(o);if(Math.abs(it.x-o.x)<=ow-2&&Math.abs(it.z-o.z)<=od-2){const t=d.b==='vanityM'?73:d.b==='tall'?(o.oven?100:o.h):o.h;if(t>e&&t<200)e=t}}it.e=e;return e}
 function onWasher(it,far){let best=null,bd=far;for(const o of st.items){if(o===it||o.t!=='washer')continue;if(st.items.some(q=>q!==it&&q.t==='dryer'&&(q.e||0)>0&&Math.abs(q.x-o.x)<5&&Math.abs(q.z-o.z)<5))continue;const dd=Math.hypot(o.x-it.x,o.z-it.z);if(dd<bd){bd=dd;best=o}}
  if(!best)return false;it.x=best.x;it.z=best.z;it.r=best.r;it.e=best.h;return true}
@@ -649,7 +670,10 @@ function roomFaces(R){const out=[];if(!R)return out;
   const lo=Math.max(f.lo,X?R.z:R.x),hi=Math.min(f.hi,X?R.z+R.d:R.x+R.w);if(hi-lo>25)out.push({...f,lo,hi})}
  return out.sort((p,q)=>(q.hi-q.lo)-(p.hi-p.lo))}
 const lay=it=>{const d=DEF[it.t];if(!d||NOSNAP.has(d.b)||d.b==='art')return null;if(d.top)return'top';if(WALLMOUNT.has(d.b)||d.b==='upper'||(d.b==='photo'&&PH[d.pid]&&PH[d.pid].shape==='flat'))return'wall';return'floor'};
-function blocked(it){const L=lay(it);if(!L)return false;const[hw,hd]=ext(it);if(it.x-hw<-2||it.z-hd<-2||it.x+hw>MAXX+2||it.z+hd>MAXZ+2)return true;
+/* 방문이 열리는 자리(문 폭만큼의 네모). 새 가구는 되도록 여기를 비켜서 놓아요 */
+const SWING=[];for(const w of WALLS)for(const [a,b,k] of w.ops){if(k!=='d')continue;const mid=(a+b)/2,o=w.t/2+30,pa=w.hor?roomAt(mid,w.c+o):roomAt(w.c+o,mid),pb=w.hor?roomAt(mid,w.c-o):roomAt(w.c-o,mid),sg=PRIVATE(pa)?1:PRIVATE(pb)?-1:1,p=w.c+sg*w.t/2,q=p+sg*(b-a),lo=Math.min(p,q),hi=Math.max(p,q);SWING.push(w.hor?[a,b,lo,hi]:[lo,hi,a,b])}
+let avoidDoor=false;
+function blocked(it){const L=lay(it);if(!L)return false;const[hw,hd]=ext(it);if(avoidDoor&&L==='floor'&&SWING.some(([x0,x1,z0,z1])=>it.x+hw>x0+1&&it.x-hw<x1-1&&it.z+hd>z0+1&&it.z-hd<z1-1))return true;if(it.x-hw<-2||it.z-hd<-2||it.x+hw>MAXX+2||it.z+hd>MAXZ+2)return true;
  for(const o of st.items){if(o===it)continue;const Lo=lay(o);if(Lo===L){const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow-3&&Math.abs(o.z-it.z)<hd+od-3)return true}
   else if(L==='wall'&&Lo==='floor'&&(o.e||0)+o.h>(it.e||0)&&o.h>120){const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow+1&&Math.abs(o.z-it.z)<hd+od+1)return true}}
  if(L==='wall')for(const o of st.items){if(o===it||DEF[o.t]?.b!=='upper')continue;const[ow,od]=ext(o);if(Math.abs(o.x-it.x)<hw+ow+1&&Math.abs(o.z-it.z)<hd+od+1)return true}return false}
@@ -661,7 +685,8 @@ function onFace(it,f,al){it.r=f.ax==='z'?(f.sd>0?0:180):(f.sd>0?90:270);const ha
  const v=(WALLMOUNT.has(DEF[it.t].b)&&DEF[it.t].b!=='art'?artFront(f,al,it):f.pos)+f.sd*(it.d/2+.3);if(f.ax==='z'){it.z=Math.round(v);it.x=Math.round(al)}else{it.x=Math.round(v);it.z=Math.round(al)}return true}
 // 벽면 f를 따라 가운데(또는 pref)부터 양옆으로 빈자리를 찾아요
 function alongFace(it,f,pref){const c=pref??(f.lo+f.hi)/2;for(let k=0;k<40;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*15;if(!onFace(it,f,c+off))return false;if(!blocked(it))return true;if(Math.ceil(k/2)*15>f.hi-f.lo)break}return false}
-function inRoom(it,names,opt={}){for(const n of names){const R=roomN(n);if(!R)continue;let fs=roomFaces(R);if(opt.faces)fs=opt.faces(fs,R);for(const f of fs)if(alongFace(it,f,opt.pref&&opt.pref(f)))return n}return null}
+function inRoom(it,names,opt={}){for(const av of[true,false]){avoidDoor=av;try{const r=inRoom1(it,names,opt);if(r)return r}finally{avoidDoor=false}}return null}
+function inRoom1(it,names,opt){for(const n of names){const R=roomN(n);if(!R)continue;let fs=roomFaces(R);if(opt.faces)fs=opt.faces(fs,R);for(const f of fs)if(alongFace(it,f,opt.pref&&opt.pref(f)))return n}return null}
 function inZone(it,R,r){it.r=r||0;const cx0=R.x+R.w/2,cz0=R.z+R.d/2;for(let k=0;k<25;k++){const a=k*2.4,rad=k?12+k*6:0;it.x=Math.round(cx0+Math.cos(a)*rad);it.z=Math.round(cz0+Math.sin(a)*rad);if(!blocked(it))return true}return false}
 function inMiddle(it,names,r){for(const n of names){const R=roomN(n);if(R&&inZone(it,R,r))return n}return null}
 const LIV='거실';
@@ -713,6 +738,7 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'bedS':at=inRoom(it,['침실2','침실3','안방']);break;
   case'crib':at=inRoom(it,['안방','침실2']);break;
   case'cab':case'wardrobe':case'drawer':case'modDrawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
+  case'robeSet':case'modCab':at=inRoom(it,['침실3','안방','침실2']);break;
   case'dresser':case'vanityH':case'vanityM':at=inRoom(it,['안방','드레스룸','침실2']);break;
   case'rotshelf':at=inRoom(it,['침실2','침실3',LIV]);break;
   case'robovac':at=inRoom(it,[LIV,'주방·식당','침실2']);break;
@@ -770,7 +796,7 @@ function tapped(e){const now=performance.now();if(lastTap&&now-lastTap.t<350&&Ma
 /* ---------- 선택한 물건 편집 ---------- */
 const sel=$('#sel');
 function select(id){selId=id;const g=id&&groups.get(id);if(g){selBox.setFromObject(g);selBox.visible=true}else selBox.visible=false;showSel();
- const it=id&&find(id);$('#ibar').hidden=!it;if(it){$('#iName').textContent=it.n||DEF[it.t].n;$('#iMir').hidden=DEF[it.t].b!=='sofaL'}dirty=true}
+ const it=id&&find(id);$('#ibar').hidden=!it;if(it){$('#iName').textContent=it.n||DEF[it.t].n;const mb=DEF[it.t].b;$('#iMir').hidden=mb!=='sofaL'&&mb!=='robeSet';$('#iMir').textContent=mb==='robeSet'?'좌우 바꾸기':'ㄱ 방향 바꾸기'}dirty=true}
 function editSel(){if(!selId)return;const p=$('#sel');if(matchMedia('(max-width:820px)').matches)p.scrollIntoView({behavior:'smooth',block:'start'});else p.scrollIntoView({behavior:'smooth',block:'nearest'});
  p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}
 $('#iRL').onclick=()=>change(it=>it.r=((it.r-90)%360+360)%360);$('#iRR').onclick=()=>change(it=>it.r=(it.r+90)%360);
