@@ -65,13 +65,13 @@ async function upImg(id){const p=PH[id];if(UP.has(id)||!p||!p.img)return;
  try{await gh('PUT',GDIR+'/photos/'+id+'.jpg',{message:'home3d: 사진 '+id,content:p.img.split(',')[1]})}catch(e){if(e.code!=='conflict')throw e}UP.add(id)}
 async function rmImg(id){try{const r=await gh('GET',GDIR+'/photos/'+id+'.jpg');if(r.st===200&&r.j.sha)await gh('DELETE',GDIR+'/photos/'+id+'.jpg',{message:'home3d: 사진 지움 '+id,sha:r.j.sha})}catch(e){}}
 
-async function sync(){if(!CONN||!gOn)return;if(busyS||drag){again=true;return}busyS=true;again=false;
+async function sync(){if(!CONN||!gOn||demo)return;if(busyS||drag){again=true;return}busyS=true;again=false;
  try{for(let a=0;;a++){
   const r=await gh('GET',GDIR+'/layout.json',null,ETAG?{'If-None-Match':ETAG}:null);let sha,R;
   if(r.st===304||(r.st===200&&OLD.has(r.j.sha))){sha=GS.sha;R=GS.base||emptyMap()}
   else if(r.st===404){sha=null;R=emptyMap()}
   else{let o=null;try{o=JSON.parse(dec64(r.j.content))}catch(e){}sha=r.j.sha;R=remoteMap(o);ETAG=r.etag}
-  if(drag){again=true;break}
+  if(drag||demo){again=true;break}
   const L=localMap(),B=GS.base||{items:{},ph:{},fin:R.fin!==undefined?L.fin:undefined};
   const M=mergeMaps(L,B,R);
   if(!eqMap(M,L))applyMap(M,L);
@@ -85,10 +85,11 @@ async function sync(){if(!CONN||!gOn)return;if(busyS||drag){again=true;return}bu
   catch(e){if(e.code!=='conflict'||a>=4)throw e;ETAG=null;await new Promise(f=>setTimeout(f,500*(a+1)))}}
   setSt('ok')}
  catch(e){ETAG=null;setSt(e&&e.code||'net')}
- finally{busyS=false;if(again&&gOn){again=false;setTimeout(sync,drag?1500:200)}}}
+ finally{busyS=false;if(again&&gOn&&!demo){again=false;setTimeout(sync,drag?1500:200)}}}
 function schedPush(){if(!gOn)return;clearTimeout(pushT);pushT=setTimeout(sync,600)}
 function pushPhoto(){schedPush()}
 function photoRemoved(){}
+function demoEnd(){sync()}
 
 /* ---------- 연결 화면과 상태 ---------- */
 const shareSt=t=>{$('#shareSt').textContent=t};
