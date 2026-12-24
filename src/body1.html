@@ -86,6 +86,7 @@ const CAT=[
  {t:'vanityM',b:'vanityM',n:'거울 화장대(오른쪽 선반)',w:120,d:45,h:135,c:'#f6f6f4'},
  {t:'modDrawer',b:'modDrawer',n:'크롬 프레임 서랍장(9칸)',w:180,d:40,h:74,c:'#f5f5f3'},
  {t:'modCab',b:'modCab',n:'크롬 프레임 수납장(3단+높은 선반)',w:180,d:40,h:129,c:'#f5f5f3'},
+ {t:'robeL',b:'robeL',n:'ㄱ자 옷장+파우더장(모서리 선반)',w:180,d:220,h:200,c:'#efecea'},
  {t:'robeSet',b:'robeSet',n:'옷장+파우더장 세트 2400',w:240,d:60,h:200,c:'#efecea'},
  {t:'rotshelf',b:'rotshelf',n:'회전 책장(4단)',w:41,d:41,h:128,c:'#efebe3'},
  {hide:1,t:'desk',b:'table',n:'책상',w:120,d:60,h:73,c:'#d9cbb5'},
@@ -468,17 +469,13 @@ const B={
   for(let i=0;i<=n;i++){const x=Math.max(-w/2+r,Math.min(w/2-r,-w/2+i*cw));tube(bh-2*r,x,b+bh/2,f);for(const z of[f,-f]){tube(sh-2,x,yt+(sh-2)/2,z);cyl(g,1.6,1.6,b,'#8b9094',x,b/2,z)}if(i===0||i===n)for(const y of[b+r,yt-r])tube(d-2*r,x,y,0,'z')}
   for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=-w/2+(i+.5)*cw,y0=b+k*rh+r+.4,y1=b+(k+1)*rh-r-.4;bx(g,cw-2*r-1,y1-y0,1,c,x,(y0+y1)/2,d/2-.9,.3,true);const kn=cyl(g,1.2,1.2,1.8,cr,x,y1-3.5,d/2+.5);kn.rotation.x=Math.PI/2}RAD=1.2},
  /* 옷장+파우더장 세트: 파우더장(선반 기둥+타원 거울+선반 책상) · 2문 긴 옷장 · 2문+3단 서랍. mir면 좌우 반대 */
- robeSet(g,it){const{w,d,h,c}=it,s=it.mir?-1:1,ln=tone(c,.6),T=1.8,u=w/3,x0=-w/2,B=(W,Y,D,m,x,y,z,r,ns)=>bx(g,W,Y,D,m,s*x,y,z,r,ns);RAD=.3;
-  const xa=x0+u,pw=u*.27,xo=x0+pw,dt=77,zb=-d/2,zf=d/2;
-  B(T,h,d,c,x0+T/2,h/2,0,.5);B(pw,h,T,c,x0+pw/2,h/2,zf-T/2,.5);B(u,h,1.2,c,x0+u/2,h/2,zb+.6,.6);B(u,T,d,c,x0+u/2,h-T/2,0,.5);B(u-T,3,d-T-.2,c,xa-(u-T)/2,dt-1.5,-T/2,.45);B(u-T,5,1.5,c,xa-(u-T)/2,2.5,zb+3,.6);
-  const gap=(h-T-dt)/4;for(let k=1;k<4;k++)B(pw-T,1.6,d-T-1.4,c,x0+T+(pw-T)/2,dt+gap*k,-.1,.45);
-  const lt=new THREE.MeshStandardMaterial({color:'#fff3df',emissive:'#ffcf8f',emissiveIntensity:.9,toneMapped:false});lt.userData.own=1;B(.8,h-T-dt-6,.8,lt,xo-.4,dt+(h-T-dt)/2,zb+2,0,true);
-  const mw=Math.min(46,u-pw-T-5),mh=h-T-dt-14,R=mw/2,sp=new THREE.Shape();sp.moveTo(-R,-(mh/2-R));sp.absarc(0,mh/2-R,R,Math.PI,0,true);sp.absarc(0,-(mh/2-R),R,0,-Math.PI,true);
-  const mr=new THREE.MeshStandardMaterial({color:'#d5dde1',roughness:.05,metalness:.55});mr.userData.own=1;const sg=new THREE.ShapeGeometry(sp,20);sg.scale(cm(1),cm(1),1);const mm=new THREE.Mesh(sg,mr);mm.position.set(cm(s*((xo+xa-T)/2+1)),cm(dt+8+mh/2),cm(zb+2.4));g.add(mm);
-  const eg=new THREE.Mesh(sg.clone().scale(1.025,1.012,1),new THREE.MeshStandardMaterial({color:tone(c,.7),roughness:.5}));eg.material.userData.own=1;eg.position.copy(mm.position);eg.position.z-=cm(.5);g.add(eg);
-  const X=xa,ft=2;B(2*u,h-ft,d-2,c,X+u,ft+(h-ft)/2,-1,.5);B(2*u-4,ft,d-8,ln,X+u,ft/2,-1,.8,true);const dy=h*.4,G=.5,F=(W,y0,y1,x)=>B(W-G,y1-y0-G,T,c,x,(y0+y1)/2,zf-T/2,.5);B(2*u-.6,h-ft-.6,.4,ln,X+u,ft+(h-ft)/2,zf-T-.1,.8,true);
-  for(const k of[0,1]){F(u/2,ft,h,X+u*(k+.5)/2);F(u/2,dy,h,X+u+u*(k+.5)/2)}
-  const rh=(dy-ft)/3;for(let k=0;k<3;k++)F(u,ft+k*rh,ft+(k+1)*rh-(k<2?2:.2),X+1.5*u);RAD=1.2},
+ robeSet(g,it){const{w,d,h,c}=it,s=it.mir?-1:1,u=w/3;powderPart(g,s,c,-w/2,u,d,h);robeDoors(g,s,c,-w/2+u,u,d,h)},
+ /* ㄱ자 세트: 파우더장 → 모서리 깊은 선반(앞이 뚫려 있어 안쪽까지 써요) → 옆벽을 따라 옷장 두 칸. mir면 좌우 반대 */
+ robeL(g,it){const{w,d,h,c}=it,s=it.mir?-1:1,D=60,u=Math.min(80,w-D-25),T=1.8,cw=w-u,cx0=-w/2+u,len=d-D,A=new THREE.Group();A.position.z=cm(-d/2+D/2);g.add(A);powderPart(A,s,c,-w/2,u,D,h);
+  const B=(W,Y,E,m,x,y,z,r,ns)=>bx(A,W,Y,E,m,s*x,y,z,r,ns),mx=cx0+cw/2;RAD=.3;B(cw,h,1.2,c,mx,h/2,-D/2+.6,.6);B(T,h,D,c,cx0+T/2,h/2,0,.5);B(T,h,D,c,w/2-T/2,h/2,0,.5);B(cw,T,D,c,mx,h-T/2,0,.5);B(cw-2*T,5,D-3,c,mx,2.5,-1,.5);
+  for(const y of[108,139,170])B(cw-2*T,T,D-3,c,mx,y*h/200,-1,.45);
+  const lt=new THREE.MeshStandardMaterial({color:'#fff3df',emissive:'#ffcf8f',emissiveIntensity:.9,toneMapped:false});lt.userData.own=1;B(.8,h-14,.8,lt,cx0+T+1,h/2+2,-D/2+1.8,0,true);RAD=1.2;
+  const R=new THREE.Group();R.position.set(cm(s*(w/2-D/2)),0,cm(-d/2+D+len/2));R.rotation.y=-s*Math.PI/2;g.add(R);robeDoors(R,s,c,-len/2,len/2,D,h)},
  /* 거울 화장대: 양쪽 문 수납 + 가운데 서랍, 위는 큰 거울과 오른쪽 3칸 선반 */
  vanityM(g,{w,d,h,c}){const dh=73,T=1.8,ch=36,sw=w*.27,hd=15,zb=-d/2,ln=tone(c,.72),hh=h-dh,yb=dh-2-ch;RAD=.4;bx(g,w,2,d,c,0,dh-1,0,.45);
   for(const s of[-1,1]){const x=s*(w/2-sw/2);bx(g,sw,ch,d-2,c,x,yb+ch/2,-1,.5);bx(g,sw-3,ch-3,1.6,c,x,yb+ch/2,d/2-1.2,.4);bx(g,.4,ch-3,.4,ln,x+s*(sw/2-1.3),yb+ch/2,d/2-.4,.8,true);bx(g,sw-3,.4,.4,ln,x,dh-3,d/2-.4,.8,true);
@@ -547,6 +544,19 @@ const B={
 function sofaSide(r,mir){const sn=Math.sin((r||0)*Math.PI/180);return(sn<-.01?-1:1)*(mir?-1:1)}
 const LIGHT_Y={ceil:H-20,panel:H-15,down:H-3,down3:H-3,line:H-12,cove:H-35,ind:H-20,wash:H-40};
 
+/* 파우더장(폭 u)과 옷장 두 칸(긴 문 2짝 + 문 2짝·3단 서랍). s=-1이면 좌우 반대 */
+function powderPart(g,s,c,x0,u,d,h){const ln=tone(c,.6),T=1.8,B=(W,Y,D,m,x,y,z,r,ns)=>bx(g,W,Y,D,m,s*x,y,z,r,ns);RAD=.3;
+  const xa=x0+u,pw=u*.27,xo=x0+pw,dt=77,zb=-d/2,zf=d/2;
+  B(T,h,d,c,x0+T/2,h/2,0,.5);B(pw,h,T,c,x0+pw/2,h/2,zf-T/2,.5);B(u,h,1.2,c,x0+u/2,h/2,zb+.6,.6);B(u,T,d,c,x0+u/2,h-T/2,0,.5);B(u-T,3,d-T-.2,c,xa-(u-T)/2,dt-1.5,-T/2,.45);B(u-T,5,1.5,c,xa-(u-T)/2,2.5,zb+3,.6);
+  const gap=(h-T-dt)/4;for(let k=1;k<4;k++)B(pw-T,1.6,d-T-1.4,c,x0+T+(pw-T)/2,dt+gap*k,-.1,.45);
+  const lt=new THREE.MeshStandardMaterial({color:'#fff3df',emissive:'#ffcf8f',emissiveIntensity:.9,toneMapped:false});lt.userData.own=1;B(.8,h-T-dt-6,.8,lt,xo-.4,dt+(h-T-dt)/2,zb+2,0,true);
+  const mw=Math.min(46,u-pw-T-5),mh=h-T-dt-14,R=mw/2,sp=new THREE.Shape();sp.moveTo(-R,-(mh/2-R));sp.absarc(0,mh/2-R,R,Math.PI,0,true);sp.absarc(0,-(mh/2-R),R,0,-Math.PI,true);
+  const mr=new THREE.MeshStandardMaterial({color:'#d5dde1',roughness:.05,metalness:.55});mr.userData.own=1;const sg=new THREE.ShapeGeometry(sp,20);sg.scale(cm(1),cm(1),1);const mm=new THREE.Mesh(sg,mr);mm.position.set(cm(s*((xo+xa-T)/2+1)),cm(dt+8+mh/2),cm(zb+2.4));g.add(mm);
+  const eg=new THREE.Mesh(sg.clone().scale(1.025,1.012,1),new THREE.MeshStandardMaterial({color:tone(c,.7),roughness:.5}));eg.material.userData.own=1;eg.position.copy(mm.position);eg.position.z-=cm(.5);g.add(eg);RAD=1.2}
+function robeDoors(g,s,c,X,u,d,h){const ln=tone(c,.6),T=1.8,B=(W,Y,D,m,x,y,z,r,ns)=>bx(g,W,Y,D,m,s*x,y,z,r,ns);RAD=.3;
+  const ft=2,zf=d/2;B(2*u,h-ft,d-2,c,X+u,ft+(h-ft)/2,-1,.5);B(2*u-4,ft,d-8,ln,X+u,ft/2,-1,.8,true);const dy=h*.4,G=.5,F=(W,y0,y1,x)=>B(W-G,y1-y0-G,T,c,x,(y0+y1)/2,zf-T/2,.5);B(2*u-.6,h-ft-.6,.4,ln,X+u,ft+(h-ft)/2,zf-T-.1,.8,true);
+  for(const k of[0,1]){F(u/2,ft,h,X+u*(k+.5)/2);F(u/2,dy,h,X+u+u*(k+.5)/2)}
+  const rh=(dy-ft)/3;for(let k=0;k<3;k++)F(u,ft+k*rh,ft+(k+1)*rh-(k<2?2:.2),X+1.5*u);RAD=1.2}
 function buildItem(it){const d=DEF[it.t];if(!d)return;const g=new THREE.Group();g.userData.id=it.id;let lm=null;
  if(d.L){const L=it.L||(it.L={on:true,k:4000,p:1});lm=new THREE.MeshStandardMaterial({color:L.on?'#ffffff':'#d9d9d9',emissive:KEL[L.k]||KEL[4000],emissiveIntensity:L.on?1:0,roughness:.4,toneMapped:false});lm.userData.own=1}
  B[d.b](g,it,lm);RAD=1.2;
@@ -685,6 +695,12 @@ function onFace(it,f,al){it.r=f.ax==='z'?(f.sd>0?0:180):(f.sd>0?90:270);const ha
  const v=(WALLMOUNT.has(DEF[it.t].b)&&DEF[it.t].b!=='art'?artFront(f,al,it):f.pos)+f.sd*(it.d/2+.3);if(f.ax==='z'){it.z=Math.round(v);it.x=Math.round(al)}else{it.x=Math.round(v);it.z=Math.round(al)}return true}
 // 벽면 f를 따라 가운데(또는 pref)부터 양옆으로 빈자리를 찾아요
 function alongFace(it,f,pref){const c=pref??(f.lo+f.hi)/2;for(let k=0;k<40;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*15;if(!onFace(it,f,c+off))return false;if(!blocked(it))return true;if(Math.ceil(k/2)*15>f.hi-f.lo)break}return false}
+/* ㄱ자 가구: 방 모서리에 두 벽을 맞대어 놓아요. 끝(파우더장)이 문 옆에 오는 모서리를 먼저 골라요 */
+function cornerPlace(it,names){for(const av of[true,false])for(const n of names){const fs=roomFaces(roomN(n)),out=[];
+ for(const a of fs)for(const b of fs){if(a.ax===b.ax)continue;const endA=b.sd<0?a.hi>=b.pos-2:a.lo<=b.pos+2,endB=a.sd<0?b.hi>=a.pos-2:b.lo<=a.pos+2;if(!endA||!endB)continue;
+  const la=b.sd<0?b.pos-a.lo:a.hi-b.pos,lb=a.sd<0?a.pos-b.lo:b.hi-a.pos;if(la<it.w||lb<it.d)continue;const Z=a.ax==='z',r=Z?(a.sd>0?0:180):(a.sd>0?90:270),lx=Z?(r===0?1:-1):(r===270?1:-1),al=b.pos+b.sd*it.w/2,ac=a.pos+a.sd*it.d/2;
+  out.push({r,mir:-b.sd*lx<0,x:Math.round(Z?al:ac),z:Math.round(Z?ac:al),k:la-it.w})}
+ out.sort((p,q)=>p.k-q.k);for(const o of out){it.r=o.r;it.x=o.x;it.z=o.z;if(o.mir)it.mir=1;else delete it.mir;avoidDoor=av;const bad=blocked(it);avoidDoor=false;if(!bad)return n}}return null}
 function inRoom(it,names,opt={}){for(const av of[true,false]){avoidDoor=av;try{const r=inRoom1(it,names,opt);if(r)return r}finally{avoidDoor=false}}return null}
 function inRoom1(it,names,opt){for(const n of names){const R=roomN(n);if(!R)continue;let fs=roomFaces(R);if(opt.faces)fs=opt.faces(fs,R);for(const f of fs)if(alongFace(it,f,opt.pref&&opt.pref(f)))return n}return null}
 function inZone(it,R,r){it.r=r||0;const cx0=R.x+R.w/2,cz0=R.z+R.d/2;for(let k=0;k<25;k++){const a=k*2.4,rad=k?12+k*6:0;it.x=Math.round(cx0+Math.cos(a)*rad);it.z=Math.round(cz0+Math.sin(a)*rad);if(!blocked(it))return true}return false}
@@ -738,6 +754,7 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'bedS':at=inRoom(it,['침실2','침실3','안방']);break;
   case'crib':at=inRoom(it,['안방','침실2']);break;
   case'cab':case'wardrobe':case'drawer':case'modDrawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
+  case'robeL':at=cornerPlace(it,['침실3','안방','침실2']);break;
   case'robeSet':case'modCab':at=inRoom(it,['침실3','안방','침실2']);break;
   case'dresser':case'vanityH':case'vanityM':at=inRoom(it,['안방','드레스룸','침실2']);break;
   case'rotshelf':at=inRoom(it,['침실2','침실3',LIV]);break;
@@ -796,7 +813,7 @@ function tapped(e){const now=performance.now();if(lastTap&&now-lastTap.t<350&&Ma
 /* ---------- 선택한 물건 편집 ---------- */
 const sel=$('#sel');
 function select(id){selId=id;const g=id&&groups.get(id);if(g){selBox.setFromObject(g);selBox.visible=true}else selBox.visible=false;showSel();
- const it=id&&find(id);$('#ibar').hidden=!it;if(it){$('#iName').textContent=it.n||DEF[it.t].n;const mb=DEF[it.t].b;$('#iMir').hidden=mb!=='sofaL'&&mb!=='robeSet';$('#iMir').textContent=mb==='robeSet'?'좌우 바꾸기':'ㄱ 방향 바꾸기'}dirty=true}
+ const it=id&&find(id);$('#ibar').hidden=!it;if(it){$('#iName').textContent=it.n||DEF[it.t].n;const mb=DEF[it.t].b;$('#iMir').hidden=mb!=='sofaL'&&mb!=='robeSet'&&mb!=='robeL';$('#iMir').textContent=mb!=='sofaL'?'좌우 바꾸기':'ㄱ 방향 바꾸기'}dirty=true}
 function editSel(){if(!selId)return;const p=$('#sel');if(matchMedia('(max-width:820px)').matches)p.scrollIntoView({behavior:'smooth',block:'start'});else p.scrollIntoView({behavior:'smooth',block:'nearest'});
  p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}
 $('#iRL').onclick=()=>change(it=>it.r=((it.r-90)%360+360)%360);$('#iRR').onclick=()=>change(it=>it.r=(it.r+90)%360);
