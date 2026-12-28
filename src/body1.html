@@ -86,6 +86,8 @@ const CAT=[
  {t:'vanityM',b:'vanityM',n:'거울 화장대(오른쪽 선반)',w:120,d:45,h:135,c:'#f6f6f4'},
  {t:'modDrawer',b:'modDrawer',n:'크롬 프레임 서랍장(9칸)',w:180,d:40,h:74,c:'#f5f5f3'},
  {t:'modCab',b:'modCab',n:'크롬 프레임 수납장(3단+높은 선반)',w:180,d:40,h:129,c:'#f5f5f3'},
+ {t:'bagS',b:'bagS',n:'가방 선반장 5단(모듈 500)',w:50,d:40,h:200,c:'#f7f7f5'},
+ {t:'bagD',b:'bagS',n:'가방 선반장 5단+서랍(모듈 460)',w:46,d:40,h:200,c:'#f7f7f5',dr:1},
  {t:'robeL',b:'robeL',n:'ㄱ자 옷장+파우더장(모서리 선반)',w:180,d:220,h:200,c:'#efecea'},
  {t:'robeSet',b:'robeSet',n:'옷장+파우더장 세트 2400',w:240,d:60,h:200,c:'#efecea'},
  {t:'rotshelf',b:'rotshelf',n:'회전 책장(4단)',w:41,d:41,h:128,c:'#efebe3'},
@@ -462,6 +464,13 @@ const B={
   for(let i=0;i<=n;i++){const x=Math.max(-w/2+r,Math.min(w/2-r,-w/2+i*cw));tube(ph-2*r,x,b+ph/2,f);if(i===0||i===n){tube(ph-2*r,x,b+ph/2,-f);for(const y of[b+r,h-r])tube(d-2*r,x,y,0,'z')}for(const z of[f-1,-f+1])cyl(g,1.6,1.6,b,'#8b9094',x,b/2,z)}
   for(let i=0;i<n;i++)for(let k=0;k<3;k++){const x=-w/2+(i+.5)*cw,y0=ys[k]+r+.4,y1=ys[k+1]-r-.4-(k===2?.6:0);bx(g,cw-2*r-1,y1-y0,1,c,x,(y0+y1)/2,d/2-.9,.3,true);const kn=cyl(g,1.5,1.5,2,cr,x,k===0?y1-6:(y0+y1)/2+1,d/2+.6);kn.rotation.x=Math.PI/2}RAD=1.2},
  /* 크롬 프레임 수납장: 문짝 3단 위에 뚫린 높은 선반 한 단 (폭 60cm마다 한 칸) */
+ /* 모듈 가방 선반장: 가는 크롬 기둥 4개 + 흰 선반. 칸 높이는 상품 치수(36.5cm×5 / 33.5cm×5+서랍 18.5cm) */
+ bagS(g,it){const{w,d,h,c}=it,dr=!!DEF[it.t].dr,k=h/200,r=.75,t=(dr?1.14:1.92)*k,X=w/2-r,Z=d/2-r;const cr=new THREE.MeshStandardMaterial({color:'#c9cbcb',roughness:.2,metalness:.75});cr.userData.own=1;
+  for(const sx of[-1,1])for(const sz of[-1,1])cyl(g,r,r,h,cr,sx*X,h/2,sz*Z);
+  const op=dr?[18.5,33.5,33.5,33.5,33.5,33.5]:[36.5,36.5,36.5,36.5,36.5];let y=h-op.reduce((a,b)=>a+b,0)*k-t*(op.length+1);
+  for(let i=0;i<=op.length;i++){const m=y+t/2;bx(g,w-r*3.2,1,d-r*3.2,c,0,m,0,.35);
+   for(const s of[-1,1]){const a=cyl(g,.55,.55,w-r*2,cr,0,m,s*Z);a.rotation.z=Math.PI/2;const b=cyl(g,.55,.55,d-r*2,cr,s*X,m,0);b.rotation.x=Math.PI/2}
+   y+=t;if(i<op.length){const o=op[i]*k;if(dr&&!i){bx(g,w-r*3.4,o-.6,d-r*3,c,0,y+o/2,0,.4);const n=cyl(g,1.1,.8,1.8,cr,0,y+o/2,d/2);n.rotation.x=Math.PI/2}y+=o}}},
  modCab(g,{w,d,h,c}){const cr=new THREE.MeshStandardMaterial({color:'#c3c7ca',roughness:.18,metalness:.75});cr.userData.own=1;const n=Math.max(1,Math.round(w/60)),cw=w/n,b=2,sh=h*.225,bh=h-sh-b,rh=bh/3,r=.95,f=d/2-r,yt=b+bh;
   RAD=.3;bx(g,w-2,bh-1.2,d-3,c,0,b+bh/2,-.5,.4);bx(g,w-1.2,.8,d-1.2,c,0,yt-.4,0,.35);bx(g,w,1.4,d,c,0,h-.7,0,.3);
   const tube=(len,x,y,z,ax)=>{const m=cyl(g,r,r,len,cr,x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2};
@@ -754,6 +763,7 @@ function placeSmart(it){const k=kindOf(it);if(!k)return null;let at=null;
   case'bedS':at=inRoom(it,['침실2','침실3','안방']);break;
   case'crib':at=inRoom(it,['안방','침실2']);break;
   case'cab':case'wardrobe':case'drawer':case'modDrawer':at=inRoom(it,['침실2','침실3','안방','드레스룸2']);break;
+  case'bagS':case'bagD':at=inRoom(it,['침실3','안방','침실2','드레스룸']);break;
   case'robeL':at=cornerPlace(it,['침실3','안방','침실2']);break;
   case'robeSet':case'modCab':at=inRoom(it,['침실3','안방','침실2']);break;
   case'dresser':case'vanityH':case'vanityM':at=inRoom(it,['안방','드레스룸','침실2']);break;
