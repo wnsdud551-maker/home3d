@@ -9,8 +9,13 @@ item names or photos. With `VIEWING` on, never read or write localStorage data o
 
 ## Source
 - Edit the files in `src/`, never `index.html` directly: `src/build.js` joins
-  `head.html` + `body1.html` + `sync-gh.js` + `body2.html` into `index.html`.
+  `head.html` + `body1.html` + `real.js` + `sync-gh.js` + `body2.html` into `index.html`.
 - `sync-artifact.js` is the claude.ai artifact version's storage; `build.js` also writes `build/artifact.html` (not committed).
+
+- `real.js` is the realistic picture: while moving, one plain render; once still, up to `RL.N` renders with jittered sun, window,
+  lamp and bounce lights are averaged (soft shadows, indirect light, anti-aliasing), then tone-mapped with auto exposure. Any change
+  sets `dirty`, which stops it. Items are merged per material for this (`batch()`), so give shared looks a cached `mat()`.
+  Materials/lights scaled for it must be restored in `realMode(false)`.
 
 ## Shipping a change
 1. Edit `src/`.

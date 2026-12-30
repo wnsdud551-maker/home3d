@@ -125,4 +125,4 @@ function startShared(){if(CONN)goShared();else{setSt('');let later=null;try{late
 }
 
 // 시험용 손잡이 (토큰은 담지 않음)
-window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,get st(){return st},get PH(){return PH},snapItem,get WF(){return WFACES},get ROOMS(){return ROOMS}};
+window.__h3d={sync,select,buildItem,buildWalls,commit,delPhoto,lookFrom,V3,setView,pt:RL,batG,itemG,wallG,sun,amb,R,scene,cam,realStep,realStart,realMode,info:()=>({calls:R.info.render.calls,tris:R.info.render.triangles,prog:R.info.programs.length,n:RL.n,ms:Math.round(RL.ms||0),bms:Math.round(RL.bms||0),vtx:batG.children.reduce((a,m)=>a+m.geometry.attributes.position.count,0),lum:RL.lum,exp:RL.exp,ok:RL.ok}),get st(){return st},get PH(){return PH},snapItem,get WF(){return WFACES},get ROOMS(){return ROOMS}};
