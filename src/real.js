@@ -39,6 +39,10 @@ function glossy(m,k,f0){m.userData.gl=[k,f0];m.onBeforeCompile=s=>{Object.assign
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 uMirM;varying vec4 vMirP;varying vec3 vMirW;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 mw=modelMatrix*vec4(transformed,1.);vMirP=uMirM*mw;vMirW=mw.xyz;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform highp sampler2D uMir;uniform float uMirOn,uMirK,uMirF;varying vec4 vMirP;varying vec3 vMirW;')
    .replace('#include <output_fragment>','if(uMirOn>0.){vec3 mv=normalize(cameraPosition-vMirW);float mf=(uMirF+(1.-uMirF)*pow(1.-clamp(abs(mv.y),0.,1.),5.))*uMirK;outgoingLight=mix(outgoingLight,texture2D(uMir,clamp(vMirP.xy/vMirP.w,vec2(.002),vec2(.998))).rgb,min(mf,.85)*uMirOn);}\n#include <output_fragment>')};m.customProgramCacheKey=()=>'glossy';return m}
+/* 벽거울·화장대 거울: 눈에 가장 크게 들어오는 거울 한 면에 방을 진짜로 비춰요 (나머지는 방 풍경으로 어림) */
+const WMR={uWm:{value:null},uWmM:{value:new THREE.Matrix4()},uWmP:{value:new THREE.Vector4()},uWmOn:{value:0}};
+function mirrored(m){m.userData.mr=1;m.onBeforeCompile=s=>{Object.assign(s.uniforms,BKU,WMR);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 uWmM;varying vec4 vWmP;varying vec3 vWmW;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=modelMatrix*vec4(transformed,1.);vWmP=uWmM*wq;vWmW=wq.xyz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform highp sampler2D uWm;uniform float uWmOn;uniform vec4 uWmP;varying vec4 vWmP;varying vec3 vWmW;').replace('#include <output_fragment>','if(uWmOn>0.&&abs(dot(vWmW,uWmP.xyz)-uWmP.w)<.012)outgoingLight=texture2D(uWm,clamp(vWmP.xy/vWmP.w,vec2(.001),vec2(.999))).rgb*vec3(.93,.945,.94);\n#include <output_fragment>')};m.customProgramCacheKey=()=>'wallmirror';return m}
 try{
  if(!R.capabilities.isWebGL2)throw 0;R.extensions.get('EXT_color_buffer_float');R.extensions.get('EXT_color_buffer_half_float');
  for(let i=0;i<4;i++){const s=new THREE.SpotLight('#ffffff',0,0,1.33,1,-.04);s.castShadow=true;s.shadow.mapSize.set(1024,1024);s.shadow.camera.near=.06;s.shadow.camera.far=16;s.shadow.bias=-.00005;s.shadow.normalBias=.002;s.visible=false;scene.add(s,s.target);RL.spots.push(s)}
@@ -110,7 +114,7 @@ function particle(s,i,src=RL.src,srcW=RL.srcW){const{P,N,D,C,A}=PS,[a0,a1]=r2(i,
  if(S.port){portPoint(S.port,a0,a1,P,N);if(S.sun){D.copy(SUNV).negate();const c=D.dot(N);if(c<=.02){s.intensity=0;return}C.set('#fff0d8');k*=SUNE*S.port.A*c/Math.PI}else{cosDir(N,b0,b1,D);C.set('#f5f8fd');k*=SKYL*S.port.A/Math.PI}}
  else{k*=lampPoint(S.lamp,a0,a1,P,N)*S.lamp.I;cosDir(N,b0,b1,D);C.copy(S.lamp.col)}
  C.multiplyScalar(k);const V=[];let E=0;for(let b=0;b<4;b++){const h=hitScene(P,D);if(!h)break;if(h.n.dot(D)>0)h.n.negate();albedo(h.m,A);C.multiply(A);const e=Math.max(C.r,C.g,C.b);E+=e;V.push([h.p.clone().addScaledVector(h.n,.02),h.n.clone(),C.clone(),e]);if(e<.03*k)break;P.copy(h.p).addScaledVector(h.n,.01);cosDir(h.n,rr(),rr(),D)}
- if(!V.length){s.intensity=0;return}let q=V[0],t=rr()*E;for(const v of V){q=v;if((t-=v[3])<=0)break}setSpot(s,q[0],q[1],q[2],E/q[3],-.4)}
+ if(!V.length){s.intensity=0;return}let q=V[0],t=rr()*E;for(const v of V){q=v;if((t-=v[3])<=0)break}/* 센 빛이 벽 바로 앞에 놓이면 그 벽만 하얗게 타요: 셀수록 가까운 곳을 더 눌러요 */const kk=E/q[3];setSpot(s,q[0],q[1],q[2],kk,-Math.max(.4,Math.max(q[2].r,q[2].g,q[2].b)*kk/150))}
 function portPoint(p,u,v,P,N){const l=p.a+(p.b-p.a)*u,y=p.y0+(p.y1-p.y0)*v;if(p.hor){P.set(l,y,p.c+p.s*.06);N.set(0,0,p.s)}else{P.set(p.c+p.s*.06,y,l);N.set(p.s,0,0)}}
 function setSpot(s,p,n,c,k,decay){const m=Math.max(c.r,c.g,c.b)*k;s.intensity=m;if(m<=0)return;s.color.setRGB(c.r*k/m,c.g*k/m,c.b*k/m);s.position.copy(p);s.target.position.copy(p).add(n);s.target.updateMatrixWorld();s.decay=decay;s.penumbra=1;if(s.angle!==1.33){s.shadow.bias=-.00005;s.angle=1.33;const sc=s.shadow.camera;sc.near=.06;sc.far=16;sc.fov=0}}
 
@@ -196,7 +200,7 @@ function unit(key,ver,root,o={}){let u=BK.units.get(key);if(u&&u.ver===ver){u.li
  const add=m=>{if(m.isLight||(!m.visible&&!o.all))return;if(m.isMesh&&m.castShadow&&m.userData.solid)core(u,m);if(m.isMesh)for(const[mt,s,c]of Array.isArray(m.material)?m.geometry.groups.map(q=>[m.material[q.materialIndex],q.start,q.count]):[[m.material,0,(m.geometry.index||m.geometry.attributes.position).count]]){
    const q=weld(m.geometry,s,s+c),{P,N}=q;mA.multiplyMatrices(mB,m.matrixWorld);nA.getNormalMatrix(mA);for(let i=0;i<P.length;i+=3){bv.set(P[i],P[i+1],P[i+2]).applyMatrix4(mA);P[i]=bv.x;P[i+1]=bv.y;P[i+2]=bv.z;bv.set(N[i],N[i+1],N[i+2]).applyMatrix3(nA).normalize();N[i]=bv.x;N[i+1]=bv.y;N[i+2]=bv.z}
    if(o.ceil){/* 천장에 붙은 것의 윗면은 위에서 내려다볼 때 방을 가려요 */const I=[];for(let i=0;i<q.I.length;i+=3){const a=q.I[i];if(N[a*3+1]>.5&&P[a*3+1]>cm(H-14))continue;I.push(a,q.I[i+1],q.I[i+2])}if(!I.length)continue;q.I=I}
-   let room=null,con=false;if(o.wall){let x=0,y=0,z=0,k=P.length/3;for(let i=0;i<P.length;i+=3){x+=P[i];y+=P[i+1];z+=P[i+2]}x/=k;y/=k;z/=k;if(mt!==glassM&&q.I.length<=6&&((N[1]<-.5&&y<.01)||inWall(x+N[0]*.01,y+N[1]*.01,z+N[2]*.01,o.top)))continue;const r=roomAt((x+N[0]*.08)*100,(z+N[2]*.08)*100);room=r?r.k:'';con=o.top===H&&N[1]>.5&&y>cm(H)-.01}
+   let room=null,con=false;if(o.wall){let x=0,y=0,z=0,k=P.length/3;for(let i=0;i<P.length;i+=3){x+=P[i];y+=P[i+1];z+=P[i+2]}x/=k;y/=k;z/=k;if(mt!==glassM&&q.I.length<=6){let hid=N[1]<-.5&&y<.01;/* 벽 속에 다 묻힌 면만 빼요. 두께가 다른 벽이 만나 조금이라도 드러나면 남겨요 */if(!hid){hid=true;for(let i=0;i<P.length&&hid;i+=3)hid=inWall(P[i]+(x-P[i])*.03+N[0]*.01,P[i+1]+(y-P[i+1])*.03+N[1]*.01,P[i+2]+(z-P[i+2])*.03+N[2]*.01,o.top)}if(hid)continue}const r=roomAt((x+N[0]*.08)*100,(z+N[2]*.08)*100);room=r?r.k:'';con=o.top===H&&N[1]>.5&&y>cm(H)-.01}
    if(o.room)room=o.room(m);
    if(!mt.transparent&&!con)split(q,o.wall&&(mt===frameM||mt===caseM||mt===leafM||mt===handleM)?.7:o.mx);
    /* 빛을 재는 자리: 면에서 조금 띄우고, 모서리는 안쪽으로 조금 들여요 */
@@ -207,7 +211,7 @@ function unit(key,ver,root,o={}){let u=BK.units.get(key);if(u&&u.ver===ver){u.li
   for(const c of m.children)add(c)};for(const c of root.children)add(c);
  if(old&&old.n===u.n){u.base=old.base;u.live=BK.stamp}BK.units.set(key,u);return u}
 /* 덩어리용 재질 사본: 방마다 비치는 풍경이 달라요 */
-function clone(m,tag){const k=m.uuid+tag;let c=BK.cl.get(k);if(!c){c=m.clone();if(m.userData.gl)glossy(c,...m.userData.gl);BK.cl.set(k,c);c.h3r=tag[0]==='i'?tag.slice(1):null;if(c.h3r!=null&&c.isMeshStandardMaterial&&BK.env[c.h3r])c.envMap=BK.env[c.h3r].texture;
+function clone(m,tag){const k=m.uuid+tag;let c=BK.cl.get(k);if(!c){c=m.clone();if(m.userData.gl)glossy(c,...m.userData.gl);if(m.userData.mr)mirrored(c);BK.cl.set(k,c);c.h3r=tag[0]==='i'?tag.slice(1):null;if(c.h3r!=null&&c.isMeshStandardMaterial&&BK.env[c.h3r])c.envMap=BK.env[c.h3r].texture;
    if(m.toneMapped===false&&m.emissive&&m.emissiveIntensity)c.emissiveIntensity=m.emissiveIntensity*1.7;else if(m.blending===THREE.AdditiveBlending)c.opacity=m.opacity*.5}c.h3s=BK.stamp;return c}
 const liftId=()=>drag&&drag.moved?drag.it.id:null;
 /* 바뀐 것이 있으면 덩어리를 다시 묶기 */
@@ -238,6 +242,7 @@ function assemble(){const lift=liftId();let sg=wallVer+'|'+floorVer+'|'+lift;for
  /* 빛 계산용: 부딪힐 물체와 빛나는 것들 */
  const rays=[],add=o=>{if(o.isLight||!o.visible)return;if(o.isMesh)rays.push(o);for(const c of o.children)add(c)};for(const g of[wallG,floorG,ceilG])for(const c of g.children){const v=c.visible;c.visible=true;add(c);c.visible=v}for(const[id,g]of groups)if(id!==lift){const v=g.visible;g.visible=true;add(g);g.visible=v}rayList=rays;
  BK.src=[];for(const p of PORTS){BK.src.push({port:p,w:SKYL*p.A/Math.PI});const c=-(p.hor?SUNV.z:SUNV.x)*p.s;if(c>.05)BK.src.push({port:p,sun:1,w:SUNE*p.A*c/Math.PI*.8})}BK.lamps=lampList().map(l=>({l,w:l.I}));for(const{l,w}of BK.lamps)BK.src.push({lamp:l,w});BK.srcW=BK.src.reduce((a,b)=>a+b.w,0);BK.ports=PORTS.map(p=>({p,w:p.A}));BK.portW=BK.ports.reduce((a,b)=>a+b.w,0);BK.lampW=BK.lamps.reduce((a,b)=>a+b.w,0);
+ BK.mirs=[];for(const[id,g]of groups)if(id!==lift)g.traverse(o=>{if(!o.isMesh||!o.material.userData||!o.material.userData.mr)return;const G=o.geometry;if(!G.boundingBox)G.computeBoundingBox();const b=G.boundingBox;o.updateWorldMatrix(true,false);BK.mirs.push({p:new THREE.Vector3((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,b.max.z).applyMatrix4(o.matrixWorld),n:new THREE.Vector3(0,0,1).transformDirection(o.matrixWorld),u:new THREE.Vector3(1,0,0).transformDirection(o.matrixWorld),w:b.max.x-b.min.x,h:b.max.y-b.min.y})});BK.wm=null;BK.wmT=0;
  for(const k in WD)WD[k].n=0;BK.envQ=null;BK.sun=true;BK.cut='';BK.ms=performance.now()-t0;BK.nv=BK.top;return true}
 /* 끌고 있는 물건: 덩어리에서 꺼내 따로 움직여요 (빛은 원래 자리 것) */
 function lift(){const id=liftId(),g=id&&groups.get(id);if(!g){if(liftG.children.length){for(const m of liftG.children)m.geometry.dispose();liftG.clear();BK.lv=null}return}
@@ -277,6 +282,19 @@ function mirrorPass(i,rt){/* 멈춘 화면은 거울면을 아주 조금씩 기�
  mirCam.position.copy(e);mirCam.up.copy(up);mirCam.lookAt(at);mirCam.near=cam.near;mirCam.far=cam.far;mirCam.projectionMatrix.copy(cam.projectionMatrix);mirCam.projectionMatrixInverse.copy(cam.projectionMatrixInverse);mirCam.updateMatrixWorld();
  MIR.uMirM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse);
  for(const m of WD.in.g.children)if(m.userData.floor)m.visible=false;MIR.uMirOn.value=0;R.setRenderTarget(rt);R.render(scene,mirCam);for(const m of WD.in.g.children)if(m.userData.floor)m.visible=true;MIR.uMir.value=rt.texture;MIR.uMirOn.value=1}
+/* 어느 거울을 비출까: 앞에 있고, 화면에 들어오고, 가리지 않은 것 가운데 가장 크게 보이는 것 */
+const wmF=new THREE.Frustum(),wmV=new THREE.Vector3(),wmS=new THREE.Sphere(),wmB=new THREE.Vector4(),wmQ=new THREE.Vector4(),wmPl=new THREE.Plane();
+function pickMirror(now){if(!BK.mirs||!BK.mirs.length||!eye||cam.position.y>cm(H))return null;const t=performance.now();if(!now&&t-(BK.wmT||0)<160)return BK.wm&&wmV.copy(cam.position).sub(BK.wm.p).dot(BK.wm.n)>.03?BK.wm:null;BK.wmT=t;wmF.setFromProjectionMatrix(mA.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));let best=null,bs=.012;
+ for(const m of BK.mirs){const v=wmV.copy(cam.position).sub(m.p),d=v.dot(m.n),L=v.length();if(d<.05)continue;const sc=m.w*m.h*d/(L*L*L);if(sc<=bs)continue;wmS.set(m.p,Math.hypot(m.w,m.h)*.5);if(!wmF.intersectsSphere(wmS))continue;
+  let see=false;for(const[a,b]of[[0,0],[-.38,.3],[.38,.3],[-.38,-.3],[.38,-.3]]){const q=m.p.clone().addScaledVector(m.u,a*m.w);q.y+=b*m.h;q.addScaledVector(m.n,.02);const e=q.sub(cam.position),l=e.length(),h=hitScene(cam.position,e.divideScalar(l));if(!h||h.p.distanceTo(cam.position)>l-.04){see=true;break}}if(see){best=m;bs=sc}}
+ return BK.wm=best}
+function wallMirror(m,still){const w=still?RL.w:Math.max(2,Math.round(RL.w*RL.Q*.7)),h=still?RL.h:Math.max(2,Math.round(RL.h*RL.Q*.7)),k=still?'wmS':'wmM',rt=RL[k]||(RL[k]=RL.rt(RL.HF,THREE.LinearFilter,1));if(rt.width!==w||rt.height!==h)rt.setSize(w,h);
+ const n=m.n,rf=q=>q.addScaledVector(n,-2*wmV.copy(q).sub(m.p).dot(n)),f=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion),e=rf(cam.position.clone()),at=rf(cam.position.clone().add(f)),up=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);up.addScaledVector(n,-2*up.dot(n));
+ mirCam.position.copy(e);mirCam.up.copy(up);mirCam.lookAt(at);mirCam.near=cam.near;mirCam.far=cam.far;mirCam.projectionMatrix.copy(cam.projectionMatrix);mirCam.updateMatrixWorld();WMR.uWmM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(mirCam.projectionMatrix).multiply(mirCam.matrixWorldInverse);WMR.uWmP.value.set(n.x,n.y,n.z,m.p.dot(n));
+ /* 거울 뒤에 있는 벽과 장은 잘라 내기 */const E=mirCam.projectionMatrix.elements;wmPl.setFromNormalAndCoplanarPoint(n,m.p).applyMatrix4(mirCam.matrixWorldInverse);wmB.set(wmPl.normal.x,wmPl.normal.y,wmPl.normal.z,wmPl.constant);wmQ.set((Math.sign(wmB.x)+E[8])/E[0],(Math.sign(wmB.y)+E[9])/E[5],-1,(1+E[10])/E[14]);wmB.multiplyScalar(2/wmB.dot(wmQ));E[2]=wmB.x;E[6]=wmB.y;E[10]=wmB.z+1-.003;E[14]=wmB.w;mirCam.projectionMatrixInverse.copy(mirCam.projectionMatrix).invert();
+ /* 화면에서 거울이 차지하는 네모만 그려요 */let x0=1,x1=-1,y0=1,y1=-1,all=false;const vv=wmV.clone().crossVectors(n,m.u);for(const a of[-.5,.5])for(const b of[-.5,.5]){wmQ.set(m.p.x+m.u.x*a*m.w+vv.x*b*m.h,m.p.y+m.u.y*a*m.w+vv.y*b*m.h,m.p.z+m.u.z*a*m.w+vv.z*b*m.h,1).applyMatrix4(mirCam.matrixWorldInverse).applyMatrix4(mirCam.projectionMatrix);if(wmQ.w<.02)all=true;const X=wmQ.x/wmQ.w,Y=wmQ.y/wmQ.w;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+ const px=v=>Math.min(1,Math.max(0,v*.5+.5)),sx=all?0:Math.max(0,Math.floor(px(x0)*w)-3),sy=all?0:Math.max(0,Math.floor(px(y0)*h)-3);rt.scissorTest=true;rt.scissor.set(sx,sy,all?w:Math.max(1,Math.min(w,Math.ceil(px(x1)*w)+3)-sx),all?h:Math.max(1,Math.min(h,Math.ceil(px(y1)*h)+3)-sy));
+ WMR.uWmOn.value=0;MIR.uMirOn.value=0;R.setRenderTarget(rt);R.render(scene,mirCam);WMR.uWm.value=rt.texture}
 function blur(s,d,tmp,dx,dy){const u=RL.mBlur.uniforms;u.th.value=0;u.a.value=s.texture;u.d.value.set(dx/s.width,0);fsPass(RL.mBlur,tmp);u.a.value=tmp.texture;u.d.value.set(0,dy/s.height);fsPass(RL.mBlur,d)}
 function bloom(t,E){const u=RL.mBlur.uniforms;u.ad.value=RL.ad[0].texture;u.E.value=E;u.a.value=t;u.th.value=1.1;u.d.value.set(3/RL.w,0);fsPass(RL.mBlur,RL.blA);u.a.value=RL.blA.texture;u.th.value=0;u.d.value.set(0,14/RL.h);fsPass(RL.mBlur,RL.blB);u.a.value=RL.blB.texture;u.d.value.set(14/RL.w,0);fsPass(RL.mBlur,RL.blA)}
 /* 방 밝기에 눈이 천천히 적응하듯 노출 맞추기 (읽어 오지 않고 그래픽 쪽에서만) */
@@ -286,7 +304,7 @@ function present(a,b,E,mx,se){RL.last=[a,b,E];const o=RL.mOut.uniforms;o.a.value
 /* 지금 화면을 찍어 두고, 다음 장들과 짧게 겹쳐 넘기기 */
 function dissolve(T){if(!RL.last||!RL.base)return;present(...RL.last,RL.on&&RL.mix<1?RL.mix:1,0);R.copyFramebufferToTexture(tz2.set(0,0),RL.base);RL.dis={t:performance.now(),T}}
 function drawWorld(k,t){mode('mv',k);if(BK.sun){(k==='in'?sun:sunO).shadow.needsUpdate=true}
- if(k==='in'){sky.material.opacity=1-ease((cam.position.y-2.5)/3);sky.visible=sky.material.opacity>.01;/* 천장 위에서 내려다볼 때는 천장에 달린 것을 숨겨요 */const up=cam.position.y<cm(H)-.02;for(const m of WD.in.g.children)if(m.userData.ceil)m.visible=up;mirrorPass(-1,RL.mirB[0]);blur(RL.mirB[0],RL.mirB[0],RL.mirB[1],1.1,1.1)}R.setRenderTarget(t);R.render(scene,cam);MIR.uMirOn.value=0}
+ if(k==='in'){sky.material.opacity=1-ease((cam.position.y-2.5)/3);sky.visible=sky.material.opacity>.01;/* 천장 위에서 내려다볼 때는 천장에 달린 것을 숨겨요 */const up=cam.position.y<cm(H)-.02;for(const m of WD.in.g.children)if(m.userData.ceil)m.visible=up;const wm=up&&CAM.E===1?pickMirror():null;if(wm)wallMirror(wm);mirrorPass(-1,RL.mirB[0]);if(wm)WMR.uWmOn.value=1;blur(RL.mirB[0],RL.mirB[0],RL.mirB[1],1.1,1.1)}R.setRenderTarget(t);R.render(scene,cam);MIR.uMirOn.value=WMR.uWmOn.value=0}
 function moveFrame(dt){if(!RL.w)realSize();if(RL.on)realStop();assemble();lift();cutWalls();applyCut();const E=CAM.E,w=WD[eye?'in':'out'];
  /* 처음 열 때는 빛을 조금이라도 계산하고 보여 줘요 */
  for(const k of E<=0?['out']:E>=1?['in']:['out','in']){const q=WD[k];if(q.first&&q.n<Math.min(6,RL.NB)){while(q.n<Math.min(6,RL.NB))bakeStep(q);showMix(q,1)}}
@@ -307,7 +325,7 @@ function realLights(i){const S=eye?sun:sunO,[s1,s2]=r2(i,0),th=.012*Math.sqrt(s1
  portSpot(A,i,RL.ports,RL.portW,1);lampSpot(B,i,RL.lamps,RL.lampW,1);if(RL.srcW>0){particle(V1,i*2);particle(V2,i*2+1);V1.intensity*=.5;V2.intensity*=.5}else V1.intensity=V2.intensity=0}
 /* 한 장 더 그려서 겹치기 */
 function realStep(){const i=RL.n;mode('st',eye?'in':'out');realLights(i);const[jx,jy]=r2(i,7);cam.setViewOffset(RL.w,RL.h,jx-.5,jy-.5,RL.w,RL.h);
- if(eye){mirrorPass(i,RL.mir);R.shadowMap.autoUpdate=false}R.setRenderTarget(RL.frame);R.render(scene,cam);R.shadowMap.autoUpdate=true;cam.clearViewOffset();MIR.uMirOn.value=0;
+ if(eye){const wm=i?BK.wm:pickMirror(true);if(wm){wallMirror(wm,true);R.shadowMap.autoUpdate=false}mirrorPass(i,RL.mir);if(wm)WMR.uWmOn.value=1;R.shadowMap.autoUpdate=false}R.setRenderTarget(RL.frame);R.render(scene,cam);R.shadowMap.autoUpdate=true;cam.clearViewOffset();MIR.uMirOn.value=WMR.uWmOn.value=0;
  const[a,b]=RL.acc;RL.mAdd.uniforms.a.value=a.texture;RL.mAdd.uniforms.b.value=RL.frame.texture;RL.mAdd.uniforms.k.value=1/(i+1);fsPass(RL.mAdd,b);RL.acc=[b,a];RL.n++}
 function realShow(){const n=RL.n,t=RL.acc[0].texture;if(n<8&&n<RL.N)return;if(eye)meter(t,n>=RL.N?.5:.12);if(n%4===0||n>=RL.N)bloom(t,eye?1:0);RL.mix=n>=RL.N?1:Math.min(1,RL.mix+.07);present(t,t,eye?1:0,RL.mix,n%7)}
 function realTick(){if(RL.done)return;if(!RL.on)realStart();realStep();realShow();if(RL.n>=RL.N||(RL.n>=24&&performance.now()-RL.t0>RL.MS)){RL.mix=1;present(...RL.last,1,0);RL.done=true;RL.ms=performance.now()-RL.t0}}
