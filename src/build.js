@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),SRC=__dirname,OUT=path.join(__dirname,'..'),P=f=>fs.readFileSync(path.join(SRC,f.replace(/^parts\//,'')),'utf8');
-const head=P('head.html'),b1=P('parts/body1.html')+P('parts/real.js'),b2=P('parts/body2.html');
+const head=P('head.html'),b1=P('parts/body1.html')+P('parts/gear.js')+P('parts/cam.js')+P('parts/real.js'),b2=P('parts/body2.html');
 // claude.ai 아티팩트 판(공유 저장소 사용)은 build/artifact.html 로
 fs.mkdirSync(path.join(OUT,'build'),{recursive:true});fs.writeFileSync(path.join(OUT,'build/artifact.html'),head+b1+P('parts/sync-artifact.js')+b2);
 let h=head;const rep=(a,b)=>{if(h.split(a).length!==2)throw new Error('miss '+a.slice(0,60));h=h.replace(a,()=>b)};

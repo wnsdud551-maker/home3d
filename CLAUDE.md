@@ -9,13 +9,18 @@ item names or photos. With `VIEWING` on, never read or write localStorage data o
 
 ## Source
 - Edit the files in `src/`, never `index.html` directly: `src/build.js` joins
-  `head.html` + `body1.html` + `real.js` + `sync-gh.js` + `body2.html` into `index.html`.
+  `head.html` + `body1.html` + `gear.js` + `cam.js` + `real.js` + `sync-gh.js` + `body2.html` into `index.html`. All share one scope, so names must be unique.
 - `sync-artifact.js` is the claude.ai artifact version's storage; `build.js` also writes `build/artifact.html` (not committed).
 
-- `real.js` is the realistic picture: while moving, one plain render; once still, up to `RL.N` renders with jittered sun, window,
-  lamp and bounce lights are averaged (soft shadows, indirect light, anti-aliasing), then tone-mapped with auto exposure. Any change
-  sets `dirty`, which stops it. Items are merged per material for this (`batch()`), so give shared looks a cached `mat()`.
-  Materials/lights scaled for it must be restored in `realMode(false)`.
+- `gear.js`: builders for appliances and storage furniture (`B.*`), made of real door panels, gaps, handles, glass and steel. Keep each item's
+  size, position and colour. Give shared looks a cached `mat()`/`mt()` material so items merge.
+- `cam.js`: the camera. Fingers move a goal (`CAM.G` overview, `CAM.Q` inside) and the view follows it smoothly; `goEye`/`setView` fly in and out,
+  `route()` walks between rooms through the doors. Overview: one finger rotates or pans (`#mvBar`), two fingers pan and zoom.
+- `real.js`: the picture. Items and walls are merged per material and room (`assemble()`); the original groups are only for picking.
+  Light is baked per vertex into a texture (`bakeStep`, `RL.NB` steps) and used while moving; once still, `RL.N` renders with jittered sun, window,
+  lamp and bounce lights are averaged. Both must keep the same brightness. `userData.solid` puts a hidden light blocker inside a mesh so light
+  does not leak where it touches the floor. Without WebGL2 or on an error it falls back to plain rendering (`offReal`).
+  Any change sets `dirty`; a changed item needs a new `g.userData.ver` (`buildItem` does this).
 
 ## Shipping a change
 1. Edit `src/`.
