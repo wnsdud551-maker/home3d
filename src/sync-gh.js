@@ -10,7 +10,7 @@ const okConn=c=>c&&typeof c==='object'&&/^[\w.-]+\/[\w.-]+$/.test(c.r)&&typeof c
 function connFrom(text){text=String(text||'').trim();const m=text.match(/[#&]c=([A-Za-z0-9_\-]+)/);
  if(m){try{return okConn(JSON.parse(unb64url(m[1])))}catch(e){return null}}
  if(/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(text))return{r:DATA_REPO,t:text};return null}
-let CONN=connFrom(location.hash);if(CONN)lsS(HKEY,CONN);else CONN=okConn(lsG(HKEY,null))||okConn(lsG(CKEY,null));
+let CONN=VIEWING?null:connFrom(location.hash);if(VIEWING);else if(CONN)lsS(HKEY,CONN);else CONN=okConn(lsG(HKEY,null))||okConn(lsG(CKEY,null));
 const famLink=()=>location.origin+location.pathname+'#c='+b64url(JSON.stringify({r:CONN.r,t:CONN.t}));
 // 주소에 연결을 남겨 두면 "홈 화면에 추가"한 앱도 바로 연결돼요 (홈 화면 앱은 브라우저와 저장 공간이 따로라서)
 function keepLink(){if(CONN&&!connFrom(location.hash)){try{history.replaceState(null,'',famLink())}catch(e){}}}
@@ -109,6 +109,10 @@ $('#connGo').onclick=async()=>{const c=connFrom($('#connIn').value),err=t=>{$('#
  try{await gh('GET',GDIR+'/layout.json',null,null,c)}catch(e){b.disabled=false;err(e.code==='key'?'이 링크로는 저장소에 들어갈 수 없어요. 수유노트에서 가족 링크를 다시 복사해 주세요.':'인터넷 연결을 확인하고 다시 눌러 주세요.');return}
  b.disabled=false;CONN=c;lsS(HKEY,c);history.replaceState(null,'',location.pathname);$('#connBox').hidden=true;goShared();msg('연결했어요. 이제 같이 쓰는 배치에 저장돼요.')};
 $('#bFam').onclick=()=>{if(!CONN)return;const s=famLink();navigator.clipboard.writeText(s).then(()=>msg('가족 링크를 복사했어요. 이 링크를 받은 사람만 열어야 해요.'),()=>{const t=$('#paste');t.value=s;t.closest('details').open=true;t.select();msg('자동 복사가 막혀서 아래 칸에 넣어 뒀어요. 직접 복사해 주세요.')})};
+$('#bView').onclick=async()=>{if(!st.items.some(i=>!i.fix)){msg('아직 놓은 가구가 없어요. 가구를 놓은 뒤에 눌러 주세요.');return}
+ const url=location.origin+location.pathname+'#v='+viewCode();
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ navigator.clipboard.writeText(url).then(()=>msg('구경용 링크를 복사했어요. 보낼 곳에 붙여넣으세요.'),()=>{const t=$('#paste');t.value=url;t.closest('details').open=true;t.select();msg('자동 복사가 막혀서 아래 칸에 넣어 뒀어요. 직접 복사해 주세요.')})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();checkUpdate()}});
 addEventListener('online',()=>sync());
 

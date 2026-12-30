@@ -142,9 +142,11 @@ const CAT=[
 const DEF={};CAT.forEach(([,l])=>l.forEach(d=>DEF[d.t]=d));
 DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};DEF.tall={t:'tall',b:'tall',n:'키큰장',w:60,d:65,h:230,c:'#d2d1cd'};DEF.syscl={t:'syscl',b:'syscl',n:'시스템 선반',w:120,d:50,h:225,c:'#efeeea'};DEF.slide={t:'slide',b:'slide',n:'슬라이딩 도어',w:160,d:8,h:230,c:'#3a3d41'};DEF.vanityB={t:'vanityB',b:'vanityB',n:'붙박이 화장대',w:110,d:45,h:230,c:'#f1f0ec'};
 /* 내 사진으로 만든 가구: 사진은 이 기기에만 저장 */
+/* 구경용 링크(#v=…)로 열었으면 보기만: 이 기기의 배치·사진·연결을 읽지도 쓰지도 않아요 */
+const VIEW=(/[#&]v=([A-Za-z0-9_-]*)/.exec(location.hash)||[])[1];const VIEWING=VIEW!=null;
 const PKEY='dalseong74-photos';let PH={},PH_IMG_LOCAL=true;
-function savePH(){try{localStorage.setItem(PKEY,JSON.stringify(PH_IMG_LOCAL?PH:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,{...v,img:undefined}]))));return true}catch(e){return false}}
-try{PH=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PH={}}
+function savePH(){if(VIEWING)return true;try{localStorage.setItem(PKEY,JSON.stringify(PH_IMG_LOCAL?PH:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,{...v,img:undefined}]))));return true}catch(e){return false}}
+try{PH=VIEWING?{}:JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PH={}}
 function regPhoto(id){const p=PH[id];DEF['ph_'+id]={t:'ph_'+id,b:'photo',n:p.n,w:p.w,d:p.d,h:p.h,c:p.c||'#e6e3de',e:p.shape==='flat'?(p.e??100):null,pid:id,mine:1}}
 Object.keys(PH).forEach(regPhoto);
 
@@ -648,7 +650,7 @@ function loop(){requestAnimationFrame(loop);if(ctl.enabled)ctl.update();
 /* ---------- 고르기, 옮기기, 들어가 보기 ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),floorP=new THREE.Plane(V3(0,1,0),0),hv=V3();
 function aim(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ndc,cam)}
-function pick(){for(const h of ray.intersectObjects(itemG.children,true)){let o=h.object,vis=true;while(o&&!o.userData.id){if(!o.visible)vis=false;o=o.parent}if(!o||!vis||!o.visible)continue;
+function pick(){if(VIEWING)return null;for(const h of ray.intersectObjects(itemG.children,true)){let o=h.object,vis=true;while(o&&!o.userData.id){if(!o.visible)vis=false;o=o.parent}if(!o||!vis||!o.visible)continue;
   const it=find(o.userData.id);if(!it||it.lock)continue;if(!it.fix)return it.id;if(!['tray','sysac','panel','down','down3','ceil','cove','line','fan','pendant'].includes(DEF[it.t].b))return null}return null}
 const find=id=>st.items.find(i=>i.id===id);
 const snap=v=>Math.round(v/5)*5,clampX=v=>Math.max(0,Math.min(MAXX,v)),clampZ=v=>Math.max(0,Math.min(MAXZ,v));
@@ -925,7 +927,7 @@ $('#fl').onclick=e=>{const f=e.target.dataset.f;if(!f)return;if(fin)st.rf[fin]=f
 const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#msg').textContent='',4000)};
 let undo=[],last='';
 const snapS=()=>JSON.stringify(st);
-function commit(){const s=snapS();if(s===last)return;undo.push(last);if(undo.length>60)undo.shift();last=s;try{localStorage.setItem(KEY,s)}catch(e){}schedPush()}
+function commit(){if(VIEWING)return;const s=snapS();if(s===last)return;undo.push(last);if(undo.length>60)undo.shift();last=s;try{localStorage.setItem(KEY,s)}catch(e){}schedPush()}
 const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
 function valid(o){if(!o||typeof o!=='object')return false;o.rf=o.rf&&typeof o.rf==='object'?o.rf:{};o.rw=o.rw&&typeof o.rw==='object'?o.rw:{};
  return Array.isArray(o.items)&&FLOORS[o.floor]&&hex(o.wall)&&Object.values(o.rf).every(v=>FLOORS[v])&&Object.values(o.rw).every(hex)
@@ -942,6 +944,30 @@ function cleanFin(o){if(!o||!FLOORS[o.floor]||!hex(o.wall))return null;const f={
 function cleanPhoto(o){if(!o||typeof o.img!=='string'||!o.img.startsWith('data:image/jpeg;base64,')||o.img.length>600000)return null;const num=(v,a,b)=>Number.isFinite(+v)&&+v>=a&&+v<=b;
  if(!num(o.w,1,600)||!num(o.d,1,300)||!num(o.h,1,300))return null;return{n:typeof o.n==='string'?o.n.slice(0,30):'내 가구',w:+o.w,d:+o.d,h:+o.h,shape:o.shape==='flat'?'flat':'box',e:num(o.e,0,250)?+o.e:100,c:hex(o.c)?o.c:'#e6e3de',img:o.img}}
 const finOf=()=>({floor:st.floor,wall:st.wall,rf:st.rf,rw:st.rw,art:st.art,artm:st.artm,lc:st.lc,ld:st.ld,lk:st.lk});
+/* ---------- 구경용 링크: 가구 자리와 마감만 글자로 담아요 (물건 이름·사진·연결 정보는 담지 않아요) ---------- */
+const VROOM=['거실','주방·식당','안방','침실2','침실3','현관','드레스룸','드레스룸2','공용욕실','부부욕실','다용도실','발코니'];
+const vN=v=>Math.round(v*10).toString(36),vP=v=>v+5000,uN=s=>{const n=parseInt(s,36)/10;if(!Number.isFinite(n))throw new Error('num');return n};
+function viewCode(){const f=cleanFin(finOf()),rm=(o,g)=>Object.entries(o).filter(([k])=>VROOM.includes(k)).map(([k,v])=>'-'+g+VROOM.indexOf(k).toString(36)+String(v).replace('#','')).join('');
+ const out=['1',Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5).toString(36),`${f.floor}-${f.wall.slice(1)}${f.art?'-a'+f.art:''}${f.artm?'-m'+f.artm:''}${f.lc?'-c'+f.lc:''}${f.ld?'-d'+f.ld:''}${f.lk?'-k'+f.lk:''}${rm(f.rf,'f')}${rm(f.rw,'w')}`];
+ for(const it of st.items){if(it.fix)continue;const D=DEF[it.t];if(!D)continue;const ph=D.b==='photo',b=ph?{}:D;
+  let s=`${ph?(PH[D.pid]&&PH[D.pid].shape==='flat'?'PF':'PB'):it.t}-${vN(vP(it.x))}-${vN(vP(it.z))}-${vN(it.r)}`;
+  for(const k of['w','d','h','e'])if(it[k]!=null&&it[k]!==b[k])s+='-'+k+vN(it[k]);
+  if(it.c!==b.c)s+='-c'+it.c.slice(1);if(it.mir)s+='-m';if(it.L)s+=`-l${it.L.on?1:0}${vN(it.L.p)}k${it.L.k}`;out.push(s)}
+ out[1]+='-'+(out.length-3);return out.join('_')}
+function viewLoad(code){const p=code.split('_');if(p[0]!=='1'||p.length<3)throw new Error('ver');const[dy,cnt]=p[1].split('-');if(+cnt!==p.length-3)throw new Error('cut');const F=p[2].split('-'),f={floor:F[0],wall:'#'+F[1],rf:{},rw:{}};
+ for(const q of F.slice(2)){const g=q[0],v=q.slice(1);if(g==='a')f.art=v;else if(g==='m')f.artm=v;else if(g==='c')f.lc=v;else if(g==='d')f.ld=v;else if(g==='k')f.lk=+v;
+  else if(g==='f'||g==='w'){const n=VROOM[parseInt(v[0],36)];if(n)f[g==='f'?'rf':'rw'][n]=(g==='w'?'#':'')+v.slice(1)}}
+ const fin=cleanFin(f);if(!fin)throw new Error('fin');const items=[];
+ p.slice(3).forEach((s,i)=>{const a=s.split('-'),ph=a[0]==='PB'||a[0]==='PF',D=ph?{}:DEF[a[0]];if(!D)return;
+  const o={t:a[0],x:uN(a[1])-5000,z:uN(a[2])-5000,r:uN(a[3]),w:D.w,d:D.d,h:D.h,c:D.c,n:D.n||''};if(D.e!=null)o.e=D.e;
+  for(const q of a.slice(4)){const g=q[0],v=q.slice(1);if('wdhe'.includes(g))o[g]=uN(v);else if(g==='c')o.c='#'+v;else if(g==='m')o.mir=1;else if(g==='l'){const m=/^([01])([0-9a-z]+)k(\d+)$/.exec(v);if(m)o.L={on:m[1]==='1',p:uN(m[2]),k:+m[3]}}}
+  if(ph){const id='view'+i;PH[id]={n:'가구',w:o.w,d:o.d,h:o.h,shape:a[0]==='PF'?'flat':'box',e:o.e,c:o.c};regPhoto(id);o.t='ph_'+id}
+  const it=cleanItem(o,'view'+i);if(it)items.push(it)});
+ st={...fin,items};const day=new Date(parseInt(dy,36)*864e5);return Number.isFinite(+day)?`${day.getUTCFullYear()}년 ${day.getUTCMonth()+1}월 ${day.getUTCDate()}일`:''}
+function viewStart(){document.querySelector('.app').classList.add('viewing');$('#viewSec').hidden=false;
+ try{const d=viewLoad(VIEW);if(d)$('#viewD').textContent=d+'에 꾸민 모습이에요.'}catch(e){st=start();$('#viewD').textContent='링크가 중간에 잘려서 가구를 보여 드릴 수 없어요. 링크를 다시 받아 주세요.'}
+ withFixed();buildAll();for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{setView(b.dataset.go);stage.scrollIntoView({behavior:'smooth',block:'start'})}}
+addEventListener('hashchange',()=>{if(VIEWING||/[#&]v=/.test(location.hash))location.reload()});
 $('#bUndo').onclick=()=>{const s=undo.pop();if(!s){msg('더 되돌릴 게 없어요.');return}try{load(s)}catch(e){msg('되돌릴 수 없어요.');return}last=s;try{localStorage.setItem(KEY,s)}catch(e){}msg('되돌렸어요.')};
 $('#bReset').onclick=()=>{const b=$('#bReset');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='한 번 더 누르면 초기화';setTimeout(()=>{b.dataset.sure='';b.textContent='처음 배치로'},3500);return}
  b.dataset.sure='';b.textContent='처음 배치로';st=start();withFixed();buildAll();drawFinish();commit();msg('처음 배치로 돌렸어요. 되돌리기로 되살릴 수 있어요.')};

@@ -19,6 +19,8 @@ rep('</style>',`.modal{position:fixed;inset:0;z-index:50;display:grid;place-item
 rep(/<p class="note" style="margin:0 0 10px" id="shareSt">[^<]*<\/p>\n\s*<div class="row"><button class="chip pri" id="bUpload"[^\n]*\n/.exec(h)[0],
 `<p class="note" style="margin:0 0 10px" id="shareSt">지금은 이 기기에만 저장돼요.</p>
       <div class="row"><button class="chip pri" id="bConn">같이 쓰기 연결</button><button class="chip" id="bFam" hidden>가족 링크 복사</button></div>
+      <div class="row"><button class="chip pri" id="bView">구경용 링크 보내기</button></div>
+      <p class="note" style="margin:0 0 12px">구경용 링크는 지금 꾸민 모습을 보기만 할 수 있어요. 나중에 바꾼 내용은 새 링크를 보내야 보여요. 가족 링크는 배치를 고치고 수유노트도 열 수 있으니 가족에게만 보내세요.</p>
 `);
 const i=h.lastIndexOf('<script src=');const j=h.indexOf('<script src=');
 h=h.slice(0,j)+`<div class="modal" id="connBox" hidden role="dialog" aria-modal="true" aria-labelledby="connH"><div class="card">

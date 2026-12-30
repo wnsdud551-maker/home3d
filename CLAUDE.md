@@ -4,6 +4,9 @@ Static web app (GitHub Pages) for planning the family's new apartment (달성파
 The layout and uploaded photos live in the PRIVATE `feeding-note-data` repo under `home3d/`, reached with the
 same family token as 수유노트 (from the `#c=` family link or the phone's storage) — never put tokens or layout data in this repo.
 
+View-only link (`#v=…`, button 구경용 링크 보내기): the layout is encoded in the link itself (`viewCode`/`viewLoad` in `body1.html`), with no token,
+item names or photos. With `VIEWING` on, never read or write localStorage data or the connection. Keep old links readable: don't rename catalog `t` keys or reorder `VROOM`.
+
 ## Source
 - Edit the files in `src/`, never `index.html` directly: `src/build.js` joins
   `head.html` + `body1.html` + `sync-gh.js` + `body2.html` into `index.html`.

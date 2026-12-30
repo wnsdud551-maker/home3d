@@ -1,8 +1,8 @@
 /* ---------- 시작 ---------- */
-let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
-try{if(saved)load(saved);else throw 0}catch(e){st=start();withFixed();buildAll()}
+let saved=null;try{saved=VIEWING?null:localStorage.getItem(KEY)}catch(e){}
+if(VIEWING)viewStart();else try{if(saved)load(saved);else throw 0}catch(e){st=start();withFixed();buildAll()}
 last=snapS();
-buildLabels();drawCat();drawFinish();resize();setView('all');loop();loadEl.remove();startShared();
+buildLabels();drawCat();drawFinish();resize();setView('all');loop();loadEl.remove();if(!VIEWING)startShared();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{buildLabels();labelG.visible=labelOn&&!eye});
 }
 </script>
