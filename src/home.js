@@ -205,12 +205,13 @@ function frontDoor(G,w,a,b){const{c,t,hor}=w,K=wallKit(G,w),mid=(a+b)/2,o=t/2+30
  for(const y of[24,104,186])put(rod(T1,.95,12,mt('dcl',{color:'#5a5d60',roughness:.4,metalness:.45}),0,0,0,'y',undefined,14),b-4.6,y,sg*(z+.3));K.drop(Q)}
 /* 스위치: 둥근 판 위에 살짝 기운 버튼 두 개 */
 function plateSet(K,s0,s1,y0,y1,h){const m=(s0+s1)/2;for(const k of[-1,1]){K.box(s0,s1,y0,y1,k*h,k*(h+.8),plateM,.5,true);for(const e of[-1,1])K.box(m+(e<0?-2.9:.12),m+(e<0?-.12:2.9),y0+2,y1-2,k*(h+.6),k*(h+1.15),plateM,.25,true)}}
-/* 미닫이 창: 겉틀·벽 테두리·두 레일의 창짝·고무·유리·손잡이. 거실은 큰 짝 하나와 작은 짝 하나 */
-function winSet(G,w,a,b,y0,y1,mull){const{hor,c,t}=w,K=wallKit(G,w),mid=(a+b)/2,o=t/2+25,pa=hor?roomAt(mid,c+o):roomAt(c+o,mid),pb=hor?roomAt(mid,c-o):roomAt(c-o,mid),inn=pa&&pa.f!=='bal'?1:pb&&pb.f!=='bal'?-1:pa?1:-1,h=t/2,T=Math.min(h,7),fw=4.5,gk=gask();
- for(const[p,q]of[[a,a+fw],[b-fw,b]])K.box(p,q,y0,y1,-T,T,frameM,.4);K.box(a+fw,b-fw,y0,y0+fw,-T,T,frameM,.4);K.box(a+fw,b-fw,y1-fw,y1,-T,T,frameM,.4);
- for(const k of(pa&&pb?[-1,1]:[inn])){const n0=k*h,n1=k*(h+1.1),e=5;K.box(a-e,a+.6,y0-e,y1+e,n0,n1,frameM,.35,true);K.box(b-.6,b+e,y0-e,y1+e,n0,n1,frameM,.35,true);K.box(a+.6,b-.6,y1-.6,y1+e,n0,n1,frameM,.35,true);K.box(a+.6,b-.6,y0-e,y0+.6,n0,k*(h+1.6),frameM,.35,true)}
- /* 아래 레일 두 줄 */for(const n of[-2.6,2.6])K.box(a+fw,b-fw,y0+fw,y0+fw+.7,n-.4,n+.4,alu(),.1,true);
- const A=a+fw-.6,E=b-fw+.6,L=E-A,f=mull>2?.63:.5,ov=2.6,Y0=y0+fw+.3,Y1=y1-fw+.4,sw=4.8,sash=(p,q,n)=>{const d=1.9;for(const[i,j]of[[p,p+sw],[q-sw,q]])K.box(i,j,Y0,Y1,n-d,n+d,frameM,.45);K.box(p+sw,q-sw,Y0,Y0+sw+1,n-d,n+d,frameM,.45);K.box(p+sw,q-sw,Y1-sw,Y1,n-d,n+d,frameM,.45);
-  const i=p+sw-.05,j=q-sw+.05,u=Y0+sw+.95,v=Y1-sw+.05;K.box(i,i+.5,u,v,n-1.2,n+1.2,gk,.01,true);K.box(j-.5,j,u,v,n-1.2,n+1.2,gk,.01,true);K.box(i,j,u,u+.5,n-1.2,n+1.2,gk,.01,true);K.box(i,j,v-.5,v,n-1.2,n+1.2,gk,.01,true);K.box(i,j,u,v,n-.7,n+.7,glassM,.01,true)};
+/* 미닫이 창: 겉틀·벽 테두리·두 레일의 창짝·고무·유리·손잡이. 거실은 큰 짝 하나와 작은 짝 하나.
+   y0 이 0이면 바닥까지 내려오는 발코니 샷시: 아래 테두리가 없고 문턱이 낮아요 */
+function winSet(G,w,a,b,y0,y1,mull){const{hor,c,t}=w,K=wallKit(G,w),mid=(a+b)/2,o=t/2+25,pa=hor?roomAt(mid,c+o):roomAt(c+o,mid),pb=hor?roomAt(mid,c-o):roomAt(c-o,mid),inn=pa&&pa.f!=='bal'?1:pb&&pb.f!=='bal'?-1:pa?1:-1,h=t/2,T=Math.min(h,7),fw=4.5,gk=gask(),fl=y0<5,fb=fl?2.6:fw;
+ for(const[p,q]of[[a,a+fw],[b-fw,b]])K.box(p,q,y0,y1,-T,T,frameM,.4);K.box(a+fw,b-fw,y0,y0+fb,-T,T,frameM,.4);K.box(a+fw,b-fw,y1-fw,y1,-T,T,frameM,.4);
+ for(const k of(pa&&pb?[-1,1]:[inn])){const n0=k*h,n1=k*(h+(fl?1.6:1.1)),e=5,yb=fl?0:y0-e;K.box(a-e,a+.6,yb,y1+e,n0,n1,frameM,.35,true);K.box(b-.6,b+e,yb,y1+e,n0,n1,frameM,.35,true);K.box(a+.6,b-.6,y1-.6,y1+e,n0,n1,frameM,.35,true);if(!fl)K.box(a+.6,b-.6,y0-e,y0+.6,n0,k*(h+1.6),frameM,.35,true)}
+ /* 아래 레일 두 줄 */for(const n of[-2.6,2.6])K.box(a+fw,b-fw,y0+fb,y0+fb+.7,n-.4,n+.4,alu(),.1,true);
+ const A=a+fw-.6,E=b-fw+.6,L=E-A,f=mull>2?.63:.5,sw=fl?6:4.8,rb=fl?9:sw+1,ov=fl?3.2:2.6,Y0=y0+fb+.3,Y1=y1-fw+.4,sash=(p,q,n)=>{const d=1.9;for(const[i,j]of[[p,p+sw],[q-sw,q]])K.box(i,j,Y0,Y1,n-d,n+d,frameM,.45);K.box(p+sw,q-sw,Y0,Y0+rb,n-d,n+d,frameM,.45);K.box(p+sw,q-sw,Y1-sw,Y1,n-d,n+d,frameM,.45);
+  const i=p+sw-.05,j=q-sw+.05,u=Y0+rb-.05,v=Y1-sw+.05;K.box(i,i+.5,u,v,n-1.2,n+1.2,gk,.01,true);K.box(j-.5,j,u,v,n-1.2,n+1.2,gk,.01,true);K.box(i,j,u,u+.5,n-1.2,n+1.2,gk,.01,true);K.box(i,j,v-.5,v,n-1.2,n+1.2,gk,.01,true);K.box(i,j,u,v,n-.7,n+.7,glassM,.01,true)};
  sash(A,A+L*f+ov,-inn*2.5);sash(A+L*f-ov,E,inn*2.5);
  /* 손잡이: 작은 짝 바깥쪽 */const hy=Y0+(Y1-Y0)*(mull>2?.42:.45),hs=E-sw/2,n0=inn*4.3;K.box(hs-1.3,hs+1.3,hy-8,hy+8,n0,inn*5.2,frameM,.4,true);K.box(hs-.9,hs+.9,hy-7,hy+4.5,inn*5.8,inn*7,frameM,.5,true);K.box(hs-.8,hs+.8,hy+2.6,hy+4.4,n0,inn*6.4,frameM,.4,true)}

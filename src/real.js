@@ -75,8 +75,8 @@ const fr=v=>v-Math.floor(v);function r2(i,p){const k=(i&~15)+PERM[p%12][i&15];re
 let rs=1;const rr=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
 
 /* 바깥으로 난 창 */
-const PORTS=[];for(const w of WALLS)for(const [a,b,k] of w.ops){if(k!=='w'&&k!=='l')continue;const m=(a+b)/2,o=w.t/2+4,pa=w.hor?roomAt(m,w.c+o):roomAt(w.c+o,m),pb=w.hor?roomAt(m,w.c-o):roomAt(w.c-o,m);if(!!pa===!!pb)continue;
- const y0=k==='l'?45:90,y1=k==='l'?215:210,s=pa?1:-1,r=pa||pb;PORTS.push({hor:w.hor,c:cm(w.c),a:cm(a+5),b:cm(b-5),y0:cm(y0+5),y1:cm(y1-5),s,k:r.k,A:cm(b-a-10)*cm(y1-y0-10),x:cm(w.hor?m:w.c),z:cm(w.hor?w.c:m)})}
+const PORTS=[];for(const w of WALLS)for(const [a,b,k] of w.ops){if(k!=='w'&&k!=='l'&&k!=='s')continue;const m=(a+b)/2,o=w.t/2+4,pa=w.hor?roomAt(m,w.c+o):roomAt(w.c+o,m),pb=w.hor?roomAt(m,w.c-o):roomAt(w.c-o,m);if(!!pa===!!pb)continue;
+ const y0=k==='s'?0:k==='l'?45:90,y1=k==='w'?210:215,s=pa?1:-1,r=pa||pb;PORTS.push({hor:w.hor,c:cm(w.c),a:cm(a+5),b:cm(b-5),y0:cm(y0+5),y1:cm(y1-5),s,k:r.k,A:cm(b-a-10)*cm(y1-y0-10),x:cm(w.hor?m:w.c),z:cm(w.hor?w.c:m)})}
 const nearRoom=(r,k)=>r===k||(r==='안방 발코니'&&(k==='안방'||k==='드레스룸2'))||(r==='실외기실'&&k==='드레스룸2')||(r==='다용도실'&&k==='주방·식당');
 const texAvg=t=>{if(t.userData.avg)return t.userData.avg;let c=new THREE.Color(.75,.75,.75);try{const im=t.image;if(im&&im.width){const q=document.createElement('canvas');q.width=q.height=1;const x=q.getContext('2d');x.drawImage(im,0,0,1,1);const d=x.getImageData(0,0,1,1).data;c.setRGB(d[0]/255,d[1]/255,d[2]/255).convertSRGBToLinear()}}catch(e){}return t.userData.avg=c};
 
@@ -169,7 +169,7 @@ const offReal=e=>{console.warn('real',e);RL.ok=false;R.setRenderTarget(null);sce
 
 /* 벽 속인지 (벽 속에 든 꼭짓점은 까맣게 나오니 옆 꼭짓점의 빛을 빌려요) */
 const SOL=[];for(const w of WALLS){const h=w.t/2-.3,sg=(a,b,y0,y1)=>{if(b-a>1)SOL.push(w.hor?[a,b,y0,y1,w.c-h,w.c+h]:[w.c-h,w.c+h,y0,y1,a,b])};let s=w.s0-w.t/2;
- for(const[a,b,k]of[...w.ops].sort((p,q)=>p[0]-q[0])){sg(s,a,0,H);if(k==='d'||k==='e')sg(a,b,215,H);if(k==='w'){sg(a,b,0,90);sg(a,b,210,H)}if(k==='l'){sg(a,b,0,45);sg(a,b,215,H)}s=b}sg(s,w.s1+w.t/2,0,H)}
+ for(const[a,b,k]of[...w.ops].sort((p,q)=>p[0]-q[0])){sg(s,a,0,H);if(k==='d'||k==='e'||k==='s')sg(a,b,215,H);if(k==='w'){sg(a,b,0,90);sg(a,b,210,H)}if(k==='l'){sg(a,b,0,45);sg(a,b,215,H)}s=b}sg(s,w.s1+w.t/2,0,H)}
 const inWall=(x,y,z,top)=>{x*=100;y*=100;z*=100;if(y>top)return false;for(const s of SOL)if(x>s[0]&&x<s[1]&&y>=s[2]-.5&&y<s[3]&&z>s[4]&&z<s[5])return true;return false};
 /* 겹치는 꼭짓점 합치기 */
 function weld(g,a,b){const p=g.attributes.position.array,n=g.attributes.normal.array,uv=g.attributes.uv&&g.attributes.uv.array,ix=g.index&&g.index.array,P=[],N=[],U=[],I=new Array(b-a);let c=0;
