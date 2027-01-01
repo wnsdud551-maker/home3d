@@ -746,7 +746,7 @@ stage.addEventListener('pointerdown',e=>{if(e.target!==cv||!e.isPrimary)return;a
  if(id&&id===selId){if(ray.ray.intersectPlane(floorP,hv)){const it=find(id);drag={it,ox:it.x-hv.x*100,oz:it.z-hv.z*100,moved:false,pid:e.pointerId};ctl.enabled=false}}},true);
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;aim(e);if(!ray.ray.intersectPlane(floorP,hv))return;const it=drag.it;
  const nx=clampX(snap(hv.x*100+drag.ox)),nz=clampZ(snap(hv.z*100+drag.oz));if(nx===drag.lx&&nz===drag.lz)return;drag.lx=nx;drag.lz=nz;
- it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));g.updateMatrixWorld();if(it.r!==r0){if(DEF[it.t].b==='sofaL')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
+ it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));g.updateMatrixWorld();if(it.r!==r0){if(DEF[it.t].b==='sofaL'||DEF[it.t].b==='swing')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
 /* 벽 가까이(15cm) 오면 착 붙고, 더 끌면 떨어져요. 벽걸이 TV·아트월·거울은 벽 쪽으로 돌아서 붙고, 냉장고·세탁기는 냉장고장 칸에 쏙 들어가요 */
 const FACES=[];for(const w of WALLS){const lo=w.s0-w.t/2,hi=w.s1+w.t/2,cuts=w.ops.filter(o=>o[2]!=='w').map(o=>[o[0],o[1]]).sort((a,b)=>a[0]-b[0]);let s=lo;const segs=[];
  for(const[a,b]of cuts){if(a>s)segs.push([s,a]);s=Math.max(s,b)}if(hi>s)segs.push([s,hi]);for(const[a,b]of segs)for(const sd of[1,-1])FACES.push({ax:w.hor?'z':'x',pos:w.c+sd*w.t/2,sd,lo:a,hi:b})}
@@ -1251,8 +1251,8 @@ Object.assign(B,{
   soft(g,cw-2,17,d-23,F,X,40.3,zb+22+(d-23)/2,{...SEAT,seam:[['y',1],['y',-1]],sm:S,sn:60});soft(g,cw-2.4,h-41,18,F,X,42+(h-44)/2,zb+20,{...BACK,seam:[['z',1]],sm:S}).rotation.x=-.11;
   soft(g,w-2,h-34,11,F,0,30+(h-34)/2,zb+6,{puff:.5,r:4,wr:.15,seam:[['z',-1]],sm:S});soft(g,18,54,md,F,s*(-w/2+9),36,zb+md/2,{puff:1,r:4.4,wr:.3,seam:[['z',1],['x',-s]],sm:S})},
  /* 스윙 소파 두 가지. 치수는 상품 그림: 자코모 311×208×93(앉는 높이 40, 깊이 59·89, 깊은 쪽 등받이 54~80), 에싸 310×210×94(앉는 높이 42, 다리 16.5).
-    u=카우치(긴 쪽)가 +, 반대로 놓으면 s만 뒤집어요. 자코모는 카우치가 앞에서 볼 때 왼쪽, 에싸는 오른쪽 */
- swing(g,{w,d,h,c,t,mir}){const J=t!=='swingE',s=(J?-1:1)*(mir?-1:1),F=J?hide(c):fab(c),S=J?hide(tone(c,.8)):fab(tone(c,.86)),W=w/2,D=d/2,zb=-D,cw=w*(J?.354:.342),md=d*(J?.587:.57),leg=J?12:16.5,bh=J?10:7.5,sy=J?40:42,by=leg+bh,ch=sy-by-1.2,ar=J?50:46,pl=J?-W+.5:-W+20,
+    u=카우치(긴 쪽)가 +, 반대로 놓으면 s만 뒤집어요. 옆벽에 붙이면 카우치가 늘 창가 쪽(sofaSide), 창을 등지거나 마주 보면 상품 사진대로 자코모는 왼쪽, 에싸는 오른쪽 */
+ swing(g,{w,d,h,c,r,t,mir}){const J=t!=='swingE',s=Math.abs(Math.sin((r||0)*Math.PI/180))>.01?sofaSide(r,mir):(J?-1:1)*(mir?-1:1),F=J?hide(c):fab(c),S=J?hide(tone(c,.8)):fab(tone(c,.86)),W=w/2,D=d/2,zb=-D,cw=w*(J?.354:.342),md=d*(J?.587:.57),leg=J?12:16.5,bh=J?10:7.5,sy=J?40:42,by=leg+bh,ch=sy-by-1.2,ar=J?50:46,pl=J?-W+.5:-W+20,
    steel=J?mt('swSt',{color:'#b9bcbe',metalness:.9,roughness:.24}):mt('swBk',{color:'#17181a',metalness:.5,roughness:.42}),
    P=(x0,x1,z0,z1,y0,hh,o)=>soft(g,x1-x0,hh,z1-z0,F,s*(x0+x1)/2,y0+hh/2,(z0+z1)/2,{sm:S,...o}),
    base=(x0,x1,z0,z1)=>P(x0,x1,z0,z1,leg,bh,{puff:0,r:J?4.2:3.4,wr:0,q:9,ny:5,f:v=>{if(v.y<0){const k=1+v.y/bh*.09;v.x*=k;v.z*=k}}}),
@@ -1274,7 +1274,7 @@ Object.assign(B,{
   const pad=(x,y,z,pw,ph,pd,rx,rz,sm)=>{const m=soft(g,pw,ph,pd,F,s*x,y,z,{puff:J?1.6:2.4,r:J?4:5.4,wr:.4,sc:18,sm:S,sn:60,seam:sm,f:v=>{const k=rx?-v.z/pd:-s*v.x/pw;v.y*=1-.26*(k+.5)}});m.rotation.set(rx,0,rz);return m};
   const a1=J?.78:.66,dp=J?40:42,ph=J?16:15;pad(cu+cw/2,by+dp/2*Math.sin(a1)+ph/2*Math.cos(a1)-1,zb+1+dp/2*Math.cos(a1)+ph/2*Math.sin(a1)*.5,cw-3,ph,dp,a1,0,[['y',.75,.24],['y',-.75,.2]]);
   if(J){const a=.36,x=-W+ar/2*Math.cos(a)+2.4;pad(x,by+ar/2*Math.sin(a)+7*Math.cos(a)-.6,zb+md/2+1,ar,15,md-5,0,-s*a,[['y',.75,.24],['y',-.75,.2]])}
-  else{const a=.13,x=-W+ar/2+.6;pad(x,sy+8.2,zb+12+41,ar,13,82,0,-s*a,[['y',.5,.26]]);RAD=.6;bx(g,9,sy-by+1,26,steel,s*(-W+17),by+(sy-by)/2,zb+52,.4);bx(g,16,1.6,26,steel,s*(-W+22),by-1,zb+52,.4,true);RAD=1.2}
+  else{const a=.13,x=-W+ar/2+.6;pad(x,sy+8.2,zb+12+41,ar,13,82,0,-s*a,[['y',.5,.26]]);RAD=.6;for(const k of[-17,17])bx(g,1.6,sy-by+3,3.6,steel,s*(-W+20.5),by+(sy-by)/2+.5,zb+52+k,.4,true);RAD=1.2}
   /* 다리 */
   const lg=(x,z,ox,oz)=>{const X=s*x,O=s*ox;if(J){for(const k of[-1,1])rodTo(g,.55,[X+O*3.4,0.1,z+oz*3.4],[X+(oz?k*2.4:0),leg+1,z+k*1.2],steel,.7,8);RAD=.3;bx(g,8,.8,6,steel,X,leg+.1,z,.3,true);RAD=1.2}
     else{rodTo(g,.75,[X+O*2.2,.05,z+oz*2.2],[X,leg-1.2,z],steel,1.35,10);RAD=.5;bx(g,2.6,1.6,15,steel,X,leg-.2,z-oz*5,.3,true);RAD=1.2}};
@@ -2015,7 +2015,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();ch
 addEventListener('online',()=>sync());
 
 /* ---------- 새 버전이 나오면 다시 불러오기 ---------- */
-const APP_VERSION='20270101035904';
+const APP_VERSION='20270101041753';
 async function checkUpdate(){if(drag||APP_VERSION==='0')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_VERSION&&!drag){let tried=null;try{tried=sessionStorage.getItem('home3d-reload')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('home3d-reload',j.v)}catch(e){}location.reload()}}catch(e){}}
 

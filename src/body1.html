@@ -507,7 +507,7 @@ stage.addEventListener('pointerdown',e=>{if(e.target!==cv||!e.isPrimary)return;a
  if(id&&id===selId){if(ray.ray.intersectPlane(floorP,hv)){const it=find(id);drag={it,ox:it.x-hv.x*100,oz:it.z-hv.z*100,moved:false,pid:e.pointerId};ctl.enabled=false}}},true);
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;aim(e);if(!ray.ray.intersectPlane(floorP,hv))return;const it=drag.it;
  const nx=clampX(snap(hv.x*100+drag.ox)),nz=clampZ(snap(hv.z*100+drag.oz));if(nx===drag.lx&&nz===drag.lz)return;drag.lx=nx;drag.lz=nz;
- it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));g.updateMatrixWorld();if(it.r!==r0){if(DEF[it.t].b==='sofaL')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
+ it.x=nx;it.z=nz;const r0=it.r,e0=it.e;snapItem(it);if(it.e!==e0){buildItem(it);dirty=true}const g=groups.get(it.id);g.position.set(cm(it.x),0,cm(it.z));g.updateMatrixWorld();if(it.r!==r0){if(DEF[it.t].b==='sofaL'||DEF[it.t].b==='swing')buildItem(it);else g.rotation.y=it.r*Math.PI/180}drag.moved=true;dirty=true});
 /* 벽 가까이(15cm) 오면 착 붙고, 더 끌면 떨어져요. 벽걸이 TV·아트월·거울은 벽 쪽으로 돌아서 붙고, 냉장고·세탁기는 냉장고장 칸에 쏙 들어가요 */
 const FACES=[];for(const w of WALLS){const lo=w.s0-w.t/2,hi=w.s1+w.t/2,cuts=w.ops.filter(o=>o[2]!=='w').map(o=>[o[0],o[1]]).sort((a,b)=>a[0]-b[0]);let s=lo;const segs=[];
  for(const[a,b]of cuts){if(a>s)segs.push([s,a]);s=Math.max(s,b)}if(hi>s)segs.push([s,hi]);for(const[a,b]of segs)for(const sd of[1,-1])FACES.push({ax:w.hor?'z':'x',pos:w.c+sd*w.t/2,sd,lo:a,hi:b})}
