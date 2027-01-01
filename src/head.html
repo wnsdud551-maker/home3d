@@ -30,6 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 .walk .chip{flex:none}
 .ibar{top:64px;left:12px;align-items:center;flex-wrap:nowrap;max-width:calc(100% - 24px);overflow-x:auto}
 .ibar b{flex:none;font-size:14px;padding:0 8px;white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.icol{display:flex;gap:6px;flex:none}.icol[hidden]{display:none}.icol .chip{display:inline-flex;align-items:center;gap:6px}.icol i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}.icol u{text-decoration:none;pointer-events:none}.icol .chip[aria-pressed=false] u{display:none}
 .ibar .chip{flex:none}.ibar .del{color:#b42318}
 .stage.night .ibar b{color:#e8edf3}
 @keyframes flash{0%{background:#fff4c2}100%{background:transparent}}.flash{animation:flash 1.2s ease-out}
@@ -101,6 +102,7 @@ details summary{cursor:pointer;font-size:14px;color:var(--mut);padding:6px 0}
     <div class="bar views" id="backBar" hidden role="toolbar" aria-label="보는 위치"><button class="chip" id="bOut">← 전체</button><button class="chip" data-room="living">거실</button><button class="chip" data-room="kitchen">주방</button><button class="chip" data-room="master">안방</button><button class="chip" data-room="room2">침실2</button><button class="chip" data-room="room3">침실3</button><button class="chip" data-room="entry">현관</button></div>
     <div class="bar ibar" id="ibar" hidden role="toolbar" aria-label="고른 물건">
       <b id="iName"></b>
+      <span class="icol" id="iCol" hidden></span>
       <button class="chip" id="iRL" aria-label="왼쪽으로 90도 돌리기">↺ 90°</button>
       <button class="chip" id="iRR" aria-label="오른쪽으로 90도 돌리기">↻ 90°</button>
       <button class="chip" id="iR15" aria-label="15도 돌리기">↻ 15°</button>

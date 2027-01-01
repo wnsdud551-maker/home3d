@@ -58,6 +58,9 @@ function books(g,L,ry=0){const n=BKT.length+1,V=[],N=[],U=[],I=[];for(const[x0,t
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(V,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));G.setIndex(I);const m=new THREE.Mesh(G,bookM());m.rotation.y=ry;m.castShadow=m.receiveShadow=true;g.add(m);return m}
 function bookLine(rn,x0,x1,hm,dm,z,y,L,k0=0){let x=x0,k=k0;while(x<x1-1.2){const t=Math.min(x1-x,1.3+rn()*2.1),h=hm*(.68+.3*rn());L.push([x,t-.06,h,Math.min(dm,h*.72),z-rn()*.8,y,k+=1+Math.floor(rn()*3)]);x+=t}return k}
 
+/* 천연 소가죽: 크기가 제각각인 알갱이와 그 사이 골 */
+const hideT=()=>DT.hide||(DT.hide=(()=>{const n=44,r=rnd(771),X=[],Y=[];for(let i=0;i<5;i++)r();for(let i=0;i<n*n;i++){X.push(r());Y.push(r())}const lo=spk(72,6,6);return sheet(512,512,.2,.2,(u,v)=>{const x=u*n,y=v*n,a=Math.floor(x),b=Math.floor(y);let p=9,q=9;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const k=((b+j+n)%n)*n+(a+i+n)%n,dx=a+i+X[k]-x,dy=b+j+Y[k]-y,e=dx*dx+dy*dy;if(e<p){q=p;p=e}else if(e<q)q=e}const g=Math.min(1,(Math.sqrt(q)-Math.sqrt(p))*3.2);return .8+.16*g*(2-g)+.05*(lo(u,v)-.5)})})()),
+ hide=c=>MT['hide'+c]||mt('hide'+c,{color:new THREE.Color(c).multiplyScalar(1.1),roughness:.43,map:hideT(),bumpMap:hideT(),bumpScale:.0009,envMapIntensity:.7});
 const sofaBase=(g,w,d,x,z,F)=>{RAD=2.4;bx(g,w,22,d,F,x,20,z,.95);RAD=1.2},sofaLeg=(g,P)=>{for(const[x,z]of P)rod(g,1.3,9,legM(),x,4.5,z,'y',1.9)};
 const SEAT={puff:3.4,r:4.6,wr:.55},BACK={puff:3.2,r:6.5,wr:1,sc:13};
 Object.assign(B,{
@@ -69,6 +72,38 @@ Object.assign(B,{
   for(let i=0;i<n;i++){const x=ox-(L-1)/2+u*(i+.5);soft(g,u-.5,17,md-22,F,x,40.3,zb+md/2+11,{...SEAT,seam:[['y',1],['y',-1]],sm:S});soft(g,u-.7,h-41,18,F,x,42+(h-44)/2,zb+20,{...BACK,seam:[['z',1]],sm:S}).rotation.x=-.11}
   soft(g,cw-2,17,d-23,F,X,40.3,zb+22+(d-23)/2,{...SEAT,seam:[['y',1],['y',-1]],sm:S,sn:60});soft(g,cw-2.4,h-41,18,F,X,42+(h-44)/2,zb+20,{...BACK,seam:[['z',1]],sm:S}).rotation.x=-.11;
   soft(g,w-2,h-34,11,F,0,30+(h-34)/2,zb+6,{puff:.5,r:4,wr:.15,seam:[['z',-1]],sm:S});soft(g,18,54,md,F,s*(-w/2+9),36,zb+md/2,{puff:1,r:4.4,wr:.3,seam:[['z',1],['x',-s]],sm:S})},
+ /* 스윙 소파 두 가지. 치수는 상품 그림: 자코모 311×208×93(앉는 높이 40, 깊이 59·89, 깊은 쪽 등받이 54~80), 에싸 310×210×94(앉는 높이 42, 다리 16.5).
+    u=카우치(긴 쪽)가 +, 반대로 놓으면 s만 뒤집어요. 자코모는 카우치가 앞에서 볼 때 왼쪽, 에싸는 오른쪽 */
+ swing(g,{w,d,h,c,t,mir}){const J=t!=='swingE',s=(J?-1:1)*(mir?-1:1),F=J?hide(c):fab(c),S=J?hide(tone(c,.8)):fab(tone(c,.86)),W=w/2,D=d/2,zb=-D,cw=w*(J?.354:.342),md=d*(J?.587:.57),leg=J?12:16.5,bh=J?10:7.5,sy=J?40:42,by=leg+bh,ch=sy-by-1.2,ar=J?50:46,pl=J?-W+.5:-W+20,
+   steel=J?mt('swSt',{color:'#b9bcbe',metalness:.9,roughness:.24}):mt('swBk',{color:'#17181a',metalness:.5,roughness:.42}),
+   P=(x0,x1,z0,z1,y0,hh,o)=>soft(g,x1-x0,hh,z1-z0,F,s*(x0+x1)/2,y0+hh/2,(z0+z1)/2,{sm:S,...o}),
+   base=(x0,x1,z0,z1)=>P(x0,x1,z0,z1,leg,bh,{puff:0,r:J?4.2:3.4,wr:0,q:9,ny:5,f:v=>{if(v.y<0){const k=1+v.y/bh*.09;v.x*=k;v.z*=k}}}),
+   seat={puff:J?2.2:2.8,r:J?4.2:5.5,wr:J?.45:.6,sc:20,seam:[['y',.8,.36]],sn:88};
+  const cu=W-cw,mf=zb+md;base(cu+.4,W-.5,zb+.5,D-.5);base(pl,cu-.4,zb+.5,mf-.5);
+  /* 방석: 긴 쪽은 앞뒤 둘, 나머지는 두 사람 자리 */
+  const c0=zb+(J?33:36),cs=c0+(D-c0)*.42,m0=-W+(J?ar-2:22),mm=(m0+cu)/2;if(J){P(cu+.5,W-1,cs+.2,D-1,by,ch,seat);P(cu+.5,W-1,c0,cs-.2,by,ch,seat)}else P(cu+.5,W-1,c0,D-1,by,ch,seat);
+  P(m0,mm-.15,zb+6,mf-1,by,ch,seat);P(mm+.15,cu-.5,zb+6,mf-1,by,ch,seat);
+  /* 등받이: 아래가 도톰하고 머리 받침에서 한 번 접힌 모양. 밑변 앞쪽을 축으로 뒤로 눕혀요 */
+  const back=(x,z,ry,bw,ti)=>{const q=new THREE.Group(),y0=sy-3,L=(h-y0)/Math.cos(ti)-(J?.7:1.7),th=J?15:19,y1=J?.1:.06;q.position.set(cm(s*x),cm(y0),cm(z));q.rotation.order='YXZ';q.rotation.set(-ti,ry,0);g.add(q);
+    soft(q,bw,L,th,F,0,L/2,-th/2,{puff:J?2:3.4,r:J?4:6,wr:J?.35:.55,sc:17,ny:22,q:3.6,sm:S,seam:J?[['z',.8,.3],['z',-.8,.26]]:[['z',-.35,.3]],sn:72,f:v=>{const k=v.y/L+.5,e=Math.abs(v.x)/bw*2,a=(k-.5-y1)*L;
+      v.z=-th/2+(v.z+th/2)*(1-(J?.42:.34)*k*k)+(v.z<0?0:0);if(v.z>0){if(J)v.z-=2.1*Math.exp(-a*a/3.2)*(1-Math.pow(e,8));else v.z-=(1.3*Math.exp(-a*a/9)+2.2*Math.exp(-(a*a+v.x*v.x*.35)/26))*(1-Math.pow(e,6))}
+      /* 살짝 앞으로 굽은 머리 쪽 */v.z+=(J?3.2:1.6)*Math.max(0,k-.45)*Math.max(0,k-.45)*4}});
+    if(J){RAD=.4;bx(q,7,1.1,2.6,steel,0,2.6,1.4,.3,true);RAD=1.2}};
+  const bw=J?70:72,mc_=(m0+cu)/2,hw=(cu-m0)/2;
+  back(mc_+hw/2-(J?1:0),mf-(J?89:82),0,bw,J?.25:.2);back(mc_-hw/2+(J?0:2),mf-(J?59:82),0,bw,J?.25:.2);
+  back(cu+(J?66:68),zb+d*(J?.56:.56),-s*Math.PI/2,bw,J?.25:.2);
+  /* 카우치 뒤 낮은 등받이, 바깥쪽 팔걸이: 안쪽은 낮고 바깥쪽이 들려요 */
+  const pad=(x,y,z,pw,ph,pd,rx,rz,sm)=>{const m=soft(g,pw,ph,pd,F,s*x,y,z,{puff:J?1.6:2.4,r:J?4:5.4,wr:.4,sc:18,sm:S,sn:60,seam:sm,f:v=>{const k=rx?-v.z/pd:-s*v.x/pw;v.y*=1-.26*(k+.5)}});m.rotation.set(rx,0,rz);return m};
+  const a1=J?.78:.66,dp=J?40:42,ph=J?16:15;pad(cu+cw/2,by+dp/2*Math.sin(a1)+ph/2*Math.cos(a1)-1,zb+1+dp/2*Math.cos(a1)+ph/2*Math.sin(a1)*.5,cw-3,ph,dp,a1,0,[['y',.75,.24],['y',-.75,.2]]);
+  if(J){const a=.36,x=-W+ar/2*Math.cos(a)+2.4;pad(x,by+ar/2*Math.sin(a)+7*Math.cos(a)-.6,zb+md/2+1,ar,15,md-5,0,-s*a,[['y',.75,.24],['y',-.75,.2]])}
+  else{const a=.13,x=-W+ar/2+.6;pad(x,sy+8.2,zb+12+41,ar,13,82,0,-s*a,[['y',.5,.26]]);RAD=.6;bx(g,9,sy-by+1,26,steel,s*(-W+17),by+(sy-by)/2,zb+52,.4);bx(g,16,1.6,26,steel,s*(-W+22),by-1,zb+52,.4,true);RAD=1.2}
+  /* 다리 */
+  const lg=(x,z,ox,oz)=>{const X=s*x,O=s*ox;if(J){for(const k of[-1,1])rodTo(g,.55,[X+O*3.4,0.1,z+oz*3.4],[X+(oz?k*2.4:0),leg+1,z+k*1.2],steel,.7,8);RAD=.3;bx(g,8,.8,6,steel,X,leg+.1,z,.3,true);RAD=1.2}
+    else{rodTo(g,.75,[X+O*2.2,.05,z+oz*2.2],[X,leg-1.2,z],steel,1.35,10);RAD=.5;bx(g,2.6,1.6,15,steel,X,leg-.2,z-oz*5,.3,true);RAD=1.2}};
+  const e=J?13:10;lg(W-e,D-e,1,1);lg(cu+e,D-e,-1,1);lg(W-e,zb+e,1,-1);lg(cu+6,zb+e,0,-1);lg(cu-8,mf-e,1,1);lg(pl+e+(J?4:0),mf-e,-1,1);lg(pl+e+(J?4:0),zb+e,-1,-1);
+  /* 자코모에 딸려 오는 같은 가죽 쿠션 두 개 */
+  if(J){const pw=(x,y,z,rx,ry,rz)=>{const m=soft(g,44,8,42,F,s*x,y,z,{puff:3.4,both:1,r:3.6,wr:1.3,sc:13,pinch:.5,sm:S,seam:[['y',0,.3]],sn:52});m.rotation.set(rx,ry,rz);return m};
+   pw(m0+25,sy+5.6,mf-27,.06,s*.3,-s*.1);pw(cu+36,sy+5,D-36,0,s*.5,0)}},
  bed(g,{w,d,h,c}){const zb=-d/2,F=mat(c,.6),dk=tone(c,.55),mw=w-7,m0=zb+6,m1=d/2-4,ml=m1-m0,sh=cot('#f6f4f0'),sl=cot('#e2ded6');
   RAD=2;bx(g,w,h-6,5,F,0,6+(h-6)/2,zb+2.5,.6);RAD=1;for(const s of[-1,1])bx(g,3.2,20,d-6,F,s*(w/2-1.6),22,3,.6);bx(g,w,20,3.2,F,0,22,d/2-1.6,.6);RAD=1.2;flat(g,-w/2+3,w/2-3,26,28,m0-1,m1+1,dk,.8);
   for(const s of[-1,1]){rod(g,2,12.5,dk,s*(w/2-6),6,d/2-7,'y',2.6);rod(g,2.4,8,dk,s*(w/2-4),4,zb+2.6)}
