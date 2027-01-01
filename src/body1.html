@@ -136,7 +136,7 @@ const CAT=[
  {hide:1,t:'mirror',b:'mirror',n:'전신 거울',w:60,d:3,h:170,c:'#2f3438'}]],
 ['내 사진',[]]
 ];
-const DEF={};CAT.forEach(([,l])=>l.forEach(d=>DEF[d.t]=d));
+/*THUMBS*/const DEF={};CAT.forEach(([,l])=>l.forEach(d=>DEF[d.t]=d));
 DEF.tray={t:'tray',b:'tray',n:'거실 우물천장',w:430,d:420,h:10,c:'#f6f6f3'};DEF.tall={t:'tall',b:'tall',n:'키큰장',w:60,d:65,h:230,c:'#d2d1cd'};DEF.syscl={t:'syscl',b:'syscl',n:'시스템 선반',w:120,d:50,h:225,c:'#efeeea'};DEF.slide={t:'slide',b:'slide',n:'슬라이딩 도어',w:160,d:8,h:230,c:'#3a3d41'};DEF.vanityB={t:'vanityB',b:'vanityB',n:'붙박이 화장대',w:110,d:45,h:230,c:'#f1f0ec'};
 /* 내 사진으로 만든 가구: 사진은 이 기기에만 저장 */
 /* 구경용 링크(#v=…)로 열었으면 보기만: 이 기기의 배치·사진·연결을 읽지도 쓰지도 않아요 */
@@ -704,7 +704,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const PTAB=CAT.length-1;
 function drawCat(){$('#tabs').innerHTML=CAT.map(([g],i)=>`<button class="chip" role="tab" data-tab="${i}" aria-pressed="${i===tab}" aria-selected="${i===tab}">${g}</button>`).join('');
  const list=tab===PTAB?Object.keys(PH).map(id=>DEF['ph_'+id]):CAT[tab][1].filter(d=>!d.hide);
- let html=list.map(d=>`<div class="addw"><button class="add" data-t="${d.t}">${d.mine&&PH[d.pid].img?`<img src="${PH[d.pid].img}" alt="">`:''}<b>${esc(d.n)}</b><span>${d.w}×${d.d}${d.L?'':' · 높이 '+d.h}</span></button>${d.mine?`<button class="x" data-delph="${d.pid}" aria-label="${esc(d.n)} 사진 지우기">×</button>`:''}</div>`).join('');
+ let html=list.map(d=>`<div class="addw"><button class="add" data-t="${d.t}">${d.mine?PH[d.pid].img?`<img src="${PH[d.pid].img}" alt="">`:'':THUMB[d.t]?`<img src="data:image/webp;base64,${THUMB[d.t]}" alt="">`:''}<span class="tx"><b>${esc(d.n)}</b><span>${d.w}×${d.d}${d.L?'':' · 높이 '+d.h}</span></span></button>${d.mine?`<button class="x" data-delph="${d.pid}" aria-label="${esc(d.n)} 사진 지우기">×</button>`:''}</div>`).join('');
  if(tab===PTAB)html+=`<button class="add up" id="phUp"><b>＋ 사진 올리기</b><span>가전·가구 정면 사진</span></button>`;
  $('#cat').innerHTML=html;$('#phNote').hidden=tab!==PTAB;$('#catNote').hidden=tab===PTAB}
 /* 사진 올리기: 흰 배경을 잘라 내고 앞면에 입혀요 */

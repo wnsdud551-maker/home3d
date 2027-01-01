@@ -27,7 +27,10 @@ item names or photos. With `VIEWING` on, never read or write localStorage data o
   Mirrors use `mirM()`: the one mirror that looks largest (`pickMirror`) is really rendered (`wallMirror`), others use the room's environment map.
   Any change sets `dirty`; a changed item needs a new `g.userData.ver` (`buildItem` does this).
 
+- `thumbs.json`: the small pictures beside each name in the catalogue, made by `node tools/thumbs.js` (only new items or ones whose size or
+  colour changed; `all` or `type,type` to redo). `build.js` warns when a visible item has none. Look at new pictures before shipping.
+
 ## Shipping a change
-1. Edit `src/`.
+1. Edit `src/`. After adding a catalogue item or changing its shape, run `tools/thumbs.js` for it.
 2. Run `./bump.sh` (rebuilds and stamps the version so open phones reload to the new copy), commit, push to `main`.
 3. Wait for the "pages build and deployment" run to succeed (`gh run list`).

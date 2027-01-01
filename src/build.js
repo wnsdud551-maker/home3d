@@ -1,5 +1,8 @@
 const fs=require('fs'),path=require('path'),SRC=__dirname,OUT=path.join(__dirname,'..'),P=f=>fs.readFileSync(path.join(SRC,f.replace(/^parts\//,'')),'utf8');
-const head=P('head.html'),b1=P('parts/body1.html')+P('parts/gear.js')+P('parts/home.js')+P('parts/cam.js')+P('parts/real.js'),b2=P('parts/body2.html');
+const head=P('head.html'),b1_=P('parts/body1.html')+P('parts/gear.js')+P('parts/home.js')+P('parts/cam.js')+P('parts/real.js'),b2=P('parts/body2.html');
+// 목록 그림(tools/thumbs.js 가 만듦)을 한 줄로 넣어요
+const TH=JSON.parse(P('thumbs.json')),thumbs='const THUMB='+JSON.stringify(Object.fromEntries(Object.entries(TH).map(([t,v])=>[t,v.s.replace('data:image/webp;base64,','')])))+';\n',b1=b1_.replace('/*THUMBS*/',()=>thumbs);if(b1===b1_)throw new Error('miss THUMBS');
+for(const m of b1_.matchAll(/^ \{t:'(\w+)',b:/gm))if(!TH[m[1]])console.warn('그림 없음:',m[1],'→ node tools/thumbs.js');
 // claude.ai 아티팩트 판(공유 저장소 사용)은 build/artifact.html 로
 fs.mkdirSync(path.join(OUT,'build'),{recursive:true});fs.writeFileSync(path.join(OUT,'build/artifact.html'),head+b1+P('parts/sync-artifact.js')+b2);
 let h=head;const rep=(a,b)=>{if(h.split(a).length!==2)throw new Error('miss '+a.slice(0,60));h=h.replace(a,()=>b)};
